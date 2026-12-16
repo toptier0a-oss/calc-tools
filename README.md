@@ -21,6 +21,9 @@ freelance-tax-set-aside/  English tax set-aside calculator
 compound/             English compound interest calculator
 compound/ja/          Japanese 積立・複利シミュレーター
 furusato-tax/         Japanese calculator
+about/                about the site and how the tools work
+privacy/              privacy policy (inputs never leave the browser, ad cookies)
+contact/              contact page (toptier0a@gmail.com)
 .nojekyll             serve files as-is (no Jekyll processing)
 robots.txt, sitemap.xml
 ```
