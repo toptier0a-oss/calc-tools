@@ -1,11 +1,12 @@
 # Calc Tools
 
-Four free, single-page calculators. No accounts, no tracking of inputs, no external dependencies.
+Five free, single-page calculators. No accounts, no tracking of inputs, no external dependencies.
 
 | Path | Tool | Language |
 | --- | --- | --- |
 | [`/`](https://toptier0a-oss.github.io/calc-tools/) | Landing page | EN |
 | [`/freelance-rate/`](https://toptier0a-oss.github.io/calc-tools/freelance-rate/) | Freelance Rate Calculator — reverse-engineers the hourly rate needed to fund a target take-home income | EN |
+| [`/freelance-tax-set-aside/`](https://toptier0a-oss.github.io/calc-tools/freelance-tax-set-aside/) | Freelance Tax Set-Aside Calculator — how much of each client payment to move into a tax savings account, what you can spend, and quarterly/yearly tax estimates | EN |
 | [`/compound/`](https://toptier0a-oss.github.io/calc-tools/compound/) | Compound Interest Calculator — future value from monthly contributions, inflation-adjusted value, and the monthly amount needed to hit a savings goal | EN |
 | [`/furusato-tax/`](https://toptier0a-oss.github.io/calc-tools/furusato-tax/) | ふるさと納税 控除上限シミュレーター — estimates the donation ceiling that keeps the out-of-pocket cost at ¥2,000 | JA |
 | [`/compound/ja/`](https://toptier0a-oss.github.io/calc-tools/compound/ja/) | 積立・複利シミュレーター — 毎月の積立から将来の資産額・実質価値・目標達成に必要な積立額を計算 | JA |
@@ -16,6 +17,7 @@ Four free, single-page calculators. No accounts, no tracking of inputs, no exter
 index.html            landing page
 404.html              not-found page
 freelance-rate/       English calculator
+freelance-tax-set-aside/  English tax set-aside calculator
 compound/             English compound interest calculator
 compound/ja/          Japanese 積立・複利シミュレーター
 furusato-tax/         Japanese calculator
