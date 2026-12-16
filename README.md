@@ -25,7 +25,7 @@ about/                about the site and how the tools work
 privacy/              privacy policy (inputs never leave the browser, ad cookies)
 contact/              contact page (toptier0a@gmail.com)
 .nojekyll             serve files as-is (no Jekyll processing)
-robots.txt, sitemap.xml
+robots.txt, sitemap.xml, ads.txt (AdSense pub-3106721699398914)
 ```
 
 ## Running locally
