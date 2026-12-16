@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calc Tools — Free calculators that run in your browser</title>
+<meta name="description" content="Two free, private calculators: a freelance hourly rate calculator for English-speaking freelancers, and a Japanese furusato-nozei deduction limit simulator. No sign-up, nothing stored.">
+<link rel="canonical" href="https://toptier0a-oss.github.io/calc-tools/">
+<style>
+  :root{
+    --bg:#fbfaf7; --panel:#ffffff; --line:#e6e1d7; --line2:#efeae1;
+    --ink:#1b1c1f; --muted:#6b6a66; --amber:#b87400; --vermilion:#b8332a; --slate:#2b3340;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(820px 460px at 12% -8%, #ffeccd 0, transparent 62%),
+      radial-gradient(760px 420px at 92% 4%, #fde5e0 0, transparent 58%),
+      var(--bg);
+    color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Noto Sans JP",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:56px 22px 40px}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--slate);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+  h1{font-size:clamp(34px,6vw,52px);line-height:1.06;letter-spacing:-.022em;margin:22px 0 14px;font-weight:800}
+  h1 .hl{background:linear-gradient(transparent 62%, #ffd98a 62%);padding:0 2px}
+  .lede{color:var(--muted);font-size:18px;max-width:620px;margin:0}
+
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:42px}
+  @media(max-width:760px){.tools{grid-template-columns:1fr}}
+  .tool{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:26px 24px;text-decoration:none;color:inherit;
+    box-shadow:0 1px 2px rgba(27,28,31,.04),0 12px 28px -18px rgba(27,28,31,.22);
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease}
+  .tool:hover{transform:translateY(-3px);border-color:#d8d1c2;
+    box-shadow:0 2px 4px rgba(27,28,31,.05),0 22px 40px -22px rgba(27,28,31,.28)}
+  .tool:focus-visible{outline:3px solid #ffce6b;outline-offset:3px}
+  .tag{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font-size:11.5px;font-weight:800;
+    letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:16px}
+  .tag.en{color:#7a4a00;background:#fff3da;border:1px solid #f3ddb2}
+  .tag.ja{color:#8d2118;background:#fdeeea;border:1px solid #f4d2cc}
+  .tool h2{font-size:21px;line-height:1.3;margin:0 0 8px;letter-spacing:-.01em}
+  .tool .ja-title{font-size:13.5px;color:var(--muted);margin:-4px 0 10px;font-weight:600}
+  .tool p{color:#565550;font-size:14.5px;margin:0 0 18px}
+  .feats{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:7px}
+  .feats li{font-size:13.5px;color:#4b4a46;display:flex;gap:8px;align-items:flex-start}
+  .feats li::before{content:"";flex:0 0 auto;width:6px;height:6px;border-radius:2px;margin-top:8px;background:#c9c2b3}
+  .open{margin-top:auto;display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:15px}
+  .open .arrow{transition:transform .16s ease}
+  .tool:hover .open .arrow{transform:translateX(4px)}
+  .tool.en-acc .open{color:var(--amber)}
+  .tool.ja-acc .open{color:var(--vermilion)}
+  .tool .bar{position:absolute;left:0;right:0;top:0;height:4px;border-radius:var(--radius) var(--radius) 0 0}
+  .tool.en-acc .bar{background:linear-gradient(90deg,#ffb224,#ffd98a)}
+  .tool.ja-acc .bar{background:linear-gradient(90deg,#c0392b,#f0a79d)}
+
+  .promise{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+  @media(max-width:640px){.promise{grid-template-columns:1fr}}
+  .promise div{background:#fff;border:1px solid var(--line2);border-radius:14px;padding:16px 18px}
+  .promise strong{display:block;font-size:14px;margin-bottom:3px}
+  .promise span{font-size:13px;color:var(--muted)}
+
+  footer{margin-top:46px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;
+    display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between}
+  footer nav{display:flex;gap:18px}
+  footer a{color:#4b4a46;text-decoration:none;border-bottom:1px solid #d9d3c6}
+  footer a:hover{border-color:#8d8676}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Free · No sign-up · Runs in your browser</span>
+    <h1>Small calculators that answer <span class="hl">one real question</span> well.</h1>
+    <p class="lede">No accounts, no cookies, no numbers leaving your device. Pick a tool and get a straight answer in a few seconds.</p>
+  </header>
+
+  <main class="tools">
+    <a class="tool en-acc" href="./freelance-rate/">
+      <span class="bar" aria-hidden="true"></span>
+      <span class="tag en">English</span>
+      <h2>Freelance Rate Calculator</h2>
+      <p class="ja-title">Work out the hourly and day rate you actually need.</p>
+      <ul class="feats">
+        <li>Works backwards from your take-home income goal</li>
+        <li>Includes taxes, expenses, weeks off and billable hours</li>
+        <li>Six currencies, ready-made presets, printable summary</li>
+      </ul>
+      <span class="open">Open the calculator <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="tool ja-acc" href="./furusato-tax/">
+      <span class="bar" aria-hidden="true"></span>
+      <span class="tag ja">日本語</span>
+      <h2>ふるさと納税 控除上限シミュレーター</h2>
+      <p class="ja-title">年収から、自己負担2,000円で済む寄付上限の目安を計算します。</p>
+      <ul class="feats">
+        <li>年収・配偶者・扶養家族から上限額をその場で算出</li>
+        <li>給与所得・社会保険料・住民税所得割の内訳も表示</li>
+        <li>登録不要・無料、結果はワンタップでコピー</li>
+      </ul>
+      <span class="open">計算する <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
+  </main>
+
+  <section class="promise" aria-label="How these tools work">
+    <div><strong>Nothing is stored</strong><span>No cookies, no analytics on your inputs, nothing to delete later.</span></div>
+    <div><strong>Works offline-ish</strong><span>Each tool is a single page with zero external dependencies.</span></div>
+    <div><strong>Free, for good</strong><span>No sign-up, no trial, no paywall.</span></div>
+  </section>
+
+  <footer>
+    <span>Calc Tools — estimates for planning, not financial or tax advice.</span>
+    <nav>
+      <a href="./freelance-rate/">Freelance rate</a>
+      <a href="./furusato-tax/">ふるさと納税</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>
