@@ -188,7 +188,7 @@
   var lastText = "";
   function num(id){ var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
   function money(v, cur){
-    try { return new Intl.NumberFormat(undefined,{style:"currency",currency:cur,maximumFractionDigits:2}).format(v); }
+    try { return new Intl.NumberFormat("en-US",{style:"currency",currency:cur,maximumFractionDigits:2}).format(v); }
     catch(e){ return cur + " " + v.toFixed(2); }
   }
   function calc(){
@@ -203,7 +203,7 @@
     $("biweekly").textContent = money(weekly * 2, cur);
     $("monthly").textContent = money(salary / 12, cur);
     $("overtime").textContent = money(hourly * 1.5, cur);
-    $("yearHours").textContent = yearHours.toLocaleString(undefined,{maximumFractionDigits:1});
+    $("yearHours").textContent = yearHours.toLocaleString("en-US",{maximumFractionDigits:1});
     lastText = money(salary,cur) + " a year = " + money(hourly,cur) + "/hour (" +
       hours + " h/week × " + weeks + " weeks = " + yearHours + " hours/year), " +
       money(weekly,cur) + "/week, " + money(salary/12,cur) + "/month. Gross, before tax.";
