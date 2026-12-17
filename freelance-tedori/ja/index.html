@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>フリーランス手取り計算機｜売上から税金・国保・年金を引いた手取り（2026年分対応）</title>
+<meta name="description" content="フリーランス・個人事業主の年間売上と経費から、所得税・住民税・国民健康保険料・国民年金・個人事業税を引いた手取りの目安を計算。青色申告控除の有無による差も比較できます。登録不要・無料。">
+<link rel="canonical" href="https://toptier0a-oss.github.io/calc-tools/freelance-tedori/ja/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calc Tools">
+<meta property="og:title" content="フリーランス手取り計算機｜売上から税金・国保・年金を引いた手取り（2026年分対応）">
+<meta property="og:description" content="年間の売上と経費を入れるだけで、所得税・住民税・国民健康保険料・国民年金・個人事業税を引いた手取りの目安がわかります。青色申告控除の有無による差も比較可能。">
+<meta property="og:url" content="https://toptier0a-oss.github.io/calc-tools/freelance-tedori/ja/">
+<meta name="twitter:card" content="summary">
+<!-- AdSense: keep ads below the calculator so the tool stays usable. -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3106721699398914" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:#f6f3ec;color:#222;line-height:1.65}
+.wrap{max-width:680px;margin:auto;padding:20px 16px 48px}
+h1{font-size:27px;line-height:1.35;margin:12px 0 6px}.sub{color:#666;font-size:14px;margin:0 0 18px}
+.card{background:#fff;border:1px solid #e5ded0;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}label:first-child{margin-top:0}
+input,select{width:100%;padding:12px;font-size:17px;border:1px solid #ccc;border-radius:10px;background:#fff}
+input[type=range]{padding:0;accent-color:#1d6f5c}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.hint{font-size:12px;color:#888;margin-top:4px}
+.result{text-align:center;background:#eef6f2;border-color:#bcdccf}
+.big{font-size:40px;font-weight:800;color:#1d6f5c;line-height:1.2}.yen{font-size:20px}
+.note{font-size:13px;color:#555}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 2px;border-bottom:1px solid #eee}td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:800;border-top:2px solid #ccc}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#1d6f5c;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.warn{background:#fff8e1;border:1px solid #f0d48a;border-radius:12px;padding:14px;font-size:13px}
+h2{font-size:18px;margin:4px 0 8px}ul{padding-left:20px;font-size:14px}footer{font-size:12px;color:#888;margin-top:20px}
+nav.tools{margin:36px 0 0;padding:18px 0 0;border-top:1px solid rgba(127,127,127,.35);font-size:14px}
+nav.tools p{margin:0 0 8px;font-weight:700;font-size:13px;opacity:.75}
+nav.tools ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>フリーランス手取り計算機</h1>
+<p class="sub">年間売上と経費を入れるだけ。所得税・住民税・国民健康保険料・国民年金・個人事業税を引いた「手取り」の目安がすぐ分かります。2026年分（令和8年分）の基礎控除に対応。登録不要・無料です。</p>
+
+<div class="card">
+<label for="sales">年間売上（税抜）</label>
+<input id="sales" type="number" inputmode="numeric" value="600" min="0" step="10">
+<div class="hint">単位：万円　例）600万円なら「600」。月単価×稼働月数でもOKです。</div>
+<input id="salesRange" type="range" min="100" max="2000" step="10" value="600" aria-label="年間売上スライダー">
+<div class="row">
+<div><label for="expenses">年間経費</label>
+<input id="expenses" type="number" inputmode="numeric" value="60" min="0" step="5">
+<div class="hint">単位：万円</div></div>
+<div><label for="blue">青色申告特別控除</label>
+<select id="blue">
+<option value="65" selected>65万円（複式簿記＋e-Tax等）</option>
+<option value="55">55万円（複式簿記）</option>
+<option value="10">10万円（簡易簿記）</option>
+<option value="0">なし（白色申告）</option>
+</select></div>
+</div>
+<div class="row">
+<div><label for="age">年齢区分（国保の介護分）</label>
+<select id="age">
+<option value="0" selected>40歳未満</option>
+<option value="1">40〜64歳</option>
+</select></div>
+<div><label for="biztax">個人事業税</label>
+<select id="biztax">
+<option value="1" selected>対象として計算する</option>
+<option value="0">対象外（法定業種に当たらない）</option>
+</select>
+<div class="hint">業種により対象外の場合があります。不明なら「対象」が安全側です。</div></div>
+</div>
+<label for="other">その他の所得控除（任意）</label>
+<input id="other" type="number" inputmode="numeric" value="0" min="0" step="1">
+<div class="hint">単位：万円。iDeCo・小規模企業共済・生命保険料控除などがある場合に入力してください（扶養控除等もここに合算できます）。</div>
+</div>
+
+<div class="card result" aria-live="polite">
+<div class="note">手取りの目安（年間）</div>
+<div class="big"><span id="takehome">—</span><span class="yen"> 円</span></div>
+<p class="note" id="summary"></p>
+<button id="copy" type="button">結果をコピーする</button>
+</div>
+
+<div class="card">
+<h2>内訳（概算）</h2>
+<table>
+<tr><td>売上</td><td id="dSales"></td></tr>
+<tr><td>経費</td><td id="dExp"></td></tr>
+<tr><td>事業所得（売上−経費−青色申告控除）</td><td id="dIncome"></td></tr>
+<tr><td>所得税（復興特別所得税込み）</td><td id="dIncomeTax"></td></tr>
+<tr><td>住民税（所得割10%＋均等割の概算）</td><td id="dResident"></td></tr>
+<tr><td>国民健康保険料（東京23区の料率で概算）</td><td id="dNhi"></td></tr>
+<tr><td>国民年金保険料（令和8年度 月17,920円）</td><td id="dPension"></td></tr>
+<tr><td>個人事業税（5%・事業主控除290万円）</td><td id="dBiz"></td></tr>
+<tr class="total"><td>税金・社会保険料の合計</td><td id="dTotal"></td></tr>
+<tr class="total"><td>手取り</td><td id="dTake"></td></tr>
+</table>
+<p class="note" id="setAside"></p>
+<p class="note" id="blueDiff"></p>
+</div>
+
+<div class="warn"><strong>ご注意：</strong>本ツールは一般的な計算式に基づく<strong>概算</strong>であり、税務アドバイスではありません。国民健康保険料は自治体ごとに料率が異なり（ここでは東京23区・令和8年度の料率を代表値として使用）、住民税・国保は原則として前年の所得で決まります。消費税、源泉徴収、扶養・配偶者控除（「その他の所得控除」に入力した場合を除く）、国保の軽減措置は含みません。実際の申告・納付額は確定申告書や自治体の通知でご確認ください。</div>
+
+<div class="card">
+<h2>よくある質問</h2>
+<ul>
+<li><strong>手取り率が会社員より低く見えるのはなぜ？</strong><br>会社員は健康保険料・厚生年金の半分を会社が負担しますが、フリーランスは国民健康保険料と国民年金を全額自分で払うためです。単価を決めるときはこの分を上乗せして考える必要があります。</li>
+<li><strong>税金のために毎月いくら取り置けばいい？</strong><br>所得税は翌年3月、住民税は翌年6月以降、個人事業税は8月・11月にまとめて来ます。内訳の下に表示される「毎月の取り置き目安」を、売上入金のたびに別口座へ移すのがおすすめです。</li>
+<li><strong>青色申告65万円控除の条件は？</strong><br>複式簿記での記帳に加え、e-Taxでの申告（または優良な電子帳簿保存）などが要件です。控除があると所得税・住民税だけでなく、所得連動の国民健康保険料も下がります。</li>
+<li><strong>副業の場合は？</strong><br>本業の給与所得と合算して税率が決まるため、この計算機の結果とは異なります。副業分だけの目安としてご覧ください。</li>
+</ul></div>
+
+<nav class="tools" aria-label="ほかの無料ツール">
+<p>ほかの無料ツール</p>
+<ul>
+<li><a href="/calc-tools/furusato-tax/" style="color:inherit;text-underline-offset:3px">ふるさと納税 控除上限シミュレーター</a></li>
+<li><a href="/calc-tools/compound/ja/" style="color:inherit;text-underline-offset:3px">積立シミュレーター（複利）</a></li>
+<li><a href="/calc-tools/freelance-rate/" hreflang="en" style="color:inherit;text-underline-offset:3px">Freelance Rate Calculator（英語）</a></li>
+<li><a href="/calc-tools/freelance-tax-set-aside/" hreflang="en" style="color:inherit;text-underline-offset:3px">Freelance Tax Set-Aside Calculator（英語）</a></li>
+<li><a href="/calc-tools/compound/" hreflang="en" style="color:inherit;text-underline-offset:3px">Compound Interest Calculator（英語）</a></li>
+<li><span aria-current="page" style="font-weight:700">フリーランス手取り計算機 <span style="font-weight:400;opacity:.7">(このページ)</span></span></li>
+</ul>
+</nav>
+<nav aria-label="サイト情報" style="margin:14px 0 0;padding:14px 0 0;border-top:1px solid rgba(127,127,127,.25);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px">
+<a href="/calc-tools/about/" style="color:inherit;text-underline-offset:3px">About</a>
+<a href="/calc-tools/privacy/" style="color:inherit;text-underline-offset:3px">Privacy</a>
+<a href="/calc-tools/contact/" style="color:inherit;text-underline-offset:3px">Contact</a>
+</nav>
+
+<footer>※ 計算の前提：所得税の基礎控除は令和8年分（合計所得489万円以下104万円／655万円以下67万円／2,350万円以下62万円など、国税庁No.1199）。住民税は基礎控除43万円・所得割10%・均等割等6,000円・調整控除2,500円の概算。国民健康保険料は東京23区・令和8年度の料率（医療分7.51%・均等割47,600円／支援金分2.80%・17,600円／子ども・子育て支援金分0.27%・1,873円、40〜64歳は介護分2.43%・17,800円を追加、各区分に上限あり）で、事業所得から43万円を引いた額に料率を掛けて計算しています。国民年金は令和8年度月額17,920円。制度は年度ごとに変わるため、毎年の見直しが必要です。</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('ja-JP');
+const man=n=>(n/10000).toLocaleString('ja-JP',{maximumFractionDigits:1});
+
+// 令和8年分（2026年分）所得税の基礎控除（合計所得金額ベース）
+function basicDeduction(income){
+  if(income<=4890000)return 1040000;
+  if(income<=6550000)return 670000;
+  if(income<=23500000)return 620000;
+  if(income<=24000000)return 480000;
+  if(income<=24500000)return 320000;
+  if(income<=25000000)return 160000;
+  return 0;
+}
+// 所得税の速算表
+function incomeTaxBase(t){
+  const b=[[1950000,.05,0],[3300000,.10,97500],[6950000,.20,427500],
+           [9000000,.23,636000],[18000000,.33,1536000],[40000000,.40,2796000],
+           [Infinity,.45,4796000]];
+  for(const[lim,rate,ded]of b){if(t<=lim)return Math.max(0,t*rate-ded);}
+  return 0;
+}
+function nhi(income,age40){
+  const base=Math.max(0,income-430000);
+  let total=Math.min(base*.0751,670000)+47600
+           +Math.min(base*.0280,260000)+17600
+           +Math.min(base*.0027,30000)+1873;
+  if(age40)total+=Math.min(base*.0243,170000)+17800;
+  return total;
+}
+function calcWith(blueMan){
+  const sales=($('sales').value||0)*10000;
+  const exp=($('expenses').value||0)*10000;
+  const other=($('other').value||0)*10000;
+  const age40=$('age').value==='1';
+  const bizOn=$('biztax').value==='1';
+  const income=Math.max(0,sales-exp-blueMan*10000);
+  const pension=17920*12;
+  const nhiAmt=nhi(income,age40);
+  const social=pension+nhiAmt;
+  const taxable=Math.max(0,income-social-other-basicDeduction(income));
+  const incomeTax=incomeTaxBase(taxable)*1.021;
+  const residentTaxable=Math.max(0,income-social-other-430000);
+  const resident=residentTaxable>0?Math.max(0,residentTaxable*.10-2500)+6000:0;
+  const biz=bizOn?Math.max(0,income+blueMan*10000-2900000)*.05:0;
+  const total=incomeTax+resident+nhiAmt+pension+biz;
+  const take=sales-exp-total;
+  return{sales,exp,income,incomeTax,resident,nhi:nhiAmt,pension,biz,total,take};
+}
+let lastText='';
+function calc(){
+  const blue=parseFloat($('blue').value);
+  const r=calcWith(blue);
+  $('takehome').textContent=fmt(r.take);
+  const rate=r.sales>0?(r.take/r.sales*100).toFixed(1):'—';
+  $('summary').textContent='月平均 約'+fmt(r.take/12)+'円 ／ 売上に対する手取り率 '+rate+'%';
+  $('dSales').textContent=fmt(r.sales)+'円';
+  $('dExp').textContent='−'+fmt(r.exp)+'円';
+  $('dIncome').textContent=fmt(r.income)+'円';
+  $('dIncomeTax').textContent=fmt(r.incomeTax)+'円';
+  $('dResident').textContent=fmt(r.resident)+'円';
+  $('dNhi').textContent=fmt(r.nhi)+'円';
+  $('dPension').textContent=fmt(r.pension)+'円';
+  $('dBiz').textContent=fmt(r.biz)+'円';
+  $('dTotal').textContent=fmt(r.total)+'円';
+  $('dTake').textContent=fmt(r.take)+'円';
+  const aside=(r.incomeTax+r.resident+r.biz)/12;
+  $('setAside').textContent='毎月の取り置き目安（所得税・住民税・個人事業税の後払い分）：約'+fmt(aside)+'円／月。国保・年金は毎月の納付分として別に確保してください。';
+  if(blue>0){
+    const noBlue=calcWith(0);
+    $('blueDiff').textContent='青色申告控除'+blue+'万円があることで、白色申告より手取りが約'+man(r.take-noBlue.take)+'万円多くなる計算です（国保の連動分を含む）。';
+  }else{
+    const withBlue=calcWith(65);
+    $('blueDiff').textContent='青色申告65万円控除が使えると、手取りは約'+man(withBlue.take-r.take)+'万円多くなる計算です（国保の連動分を含む）。';
+  }
+  lastText='フリーランス手取り計算：売上'+man(r.sales)+'万円・経費'+man(r.exp)+'万円 → 手取り 約'+man(r.take)+'万円（月平均 約'+man(r.take/12)+'万円、手取り率 '+rate+'%）※概算';
+  const q=new URLSearchParams({s:$('sales').value,e:$('expenses').value,b:$('blue').value,a:$('age').value,t:$('biztax').value,o:$('other').value});
+  history.replaceState(null,'','?'+q.toString());
+}
+$('sales').addEventListener('input',()=>{$('salesRange').value=$('sales').value;calc();});
+$('salesRange').addEventListener('input',()=>{$('sales').value=$('salesRange').value;calc();});
+['expenses','blue','age','biztax','other'].forEach(id=>$(id).addEventListener('input',calc));
+$('copy').addEventListener('click',()=>{
+  const done=()=>{$('copy').textContent='コピーしました';setTimeout(()=>$('copy').textContent='結果をコピーする',1600);};
+  if(navigator.clipboard)navigator.clipboard.writeText(lastText).then(done).catch(done);else done();
+});
+(function(){
+  const q=new URLSearchParams(location.search);
+  const map={s:'sales',e:'expenses',b:'blue',a:'age',t:'biztax',o:'other'};
+  for(const k in map){if(q.get(k)!==null&&$(map[k]))$(map[k]).value=q.get(k);}
+  $('salesRange').value=$('sales').value;
+  calc();
+})();
+</script>
+</body>
+</html>
