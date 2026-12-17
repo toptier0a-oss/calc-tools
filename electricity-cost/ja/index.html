@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電気代計算機｜家電の消費電力から1時間・1日・1か月の電気代を計算</title>
+<meta name="description" content="家電の消費電力（W）と使用時間を入れるだけで、1時間・1日・1か月・1年の電気代と月間使用量（kWh）を無料で計算できます。目安単価31円/kWhは変更可能。登録不要。">
+<link rel="canonical" href="https://toptier0a-oss.github.io/calc-tools/electricity-cost/ja/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calc Tools">
+<meta property="og:title" content="電気代計算機｜家電の消費電力から1時間・1日・1か月の電気代を計算">
+<meta property="og:description" content="家電の消費電力（W）と使用時間を入れるだけで、1時間・1日・1か月・1年の電気代と月間使用量（kWh）を無料で計算できます。目安単価31円/kWhは変更可能。登録不要。">
+<meta property="og:url" content="https://toptier0a-oss.github.io/calc-tools/electricity-cost/ja/">
+<meta name="twitter:card" content="summary">
+<!-- AdSense: keep ads below the calculator so the tool stays usable. -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3106721699398914" crossorigin="anonymous"></script>
+<style>
+  :root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--accent:#2563eb;--border:#e3e3e0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.45rem;line-height:1.4;margin:8px 0}
+  h2{font-size:1.1rem;margin-top:0}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+  label{display:block;font-weight:600;margin:14px 0 4px}
+  label:first-child{margin-top:0}
+  .hint{font-weight:400;color:var(--muted);font-size:.85rem}
+  input{width:100%;padding:10px 12px;font-size:1rem;border:1px solid var(--border);border-radius:8px}
+  button{width:100%;margin-top:20px;padding:13px;font-size:1rem;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:10px;cursor:pointer}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .preset{width:auto;margin-top:0;padding:8px 12px;font-size:.9rem;font-weight:600;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px}
+  .result{display:none}
+  .big{font-size:1.6rem;font-weight:800;color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th,td{padding:8px 4px;border-bottom:1px solid var(--border);text-align:left}
+  td{text-align:right;font-variant-numeric:tabular-nums}
+  .note{color:var(--muted);font-size:.85rem}
+  .secondary{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  footer{color:var(--muted);font-size:.85rem;margin-top:24px}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <h1>電気代計算機</h1>
+  <p class="lead">家電の消費電力（W）と使う時間を入れると、1時間・1日・1か月・1年の電気代の目安を計算します。登録不要・無料です。</p>
+
+  <section class="card">
+    <label>家電の例から選ぶ <span class="hint">（W数は例です。実際の消費電力は機種や運転状態で変わります）</span></label>
+    <div class="presets">
+      <button class="preset" type="button" data-w="1000" data-hours="8">エアコン暖房 例：1,000W</button>
+      <button class="preset" type="button" data-w="1200" data-hours="8">電気ストーブ 例：1,200W</button>
+      <button class="preset" type="button" data-w="600" data-hours="8">こたつ 例：600W</button>
+      <button class="preset" type="button" data-w="100" data-hours="24">冷蔵庫 例：100W（24時間）</button>
+      <button class="preset" type="button" data-w="10" data-hours="8">LED電球 例：10W</button>
+    </div>
+    <p class="note">※ 冷蔵庫は24時間つけっぱなしでも、コンプレッサーが常時フル稼働するわけではありません。定格Wで24時間計算すると実際より大きく出やすいのでご注意ください。</p>
+
+    <label for="watts">消費電力 <span class="hint">（W）</span></label>
+    <input id="watts" type="number" inputmode="decimal" value="1000" min="0" step="any">
+    <label for="hours">1日の使用時間 <span class="hint">（時間・小数も可。例：0.5 = 30分）</span></label>
+    <input id="hours" type="number" inputmode="decimal" value="8" min="0" max="24" step="any">
+    <label for="days">使用日数 <span class="hint">（日／月）</span></label>
+    <input id="days" type="number" inputmode="decimal" value="30" min="0" max="31" step="any">
+    <label for="price">目安の単価（変更できます） <span class="hint">（円/kWh）</span></label>
+    <input id="price" type="number" inputmode="decimal" value="31" min="0" step="any">
+    <button id="calc" type="button">計算する</button>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div>1か月の電気代（目安）</div>
+    <div class="big" id="monthly">-</div>
+    <table>
+      <tr><th>1時間あたり</th><td id="hourly">-</td></tr>
+      <tr><th>1日あたり</th><td id="daily">-</td></tr>
+      <tr><th>1か月あたり</th><td id="monthly2">-</td></tr>
+      <tr><th>1年あたり（1か月×12）</th><td id="yearly">-</td></tr>
+      <tr><th>1か月の使用量</th><td id="kwh">-</td></tr>
+    </table>
+    <button class="secondary" id="copy" type="button">結果をコピーする</button>
+    <p class="note" id="copyStatus" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2>計算方法と単価の根拠</h2>
+    <p>電気代 ＝ 消費電力（W）÷ 1,000 × 使用時間（時間）× 単価（円/kWh）で計算しています。</p>
+    <p>単価の初期値31円/kWhは、全国家庭電気製品公正取引協議会が定める「目安単価」31円/kWh（税込、令和4年7月22日改定）です。資源エネルギー庁の省エネポータルサイトでも同じ目安単価が使われています。ご家庭の契約単価が分かる場合は、その値に変更してください。</p>
+    <p class="note">出典：<a href="https://www.enecho.meti.go.jp/category/saving_and_new/saving/general/howto/" target="_blank" rel="noopener">資源エネルギー庁 省エネポータルサイト</a></p>
+  </section>
+
+  <section class="card">
+    <h2>ご注意（実際の請求額との違い）</h2>
+    <p class="note">この計算は使用量分の目安で、基本料金は含みません。実際の請求額は、契約プラン・電力会社・季節・燃料費調整額・再生可能エネルギー発電促進賦課金などで変わります。また、入力したW数がずっと続く前提で計算するため、エアコンや冷蔵庫のようにインバーター制御やオン／オフを繰り返す家電では、実際の電気代より大きく出ることがあります。正確な金額は検針票や電力会社のマイページでご確認ください。</p>
+  </section>
+
+  <footer>※ 基本料金は含まない使用量分の目安です。実際の請求額は契約プラン・電力会社・季節などで変わります。
+  <nav aria-label="他の無料ツール" style="margin:24px 0 0;padding:20px 0 0;border-top:1px solid rgba(127,127,127,.35);font-size:14px;line-height:1.6;text-align:left">
+    <p style="margin:0 0 10px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.75">他の無料ツール</p>
+    <ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px">
+      <li><a href="/calc-tools/freelance-rate/" hreflang="en" style="color:inherit;text-underline-offset:3px">Freelance Rate Calculator (English)</a></li>
+      <li><a href="/calc-tools/freelance-tax-set-aside/" hreflang="en" style="color:inherit;text-underline-offset:3px">Freelance Tax Set-Aside Calculator (English)</a></li>
+      <li><a href="/calc-tools/compound/" hreflang="en" style="color:inherit;text-underline-offset:3px">Compound Interest Calculator (English)</a></li>
+      <li><a href="/calc-tools/salary-to-hourly/" hreflang="en" style="color:inherit;text-underline-offset:3px">Salary to Hourly Calculator (English)</a></li>
+      <li><a href="/calc-tools/work-hours/" hreflang="en" style="color:inherit;text-underline-offset:3px">Work Hours / Time Card Calculator (English)</a></li>
+      <li><a href="/calc-tools/overtime-pay/" hreflang="en" style="color:inherit;text-underline-offset:3px">Overtime Pay Calculator (English)</a></li>
+      <li><a href="/calc-tools/furusato-tax/" style="color:inherit;text-underline-offset:3px">ふるさと納税 控除上限シミュレーター</a></li>
+      <li><a href="/calc-tools/compound/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">積立シミュレーター</a></li>
+      <li><a href="/calc-tools/freelance-tedori/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">フリーランス手取り計算機</a></li>
+      <li><a href="/calc-tools/mortgage-prepay/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">住宅ローン繰上返済シミュレーター</a></li>
+      <li><span aria-current="page" style="font-weight:700">電気代計算機 <span style="font-weight:400;opacity:.7">(このページ)</span></span></li>
+    </ul>
+  </nav>
+  <nav aria-label="サイト情報" style="margin:14px 0 0;padding:14px 0 0;border-top:1px solid rgba(127,127,127,.25);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px;text-align:left">
+    <a href="/calc-tools/" style="color:inherit;text-underline-offset:3px">ツール一覧</a>
+    <a href="/calc-tools/about/" style="color:inherit;text-underline-offset:3px">About</a>
+    <a href="/calc-tools/privacy/" style="color:inherit;text-underline-offset:3px">Privacy</a>
+    <a href="/calc-tools/contact/" style="color:inherit;text-underline-offset:3px">Contact</a>
+  </nav>
+</footer>
+</main>
+<script>
+(function(){
+  var yen = function(n){
+    if (n > 0 && n < 10) return n.toFixed(2).replace(/\.?0+$/, "") + "円";
+    return Math.round(n).toLocaleString("ja-JP") + "円";
+  };
+  var summary = "";
+  function calc(showAlert){
+    var watts = parseFloat(document.getElementById("watts").value);
+    var hours = parseFloat(document.getElementById("hours").value);
+    var days = parseFloat(document.getElementById("days").value);
+    var price = parseFloat(document.getElementById("price").value);
+    if (!(watts >= 0) || !(hours >= 0 && hours <= 24) || !(days >= 0 && days <= 31) || !(price >= 0)){
+      if (showAlert) alert("消費電力・使用時間（0〜24時間）・使用日数（0〜31日）・単価を正しく入力してください。");
+      return;
+    }
+    var kw = watts / 1000;
+    var hourly = kw * price;
+    var daily = hourly * hours;
+    var monthlyKwh = kw * hours * days;
+    var monthly = monthlyKwh * price;
+    var yearly = monthly * 12;
+    document.getElementById("monthly").textContent = yen(monthly);
+    document.getElementById("hourly").textContent = yen(hourly);
+    document.getElementById("daily").textContent = yen(daily);
+    document.getElementById("monthly2").textContent = yen(monthly);
+    document.getElementById("yearly").textContent = yen(yearly);
+    document.getElementById("kwh").textContent =
+      (Math.round(monthlyKwh * 100) / 100).toLocaleString("ja-JP") + " kWh";
+    summary = "電気代の目安（" + watts.toLocaleString("ja-JP") + "W × 1日" + hours +
+      "時間 × 月" + days + "日、単価" + price + "円/kWh）\n" +
+      "1時間：" + yen(hourly) + "／1日：" + yen(daily) +
+      "／1か月：" + yen(monthly) + "（" +
+      (Math.round(monthlyKwh * 100) / 100).toLocaleString("ja-JP") + " kWh）" +
+      "／1年：" + yen(yearly) + "\n※基本料金を含まない使用量分の目安です。";
+    document.getElementById("copyStatus").textContent = "";
+    document.getElementById("result").style.display = "block";
+  }
+  document.querySelectorAll(".preset").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.getElementById("watts").value = btn.dataset.w;
+      document.getElementById("hours").value = btn.dataset.hours;
+      calc(true);
+    });
+  });
+  document.getElementById("calc").addEventListener("click", function(){ calc(true); });
+  ["watts", "hours", "days", "price"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(){ calc(false); });
+  });
+  document.getElementById("copy").addEventListener("click", function(){
+    var status = document.getElementById("copyStatus");
+    if (!summary){ status.textContent = "先に計算してください。"; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(summary).then(function(){
+        status.textContent = "コピーしました。";
+      }, function(){
+        status.textContent = "コピーできませんでした。ブラウザの許可をご確認ください。";
+      });
+    } else {
+      status.textContent = "このブラウザでは自動コピーに対応していません。";
+    }
+  });
+  calc(false);
+})();
+</script>
+</body>
+</html>
