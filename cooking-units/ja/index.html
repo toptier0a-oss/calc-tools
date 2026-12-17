@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>料理の計量換算｜大さじ・小さじ・カップをgとmlに変換</title>
+<meta name="description" content="大さじ1（15ml）・小さじ1（5ml）・カップ1（200ml）を、醤油・砂糖・塩・小麦粉など材料ごとにグラムとmlへ換算。すりきり基準の早見表つき。米1合（180ml・約150g）にも対応。">
+<link rel="canonical" href="https://toptier0a-oss.github.io/calc-tools/cooking-units/ja/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calc Tools">
+<meta property="og:title" content="料理の計量換算｜大さじ・小さじ・カップをgとmlに変換">
+<meta property="og:description" content="大さじ1（15ml）・小さじ1（5ml）・カップ1（200ml）を、醤油・砂糖・塩・小麦粉など材料ごとにグラムとmlへ換算。すりきり基準の早見表つき。米1合（180ml・約150g）にも対応。">
+<meta property="og:url" content="https://toptier0a-oss.github.io/calc-tools/cooking-units/ja/">
+<meta name="twitter:card" content="summary">
+<!-- AdSense: keep ads below the calculator so the tool stays usable. -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3106721699398914" crossorigin="anonymous"></script>
+<style>
+  :root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--accent:#2563eb;--border:#e3e3e0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.45rem;line-height:1.4;margin:8px 0}
+  h2{font-size:1.1rem;margin-top:0}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+  label{display:block;font-weight:600;margin:14px 0 4px}
+  label:first-child{margin-top:0}
+  .hint{font-weight:400;color:var(--muted);font-size:.85rem}
+  input,select{width:100%;padding:10px 12px;font-size:1rem;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+  input:disabled{background:#f0f0ee;color:var(--muted)}
+  button{width:100%;margin-top:20px;padding:13px;font-size:1rem;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:10px;cursor:pointer}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .preset{width:auto;margin-top:0;padding:8px 12px;font-size:.9rem;font-weight:600;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px}
+  .preset[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .preset:disabled{opacity:.4;cursor:default}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media (max-width:420px){.grid2{grid-template-columns:1fr}}
+  .big{font-size:1.6rem;font-weight:800;color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
+  th,td{padding:8px 4px;border-bottom:1px solid var(--border);text-align:left}
+  td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .note{color:var(--muted);font-size:.85rem}
+  .warn{background:#fff8e6;border:1px solid #ecd9a0;border-radius:10px;padding:10px 12px;font-size:.9rem;margin:14px 0 0}
+  .secondary{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  footer{color:var(--muted);font-size:.85rem;margin-top:24px}
+  footer a{color:var(--accent)}
+  .scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+  <h1>料理の計量換算</h1>
+  <p class="lead">大さじ1（15ml）・小さじ1（5ml）・カップ1（200ml）を、材料ごとにグラム（g）とmlへ換算します。どの欄に入力しても、その場でほかの単位に変換されます。登録不要・無料です。</p>
+
+  <section class="card">
+    <label for="ingredient">材料を選ぶ</label>
+    <select id="ingredient"></select>
+    <div class="presets" id="chips" aria-label="材料のクイック選択"></div>
+    <p class="warn">粉・塩・砂糖は<strong>すりきり</strong>（平らにならす）で量った場合の目安です。押し固めると重くなります。<span id="ingNote"></span></p>
+
+    <div class="presets" aria-label="分数のクイック入力">
+      <button class="preset frac" type="button" data-unit="tbsp" data-value="0.5">大さじ1/2</button>
+      <button class="preset frac" type="button" data-unit="tbsp" data-value="0.3333333333333333">大さじ1/3</button>
+      <button class="preset frac" type="button" data-unit="tbsp" data-value="0.25">大さじ1/4</button>
+      <button class="preset frac" type="button" data-unit="tsp" data-value="0.5">小さじ1/2</button>
+      <button class="preset frac" type="button" data-unit="tsp" data-value="0.3333333333333333">小さじ1/3</button>
+      <button class="preset frac" type="button" data-unit="tsp" data-value="0.25">小さじ1/4</button>
+      <button class="preset frac" type="button" data-unit="cup" data-value="0.5">カップ1/2</button>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <label for="in-tbsp">大さじ <span class="hint">（1杯＝15ml）</span></label>
+        <input id="in-tbsp" data-unit="tbsp" type="number" inputmode="decimal" min="0" step="any" value="3">
+      </div>
+      <div>
+        <label for="in-tsp">小さじ <span class="hint">（1杯＝5ml）</span></label>
+        <input id="in-tsp" data-unit="tsp" type="number" inputmode="decimal" min="0" step="any">
+      </div>
+      <div>
+        <label for="in-cup">カップ <span class="hint">（1杯＝200ml）</span></label>
+        <input id="in-cup" data-unit="cup" type="number" inputmode="decimal" min="0" step="any">
+      </div>
+      <div id="goWrap" hidden>
+        <label for="in-go">合（米） <span class="hint">（1合＝180ml）</span></label>
+        <input id="in-go" data-unit="go" type="number" inputmode="decimal" min="0" step="any">
+      </div>
+      <div>
+        <label for="in-ml">ml</label>
+        <input id="in-ml" data-unit="ml" type="number" inputmode="decimal" min="0" step="any">
+      </div>
+      <div>
+        <label for="in-g">g（グラム）</label>
+        <input id="in-g" data-unit="g" type="number" inputmode="decimal" min="0" step="any">
+      </div>
+    </div>
+    <p class="note" id="anchorNote"></p>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <div id="resultTitle">換算結果（目安）</div>
+    <div class="big" id="resultBig">-</div>
+    <p class="note" id="resultPractical"></p>
+    <button class="secondary" id="copy" type="button">結果を1行でコピーする</button>
+    <p class="note" id="copyStatus" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2 id="hayamiTitle">早見表</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>分量</th><th>ml</th><th>重さ（目安）</th></tr></thead>
+      <tbody id="hayamiBody"></tbody>
+    </table>
+    </div>
+    <p class="note">スプーンとカップの重さは、それぞれ公開表の実測目安を使っています。そのため「大さじ1の重さ×13と1/3」がカップ1の重さと一致しない材料があります（例：小麦粉 大さじ1＝約9g、カップ1＝約110g）。</p>
+  </section>
+
+  <section class="card">
+    <h2>全材料一覧表（大さじ1・カップ1は何グラム？）</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>材料</th><th>小さじ1</th><th>大さじ1</th><th>カップ1（200ml）</th></tr></thead>
+      <tbody>
+        <tr><th>水</th><td>約5g</td><td>約15g</td><td>約200g</td></tr>
+        <tr><th>牛乳</th><td>約5g</td><td>約15g</td><td>約210g</td></tr>
+        <tr><th>醤油（濃口）</th><td>約6g</td><td>約18g</td><td>約230g※</td></tr>
+        <tr><th>みりん（本みりん）</th><td>約6g</td><td>約18g</td><td>約230g</td></tr>
+        <tr><th>酒</th><td>約5g</td><td>約15g</td><td>約200g</td></tr>
+        <tr><th>酢</th><td>約5g</td><td>約15g</td><td>約200g</td></tr>
+        <tr><th>油</th><td>約4g</td><td>約12g</td><td>約180g</td></tr>
+        <tr><th>砂糖（上白糖）</th><td>約3g</td><td>約9g</td><td>約130g</td></tr>
+        <tr><th>塩（食塩）</th><td>約6g</td><td>約18g</td><td>約240g</td></tr>
+        <tr><th>小麦粉（薄力粉）</th><td>約3g</td><td>約9g</td><td>約110g</td></tr>
+        <tr><th>片栗粉</th><td>約3g</td><td>約9g</td><td>約130g</td></tr>
+        <tr><th>米（精白米・生）</th><td>―</td><td>―</td><td>約170g※（1合180ml＝約150g）</td></tr>
+        <tr><th>味噌</th><td>約6g</td><td>約18g</td><td>約230g</td></tr>
+        <tr><th>バター（有塩）</th><td>約4g</td><td>約12g</td><td>約180g</td></tr>
+        <tr><th>はちみつ</th><td>約7g</td><td>約21g</td><td>約280g</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">※醤油のカップ1は公開表により約230〜240g、米のカップ1（200ml）は表により約160〜170gと幅があります。このツールでは醤油 約230g、米 約170g（農林水産省の表）を計算に使っています。米はスプーン換算の公開値を確認できなかったため、合・カップ・ml・gのみ対応しています。</p>
+  </section>
+
+  <section class="card">
+    <h2>よくある質問</h2>
+    <p><strong>大さじ1は何グラムですか？</strong><br>材料で変わります。水は約15g、醤油・塩・味噌は約18g、砂糖（上白糖）・小麦粉・片栗粉は約9g、油・バターは約12gが目安です。</p>
+    <p><strong>カップ1は何mlですか？</strong><br>日本の計量カップ1杯は200mlです。お米用の1合カップは180mlで、精白米 約150gにあたります。混同にご注意ください。</p>
+    <p><strong>少々・ひとつまみは？</strong><br>定義の幅が大きいため計算には入れていません。一般には少々＝小さじ約1/8、ひとつまみ＝小さじ約1/4とされることが多い、という程度の目安です。</p>
+  </section>
+
+  <section class="card">
+    <h2>出典とご注意</h2>
+    <p class="note">本ツールのグラム換算は、計量スプーン・カップですりきり量った場合の目安です。材料の種類・状態・量り方（押し固め、山盛りなど）により実際の重さは変わります。正確さが必要な場合はキッチンスケールで量ってください。数値は大阪市・山崎製パン・農林水産省等の公開表をもとにしています（2026年12月確認）。</p>
+    <p class="note">出典：
+      <a href="https://www.city.osaka.lg.jp/kenko/page/0000017084.html" target="_blank" rel="noopener">大阪市「カップ・スプーンによる食品の重量(g)」</a>／
+      <a href="https://recipe.yamazakipan.co.jp/welcome/cooking_rules.html" target="_blank" rel="noopener">山崎製パン「調理ルールについて」</a>／
+      <a href="https://www.maff.go.jp/j/syouan/keikaku/soukatu/okome_summary/02/charact_eristic_01.html" target="_blank" rel="noopener">農林水産省「米の調理特性」</a>／
+      <a href="https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/007/300/122404.pdf" target="_blank" rel="noopener">広島市 計量表示表（PDF）</a>
+    </p>
+  </section>
+
+  <footer>
+  <nav aria-label="他の無料ツール" style="margin:24px 0 0;padding:20px 0 0;border-top:1px solid rgba(127,127,127,.35);font-size:14px;line-height:1.6;text-align:left">
+    <p style="margin:0 0 10px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.75">ほかの無料ツール</p>
+    <ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px">
+      <li><a href="/calc-tools/freelance-rate/" hreflang="en" style="color:inherit;text-underline-offset:3px">Freelance Rate Calculator (English)</a></li>
+      <li><a href="/calc-tools/freelance-tax-set-aside/" hreflang="en" style="color:inherit;text-underline-offset:3px">Freelance Tax Set-Aside Calculator (English)</a></li>
+      <li><a href="/calc-tools/compound/" hreflang="en" style="color:inherit;text-underline-offset:3px">Compound Interest Calculator (English)</a></li>
+      <li><a href="/calc-tools/salary-to-hourly/" hreflang="en" style="color:inherit;text-underline-offset:3px">Salary to Hourly Calculator (English)</a></li>
+      <li><a href="/calc-tools/work-hours/" hreflang="en" style="color:inherit;text-underline-offset:3px">Work Hours / Time Card Calculator (English)</a></li>
+      <li><a href="/calc-tools/overtime-pay/" hreflang="en" style="color:inherit;text-underline-offset:3px">Overtime Pay Calculator (English)</a></li>
+      <li><a href="/calc-tools/furusato-tax/" style="color:inherit;text-underline-offset:3px">ふるさと納税 控除上限シミュレーター</a></li>
+      <li><a href="/calc-tools/compound/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">積立シミュレーター</a></li>
+      <li><a href="/calc-tools/freelance-tedori/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">フリーランス手取り計算機</a></li>
+      <li><a href="/calc-tools/mortgage-prepay/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">住宅ローン繰上返済シミュレーター</a></li>
+      <li><a href="/calc-tools/electricity-cost/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">電気代計算機</a></li>
+      <li><span aria-current="page" style="font-weight:700">料理の計量換算 <span style="font-weight:400;opacity:.7">(このページ)</span></span></li>
+    </ul>
+  </nav>
+  <nav aria-label="サイト情報" style="margin:14px 0 0;padding:14px 0 0;border-top:1px solid rgba(127,127,127,.25);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px;text-align:left">
+    <a href="/calc-tools/" style="color:inherit;text-underline-offset:3px">ツール一覧</a>
+    <a href="/calc-tools/about/" style="color:inherit;text-underline-offset:3px">About</a>
+    <a href="/calc-tools/privacy/" style="color:inherit;text-underline-offset:3px">Privacy</a>
+    <a href="/calc-tools/contact/" style="color:inherit;text-underline-offset:3px">Contact</a>
+  </nav>
+  </footer>
+</main>
+<script>
+/*CALC_START*/
+// 単一データ表（単一ソース）：材料ごとにスプーン基準 tbsp_g とカップ基準 cup_g を併記する。
+// スプーン入力は tbsp_g、カップ入力は cup_g を使う（公開表の実測目安に合わせるため）。
+var INGREDIENTS = [
+  {id:"water",    name:"水",               tbsp_g:15,   cup_g:200, note:""},
+  {id:"milk",     name:"牛乳",             tbsp_g:15,   cup_g:210, note:"カップ1は約210g（スプーンの約15gからの単純計算より少し重め）です。"},
+  {id:"shoyu",    name:"醤油（濃口）",     tbsp_g:18,   cup_g:230, note:"カップ1は公開表により約230〜240gと幅があります。"},
+  {id:"mirin",    name:"みりん（本みりん）", tbsp_g:18, cup_g:230, note:""},
+  {id:"sake",     name:"酒",               tbsp_g:15,   cup_g:200, note:""},
+  {id:"vinegar",  name:"酢",               tbsp_g:15,   cup_g:200, note:""},
+  {id:"oil",      name:"油",               tbsp_g:12,   cup_g:180, note:""},
+  {id:"sugar",    name:"砂糖（上白糖）",   tbsp_g:9,    cup_g:130, note:"グラニュー糖はこれより重くなります（対象外）。"},
+  {id:"salt",     name:"塩（食塩）",       tbsp_g:18,   cup_g:240, note:"粗塩はこれより軽くなります（対象外）。"},
+  {id:"flour",    name:"小麦粉（薄力粉）", tbsp_g:9,    cup_g:110, note:"ふんわりすくってすりきってください。"},
+  {id:"katakuri", name:"片栗粉",           tbsp_g:9,    cup_g:130, note:""},
+  {id:"rice",     name:"米（精白米・生）", tbsp_g:null, cup_g:170, go_g:150, note:"1合（180ml）＝約150g、カップ1（200ml）＝約170g（農林水産省の表。ほかの表では約160g）。トントン叩いて詰めないでください。スプーン換算は公開値を確認できなかったため対応していません。"},
+  {id:"miso",     name:"味噌",             tbsp_g:18,   cup_g:230, note:"すきまなく詰めて平らにならしてください。"},
+  {id:"butter",   name:"バター（有塩）",   tbsp_g:12,   cup_g:180, note:"温度や溶かし方で量り方が変わります。"},
+  {id:"honey",    name:"はちみつ",         tbsp_g:21,   cup_g:280, note:""}
+];
+var UNIT_ML = {tbsp:15, tsp:5, cup:200, go:180};
+// unit: tbsp|tsp|cup|go|ml|g, value: 数値。戻り値: 各単位の数値（rice の tbsp/tsp は null）
+function convert(ing, unit, value){
+  var ml, g;
+  var spoonDensity = ing.tbsp_g !== null ? ing.tbsp_g / 15 : ing.go_g / 180; // ml・g換算の基準
+  if (unit === "tbsp"){ ml = value * 15;  g = value * ing.tbsp_g; }
+  else if (unit === "tsp"){ ml = value * 5; g = value * ing.tbsp_g / 3; }
+  else if (unit === "cup"){ ml = value * 200; g = value * ing.cup_g; }
+  else if (unit === "go"){ ml = value * 180; g = value * ing.go_g; }
+  else if (unit === "ml"){ ml = value; g = value * spoonDensity; }
+  else if (unit === "g"){ g = value; ml = value / spoonDensity; }
+  else { throw new Error("unknown unit: " + unit); }
+  return {
+    tbsp: ing.tbsp_g !== null ? (unit === "g" ? g / ing.tbsp_g : ml / 15) : null,
+    tsp:  ing.tbsp_g !== null ? (unit === "g" ? g / ing.tbsp_g * 3 : ml / 5) : null,
+    cup:  unit === "g" ? g / ing.cup_g : ml / 200,
+    go:   ing.go_g ? (unit === "g" ? g / ing.go_g : ml / 180) : null,
+    ml: ml,
+    g: g
+  };
+}
+/*CALC_END*/
+
+(function(){
+  var sel = document.getElementById("ingredient");
+  var chips = document.getElementById("chips");
+  INGREDIENTS.forEach(function(ing){
+    var opt = document.createElement("option");
+    opt.value = ing.id; opt.textContent = ing.name;
+    sel.appendChild(opt);
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "preset"; b.textContent = ing.name; b.dataset.id = ing.id;
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function(){ sel.value = ing.id; onIngredient(); });
+    chips.appendChild(b);
+  });
+  sel.value = "shoyu";
+
+  var inputs = {};
+  document.querySelectorAll("input[data-unit]").forEach(function(el){ inputs[el.dataset.unit] = el; });
+  var summary = "";
+
+  function current(){ return INGREDIENTS.filter(function(i){ return i.id === sel.value; })[0]; }
+  function trim(n, dec){
+    var s = n.toFixed(dec);
+    if (s.indexOf(".") >= 0) s = s.replace(/\.?0+$/, "");
+    return s;
+  }
+  function fmtG(n){ return n < 10 ? trim(n, 1) : String(Math.round(n)); }
+  function fmtMl(n){ return n < 10 ? trim(n, 1) : trim(n, 1); }
+  function fmtSpoon(n){ return trim(n, 2); }
+  function fmtCup(n){ return trim(n, 3); }
+  function practical(tbsp){
+    if (tbsp === null || !(tbsp > 0)) return "";
+    var whole = Math.floor(tbsp + 1e-9);
+    var tsp = Math.round((tbsp - whole) * 3 * 2) / 2; // 小さじ0.5刻み
+    if (tsp >= 3){ whole += 1; tsp = 0; }
+    if (whole === 0 && tsp === 0) return "";
+    if (tsp === 0) return "大さじ" + whole;
+    if (whole === 0) return "小さじ約" + trim(tsp, 1);
+    return "大さじ" + whole + "と小さじ約" + trim(tsp, 1);
+  }
+  var UNIT_LABEL = {tbsp:"大さじ", tsp:"小さじ", cup:"カップ", go:"合", ml:"ml", g:"g"};
+
+  function render(sourceUnit, value){
+    var ing = current();
+    var r = convert(ing, sourceUnit, value);
+    Object.keys(inputs).forEach(function(u){
+      if (u === sourceUnit) return;
+      var v = r[u];
+      inputs[u].value = (v === null || v === undefined) ? "" :
+        (u === "g" ? fmtG(v) : u === "ml" ? fmtMl(v) : u === "cup" || u === "go" ? fmtCup(v) : fmtSpoon(v));
+    });
+    document.getElementById("resultTitle").textContent = ing.name + " の換算結果（目安）";
+    document.getElementById("resultBig").textContent =
+      "約" + fmtG(r.g) + "g ＝ " + fmtMl(r.ml) + "ml";
+    var parts = [];
+    if (r.tbsp !== null) parts.push("大さじ約" + fmtSpoon(r.tbsp) + "（小さじ約" + fmtSpoon(r.tsp) + "）");
+    parts.push("カップ約" + fmtCup(r.cup));
+    if (r.go !== null) parts.push("約" + fmtCup(r.go) + "合");
+    var prac = practical(r.tbsp);
+    document.getElementById("resultPractical").textContent =
+      parts.join(" ／ ") + (prac ? "　量り方の目安：" + prac : "");
+    var inputLabel = (sourceUnit === "ml" || sourceUnit === "g")
+      ? trim(value, 2) + UNIT_LABEL[sourceUnit]
+      : UNIT_LABEL[sourceUnit] + trim(value, 2);
+    summary = ing.name + " " + inputLabel + " = " + fmtMl(r.ml) + "ml = 約" + fmtG(r.g) + "g";
+    document.getElementById("copyStatus").textContent = "";
+  }
+
+  function anchorNote(){
+    var ing = current();
+    var el = document.getElementById("anchorNote");
+    if (ing.tbsp_g === null){
+      el.textContent = "※ ml・gの換算は1合（180ml）＝約150gを基準にしています。カップ入力ではカップ1（200ml）＝約170gを使うため、経由する単位で結果が少し変わります。";
+      return;
+    }
+    var spoonCup = ing.tbsp_g / 15 * 200;
+    if (Math.abs(spoonCup - ing.cup_g) / ing.cup_g > 0.02){
+      el.textContent = "※ スプーン基準（大さじ1＝約" + ing.tbsp_g + "g）とカップ基準（カップ1＝約" + ing.cup_g +
+        "g）は公開表の実測目安のため単純な比例になりません。ml・gから換算する場合はスプーン基準を使うので、カップ経由の結果と少し変わることがあります（例：油 カップ1/2＝約90g、100mlからだと約80g）。";
+    } else {
+      el.textContent = "";
+    }
+  }
+
+  function hayami(){
+    var ing = current();
+    document.getElementById("hayamiTitle").textContent = "早見表：" + ing.name;
+    var rows = ing.tbsp_g !== null
+      ? [["小さじ1","tsp",1],["大さじ1","tbsp",1],["大さじ3","tbsp",3],["カップ1/2","cup",0.5],["カップ1","cup",1]]
+      : [["1合","go",1],["2合","go",2],["カップ1/2","cup",0.5],["カップ1","cup",1]];
+    document.getElementById("hayamiBody").innerHTML = rows.map(function(row){
+      var r = convert(ing, row[1], row[2]);
+      return "<tr><th>" + row[0] + "</th><td>" + fmtMl(r.ml) + "ml</td><td>約" + fmtG(r.g) + "g</td></tr>";
+    }).join("");
+  }
+
+  function onIngredient(){
+    var ing = current();
+    document.querySelectorAll("#chips .preset").forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.id === ing.id ? "true" : "false");
+    });
+    document.getElementById("ingNote").textContent = ing.note ? " " + ing.note : "";
+    document.getElementById("goWrap").hidden = !ing.go_g;
+    var spoonless = ing.tbsp_g === null;
+    inputs.tbsp.disabled = spoonless;
+    inputs.tsp.disabled = spoonless;
+    document.querySelectorAll(".frac").forEach(function(b){
+      b.disabled = spoonless && (b.dataset.unit === "tbsp" || b.dataset.unit === "tsp");
+    });
+    anchorNote(); hayami();
+    if (spoonless){ inputs.go.value = 2; render("go", 2); }
+    else { inputs.tbsp.value = 1; render("tbsp", 1); }
+  }
+
+  Object.keys(inputs).forEach(function(u){
+    inputs[u].addEventListener("input", function(){
+      var v = parseFloat(inputs[u].value);
+      if (!(v >= 0)) return;
+      render(u, v);
+    });
+  });
+  document.querySelectorAll(".frac").forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = parseFloat(b.dataset.value);
+      inputs[b.dataset.unit].value = trim(v, 2);
+      render(b.dataset.unit, v);
+    });
+  });
+  sel.addEventListener("change", onIngredient);
+  document.getElementById("copy").addEventListener("click", function(){
+    var status = document.getElementById("copyStatus");
+    if (!summary){ status.textContent = "先に入力してください。"; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(summary).then(function(){
+        status.textContent = "コピーしました：" + summary;
+      }, function(){
+        status.textContent = "コピーできませんでした。ブラウザの許可をご確認ください。";
+      });
+    } else {
+      status.textContent = "このブラウザでは自動コピーに対応していません。";
+    }
+  });
+
+  onIngredient();
+  inputs.tbsp.value = 3;
+  render("tbsp", 3);
+})();
+</script>
+</body>
+</html>

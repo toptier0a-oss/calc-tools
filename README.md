@@ -1,6 +1,6 @@
 # Calc Tools
 
-Eleven free, single-page calculators. No accounts, no tracking of inputs, no external dependencies.
+Twelve free, single-page calculators. No accounts, no tracking of inputs, no external dependencies.
 
 | Path | Tool | Language |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ Eleven free, single-page calculators. No accounts, no tracking of inputs, no ext
 | [`/freelance-tedori/ja/`](https://toptier0a-oss.github.io/calc-tools/freelance-tedori/ja/) | フリーランス手取り計算機 — 売上から所得税・住民税・国保・年金・個人事業税を引いた手取り | JA |
 | [`/mortgage-prepay/ja/`](https://toptier0a-oss.github.io/calc-tools/mortgage-prepay/ja/) | 住宅ローン繰上返済シミュレーター — 期間短縮型で短くなる期間と減る利息、手数料を引いた実質メリット | JA |
 | [`/electricity-cost/ja/`](https://toptier0a-oss.github.io/calc-tools/electricity-cost/ja/) | 電気代計算機 — 家電の消費電力（W）と使用時間から1時間・1日・1か月・1年の電気代と月間使用量（kWh）を計算（目安単価31円/kWhは変更可能） | JA |
+| [`/cooking-units/ja/`](https://toptier0a-oss.github.io/calc-tools/cooking-units/ja/) | 料理の計量換算 — 大さじ（15ml）・小さじ（5ml）・カップ（200ml）・合（180ml）とgを材料ごとの目安重量で相互換算（すりきり基準、小麦粉などはスプーンとカップで別アンカー） | JA |
 
 ## Structure
 
@@ -33,6 +34,7 @@ furusato-tax/         Japanese calculator
 freelance-tedori/ja/  Japanese フリーランス手取り計算機
 mortgage-prepay/ja/   Japanese 住宅ローン繰上返済シミュレーター
 electricity-cost/ja/  Japanese 電気代計算機
+cooking-units/ja/    Japanese 料理の計量換算（大さじ・小さじ・カップ↔g/ml）
 about/                about the site and how the tools work
 privacy/              privacy policy (inputs never leave the browser, ad cookies)
 contact/              contact page (toptier0a@gmail.com)
