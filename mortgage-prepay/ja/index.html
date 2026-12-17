@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>住宅ローン繰上返済シミュレーター｜期間短縮で利息はいくら減る？</title>
+<meta name="description" content="住宅ローンの残高・金利・残り期間と繰上返済額を入れるだけで、期間短縮型の繰上返済で短くなる期間と減る利息を無料で計算できます。手数料を引いた実質メリットも表示。登録不要。">
+<link rel="canonical" href="https://toptier0a-oss.github.io/calc-tools/mortgage-prepay/ja/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calc Tools">
+<meta property="og:title" content="住宅ローン繰上返済シミュレーター｜期間短縮で利息はいくら減る？">
+<meta property="og:description" content="残高・金利・残り期間と繰上返済額から、短くなる期間と減る利息をその場で計算。手数料を引いた実質メリットもわかります。登録不要・無料。">
+<meta property="og:url" content="https://toptier0a-oss.github.io/calc-tools/mortgage-prepay/ja/">
+<meta name="twitter:card" content="summary">
+<!-- AdSense: keep ads below the calculator so the tool stays usable. -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3106721699398914" crossorigin="anonymous"></script>
+<style>
+  :root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--accent:#2563eb;--border:#e3e3e0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.45rem;line-height:1.4;margin:8px 0}
+  h2{font-size:1.1rem;margin:0 0 10px}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+  label{display:block;font-weight:600;margin:14px 0 4px}
+  label:first-child{margin-top:0}
+  .hint{font-weight:400;color:var(--muted);font-size:.85rem}
+  input{width:100%;padding:10px 12px;font-size:1rem;border:1px solid var(--border);border-radius:8px}
+  button{width:100%;margin-top:20px;padding:13px;font-size:1rem;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:10px;cursor:pointer}
+  .result{display:none}
+  .big{font-size:1.6rem;font-weight:800;color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th,td{padding:8px 4px;border-bottom:1px solid var(--border);text-align:left}
+  td{text-align:right;font-variant-numeric:tabular-nums}
+  .note{color:var(--muted);font-size:.85rem}
+  details{margin:0 0 10px}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:6px 0 0;color:var(--muted);font-size:.92rem}
+  footer{color:var(--muted);font-size:.85rem;margin-top:24px}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <h1>住宅ローン繰上返済シミュレーター</h1>
+  <p class="lead">期間短縮型の繰上返済で、返済期間が何年何か月短くなり、利息がいくら減るかを計算します。手数料を引いた実質メリットまで出します。登録不要・無料です。</p>
+
+  <section class="card">
+    <label for="balance">ローン残高 <span class="hint">（円）</span></label>
+    <input id="balance" type="number" inputmode="numeric" value="30000000" min="0">
+    <label for="rate">金利 <span class="hint">（年率 %）</span></label>
+    <input id="rate" type="number" inputmode="decimal" value="1.5" min="0" step="0.01">
+    <label for="years">残りの返済期間 <span class="hint">（年）</span></label>
+    <input id="years" type="number" inputmode="numeric" value="30" min="1" max="50">
+    <label for="prepay">繰上返済額 <span class="hint">（円・今回まとめて返す分）</span></label>
+    <input id="prepay" type="number" inputmode="numeric" value="1000000" min="0">
+    <label for="fee">繰上返済手数料 <span class="hint">（円・分からなければ 0）</span></label>
+    <input id="fee" type="number" inputmode="numeric" value="0" min="0">
+    <button id="calc" type="button">計算する</button>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div>減る利息（手数料を引く前）</div>
+    <div class="big" id="interestSaved">-</div>
+    <table>
+      <tr><th>毎月の返済額（元利均等）</th><td id="monthly">-</td></tr>
+      <tr><th>短くなる期間</th><td id="monthsSaved">-</td></tr>
+      <tr><th>繰上返済後の残高</th><td id="newBalance">-</td></tr>
+      <tr><th>手数料を引いた実質メリット</th><td id="netBenefit">-</td></tr>
+    </table>
+    <p class="note">※ 期間短縮型（毎月の返済額は変えず、期間を短くする方式）の概算です。金利が将来変わる変動金利、ボーナス返済、返済額軽減型、住宅ローン控除への影響は含みません。実際の金額は金融機関の試算でご確認ください。</p>
+  </section>
+
+  <section class="card">
+    <h2>繰上返済が効く理由</h2>
+    <p>住宅ローンの利息は「残高 × 金利」で決まります。早い時期に残高を減らすほど、その後の全期間にわたって利息が減るため、同じ100万円でも返済開始から近い時期ほど効果が大きくなります。</p>
+    <p>ただし、手元の現金を減らしすぎると急な出費に対応できなくなります。生活防衛資金を残したうえで、余剰分だけを繰上返済に回すのが基本です。手数料がかかる金融機関では、手数料を引いてもメリットが残るか、このページの「実質メリット」で確認してください。</p>
+  </section>
+
+  <section class="card">
+    <h2>よくある質問</h2>
+    <details>
+      <summary>期間短縮型と返済額軽減型はどう違いますか？</summary>
+      <p>期間短縮型は毎月の返済額を変えずに返済期間を短くする方式で、利息の減少効果が大きいのが特徴です。返済額軽減型は期間を変えずに毎月の負担を軽くする方式で、家計のゆとりを優先したいときに選ばれます。このページは期間短縮型だけを計算します。</p>
+    </details>
+    <details>
+      <summary>繰上返済には手数料がかかりますか？</summary>
+      <p>金融機関や商品によって異なります。定められた回数までは無料、それ以降は数千円から1万円程度といった形が一般的ですが、最近は手数料無料の商品も増えています。手数料は上の入力欄に入れると、実質メリットに反映されます。</p>
+    </details>
+    <details>
+      <summary>変動金利でも同じ計算でいいですか？</summary>
+      <p>いいえ。この計算は「金利が残り期間ずっと変わらない」と仮定しています。変動金利では将来の金利次第で結果が変わるため、現在の金利のほかに、1%上がった場合などでも試して幅を持たせてください。</p>
+    </details>
+  </section>
+
+  <nav aria-label="ほかの無料ツール" style="margin:22px 0 0;padding:18px 0 0;border-top:1px solid rgba(127,127,127,.35);font-size:14px;line-height:1.7">
+    <p style="margin:0 0 8px;font-weight:700;font-size:13px;opacity:.75">ほかの無料ツール</p>
+    <ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px">
+      <li><a href="/calc-tools/furusato-tax/" style="color:inherit">ふるさと納税 控除上限シミュレーター</a></li>
+      <li><a href="/calc-tools/compound/ja/" style="color:inherit">積立シミュレーター（複利）</a></li>
+      <li><a href="/calc-tools/freelance-tedori/ja/" style="color:inherit">フリーランス手取り計算機</a></li>
+      <li><span aria-current="page" style="font-weight:700">住宅ローン繰上返済シミュレーター <span style="font-weight:400;opacity:.7">(このページ)</span></span></li>
+      <li><a href="/calc-tools/freelance-rate/" hreflang="en" style="color:inherit">Freelance Rate Calculator（英語）</a></li>
+      <li><a href="/calc-tools/freelance-tax-set-aside/" hreflang="en" style="color:inherit">Freelance Tax Set-Aside Calculator（英語）</a></li>
+      <li><a href="/calc-tools/compound/" hreflang="en" style="color:inherit">Compound Interest Calculator（英語）</a></li>
+    </ul>
+  </nav>
+
+  <nav aria-label="サイト情報" style="margin:14px 0 0;padding:14px 0 0;border-top:1px solid rgba(127,127,127,.25);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px">
+    <a href="/calc-tools/about/" style="color:inherit">About</a>
+    <a href="/calc-tools/privacy/" style="color:inherit">Privacy</a>
+    <a href="/calc-tools/contact/" style="color:inherit">Contact</a>
+  </nav>
+
+  <footer>※ 元利均等返済・金利固定の前提で、毎月の返済額を変えずに期間を短くする計算です。ボーナス返済や住宅ローン控除、団体信用生命保険料は含みません。実際の返済額・手数料は金融機関の試算でご確認ください。</footer>
+</main>
+<script>
+(function(){
+  var yen = function(n){ return Math.round(n).toLocaleString("ja-JP") + "円"; };
+  function amortize(balance, monthlyRate, payment){
+    var months = 0, interest = 0, b = balance;
+    while (b > 0.5 && months < 1200){
+      var i = b * monthlyRate;
+      interest += i;
+      b = b + i - payment;
+      months++;
+    }
+    return {months: months, interest: interest};
+  }
+  document.getElementById("calc").addEventListener("click", function(){
+    var balance = parseFloat(document.getElementById("balance").value) || 0;
+    var rate = (parseFloat(document.getElementById("rate").value) || 0) / 100;
+    var years = parseFloat(document.getElementById("years").value) || 0;
+    var prepay = parseFloat(document.getElementById("prepay").value) || 0;
+    var fee = parseFloat(document.getElementById("fee").value) || 0;
+    var n = Math.round(years * 12);
+    if (balance <= 0 || n <= 0 || prepay < 0){ alert("残高と残り期間を正しく入力してください。"); return; }
+    if (prepay >= balance){ alert("繰上返済額が残高以上です。全額返済の場合は金融機関にご確認ください。"); return; }
+    var r = rate / 12;
+    var payment = r === 0 ? balance / n
+      : balance * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+    var before = amortize(balance, r, payment);
+    var after = amortize(balance - prepay, r, payment);
+    var savedMonths = before.months - after.months;
+    var savedInterest = before.interest - after.interest;
+    document.getElementById("interestSaved").textContent = yen(savedInterest);
+    document.getElementById("monthly").textContent = yen(payment);
+    document.getElementById("monthsSaved").textContent =
+      Math.floor(savedMonths / 12) + "年" + (savedMonths % 12) + "か月";
+    document.getElementById("newBalance").textContent = yen(balance - prepay);
+    document.getElementById("netBenefit").textContent = yen(savedInterest - fee);
+    document.getElementById("result").style.display = "block";
+  });
+})();
+</script>
+</body>
+</html>
