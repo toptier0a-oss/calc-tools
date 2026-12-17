@@ -1,6 +1,6 @@
 # Calc Tools
 
-Nine free, single-page calculators. No accounts, no tracking of inputs, no external dependencies.
+Ten free, single-page calculators. No accounts, no tracking of inputs, no external dependencies.
 
 | Path | Tool | Language |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Nine free, single-page calculators. No accounts, no tracking of inputs, no exter
 | [`/compound/`](https://toptier0a-oss.github.io/calc-tools/compound/) | Compound Interest Calculator — future value from monthly contributions, inflation-adjusted value, and the monthly amount needed to hit a savings goal | EN |
 | [`/salary-to-hourly/`](https://toptier0a-oss.github.io/calc-tools/salary-to-hourly/) | Salary to Hourly Calculator — annual salary to hourly, daily, weekly, biweekly and monthly pay, with your real hours and weeks worked and the 1.5× overtime rate | EN |
 | [`/work-hours/`](https://toptier0a-oss.github.io/calc-tools/work-hours/) | Work Hours / Time Card Calculator — clock-in and clock-out times per day to daily and weekly hours (decimal and H:MM) and weekly, biweekly and monthly pay; handles overnight shifts | EN |
+| [`/overtime-pay/`](https://toptier0a-oss.github.io/calc-tools/overtime-pay/) | Overtime Pay Calculator — hourly rate plus overtime hours to time-and-a-half (1.5×) / double-time (2×) pay, weekly, biweekly and monthly totals, the extra overtime premium and the effective hourly rate | EN |
 | [`/furusato-tax/`](https://toptier0a-oss.github.io/calc-tools/furusato-tax/) | ふるさと納税 控除上限シミュレーター — estimates the donation ceiling that keeps the out-of-pocket cost at ¥2,000 | JA |
 | [`/compound/ja/`](https://toptier0a-oss.github.io/calc-tools/compound/ja/) | 積立・複利シミュレーター — 毎月の積立から将来の資産額・実質価値・目標達成に必要な積立額を計算 | JA |
 | [`/freelance-tedori/ja/`](https://toptier0a-oss.github.io/calc-tools/freelance-tedori/ja/) | フリーランス手取り計算機 — 売上から所得税・住民税・国保・年金・個人事業税を引いた手取り | JA |
@@ -25,6 +26,7 @@ freelance-tax-set-aside/  English tax set-aside calculator
 compound/             English compound interest calculator
 salary-to-hourly/     English salary to hourly calculator
 work-hours/           English work hours / time card calculator
+overtime-pay/         English overtime pay calculator
 compound/ja/          Japanese 積立・複利シミュレーター
 furusato-tax/         Japanese calculator
 freelance-tedori/ja/  Japanese フリーランス手取り計算機
