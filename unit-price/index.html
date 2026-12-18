@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit Price Comparison Calculator — Which Pack Is Actually Cheaper?</title>
+<meta name="description" content="Compare two or more products by price per 100 g, per litre or per item — grams, kilograms, ounces, pounds, ml, litres, fl oz or count. See the cheapest pack and how much more the others cost. Free, no sign-up, runs in your browser.">
+<link rel="canonical" href="https://toptier0a-oss.github.io/calc-tools/unit-price/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calc Tools">
+<meta property="og:title" content="Unit Price Comparison Calculator — Which Pack Is Actually Cheaper?">
+<meta property="og:description" content="Enter each product's price and size and compare the true price per 100 g, per litre or per item, with the percentage difference. Free, no sign-up.">
+<meta property="og:url" content="https://toptier0a-oss.github.io/calc-tools/unit-price/">
+<meta name="twitter:card" content="summary">
+<!-- AdSense: ads stay outside the calculator so the tool remains usable. -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3106721699398914" crossorigin="anonymous"></script>
+<style>
+  :root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--accent:#2563eb;--border:#e3e3e0;--good:#15803d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.45rem;line-height:1.4;margin:8px 0}
+  h2{font-size:1.1rem;margin-top:0}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+  label{display:block;font-weight:600;margin:14px 0 4px}
+  .hint{font-weight:400;color:var(--muted);font-size:.85rem}
+  input,select{width:100%;padding:10px 12px;font-size:1rem;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+  .item-row{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr auto;gap:8px;margin-bottom:8px;align-items:center}
+  .item-row .remove{width:auto;margin:0;padding:10px 12px;background:#fff;color:#b91c1c;border:1px solid var(--border);font-weight:600}
+  @media (max-width:560px){.item-row{grid-template-columns:1fr 1fr}.item-row .name{grid-column:1/-1}}
+  button{width:100%;margin-top:16px;padding:13px;font-size:1rem;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:10px;cursor:pointer}
+  .secondary{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  .result{display:none}
+  .big{font-size:1.35rem;font-weight:800;color:var(--good)}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th,td{padding:8px 4px;border-bottom:1px solid var(--border);text-align:left}
+  td{text-align:right;font-variant-numeric:tabular-nums}
+  td:first-child{text-align:left}
+  tr.best td{font-weight:700;color:var(--good)}
+  .note{color:var(--muted);font-size:.85rem}
+  .error{color:#b91c1c;font-size:.9rem;min-height:1.2em}
+  footer{color:var(--muted);font-size:.85rem;margin-top:24px}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Unit Price Comparison Calculator</h1>
+  <p class="lead">A bigger pack is not always better value, and a sale price can hide a smaller size. Enter each product's price and pack size — in grams, kilograms, ounces, pounds, millilitres, litres, fluid ounces or pieces — and this converts them all to the same basis (per 100&nbsp;g, per litre, or per item) so you can see which is really cheapest, and by how much. Free, no sign-up, runs in your browser; nothing you type is sent anywhere.</p>
+
+  <section class="card">
+    <label for="currency">Currency</label>
+    <select id="currency">
+      <option value="USD" selected>USD ($)</option>
+      <option value="EUR">EUR (€)</option>
+      <option value="GBP">GBP (£)</option>
+      <option value="JPY">JPY (¥)</option>
+      <option value="KRW">KRW (₩)</option>
+      <option value="AUD">AUD ($)</option>
+      <option value="CAD">CAD ($)</option>
+    </select>
+
+    <label>Products to compare <span class="hint">(name optional — price, size and unit are what count; keep to one kind: weight, volume, or count)</span></label>
+    <div id="rows"></div>
+    <button id="addRow" class="secondary" type="button">+ Add another product</button>
+    <p class="error" id="error"></p>
+    <button id="calc" type="button">Compare unit prices</button>
+  </section>
+
+  <section class="card result" id="result">
+    <h2>Result</h2>
+    <p><span class="big" id="verdict">-</span></p>
+    <table>
+      <thead><tr><th>Product</th><th id="basisHead">Price per 100 g</th><th>vs cheapest</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <p class="note" id="equiv"></p>
+    <p class="note">Unit price is only one part of value: a cheaper-per-gram bulk pack still wastes money if some of it spoils before you use it, and quality, ingredients and storage space matter too. This comparison uses the prices and sizes you enter — it does not check any store's current price.</p>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <p>Each price is divided by its pack size after converting the size to a common unit: weight to grams (1&nbsp;kg = 1,000&nbsp;g, 1&nbsp;oz = 28.349523125&nbsp;g, 1&nbsp;lb = 453.59237&nbsp;g), volume to millilitres (1&nbsp;L = 1,000&nbsp;ml, 1&nbsp;US fl&nbsp;oz = 29.5735295625&nbsp;ml), or count to pieces. Weight results are shown per 100&nbsp;g, volume per litre, and count per item. The percentage column shows how much more each product costs per unit than the cheapest one.</p>
+    <p>Example: $4.50 for 500&nbsp;g is $0.90 per 100&nbsp;g, while $7.99 for 1&nbsp;kg is $0.80 per 100&nbsp;g (0.799 before rounding) — so the 500&nbsp;g pack costs about 12.6% more per gram, even though its shelf price is lower.</p>
+  </section>
+
+  <footer>
+    <p>Estimates based on the prices and sizes you enter. This page does not store or transmit your entries.</p>
+    <nav aria-label="More free calculators">
+      <p><strong>More free calculators:</strong>
+      <a href="/calc-tools/freelance-rate/">Freelance Rate Calculator</a> ·
+      <a href="/calc-tools/freelance-tax-set-aside/">Freelance Tax Set-Aside Calculator</a> ·
+      <a href="/calc-tools/compound/">Compound Interest Calculator</a> ·
+      <a href="/calc-tools/salary-to-hourly/">Salary to Hourly Calculator</a> ·
+      <a href="/calc-tools/work-hours/">Work Hours / Time Card Calculator</a> ·
+      <a href="/calc-tools/overtime-pay/">Overtime Pay Calculator</a> ·
+      <a href="/calc-tools/electricity-cost/">Electricity Cost Calculator</a> ·
+      <a href="/calc-tools/subscription-cost/">Subscription Cost Calculator</a> ·
+      <span aria-current="page"><strong>Unit Price Comparison Calculator</strong> (this page)</span></p>
+      <p><strong>Japanese tools:</strong>
+      <a href="/calc-tools/furusato-tax/" hreflang="ja">ふるさと納税 控除上限シミュレーター</a> ·
+      <a href="/calc-tools/compound/ja/" hreflang="ja">積立シミュレーター（複利）</a> ·
+      <a href="/calc-tools/freelance-tedori/ja/" hreflang="ja">フリーランス手取り計算機</a> ·
+      <a href="/calc-tools/mortgage-prepay/ja/" hreflang="ja">住宅ローン繰上返済シミュレーター</a> ·
+      <a href="/calc-tools/electricity-cost/ja/" hreflang="ja">電気代計算機</a> ·
+      <a href="/calc-tools/cooking-units/ja/" hreflang="ja">料理の計量換算</a> ·
+      <a href="/calc-tools/recipe-scaler/ja/" hreflang="ja">レシピの分量計算</a> ·
+      <a href="/calc-tools/ingredient-grams/ja/" hreflang="ja">食材のグラム換算</a></p>
+    </nav>
+  </footer>
+</main>
+<script>
+(function(){
+  // factor = how many base units (g / ml / piece) one of this unit contains
+  var UNITS = {
+    g:    {cat:"weight", factor:1,              label:"g"},
+    kg:   {cat:"weight", factor:1000,           label:"kg"},
+    oz:   {cat:"weight", factor:28.349523125,   label:"oz"},
+    lb:   {cat:"weight", factor:453.59237,      label:"lb"},
+    ml:   {cat:"volume", factor:1,              label:"ml"},
+    l:    {cat:"volume", factor:1000,           label:"L"},
+    floz: {cat:"volume", factor:29.5735295625,  label:"fl oz"},
+    each: {cat:"count",  factor:1,              label:"items"}
+  };
+  var BASIS = {
+    weight:{per:100,  head:"Price per 100 g", altPer:1000, altLabel:"per kg"},
+    volume:{per:1000, head:"Price per litre", altPer:100,  altLabel:"per 100 ml"},
+    count: {per:1,    head:"Price per item",  altPer:12,   altLabel:"per dozen"}
+  };
+  var rowsEl = document.getElementById("rows");
+  var currencyEl = document.getElementById("currency");
+
+  function money(v){
+    var cur = currencyEl.value;
+    try{
+      return new Intl.NumberFormat(undefined,{style:"currency",currency:cur,
+        minimumFractionDigits:(cur==="JPY"||cur==="KRW")?0:2,
+        maximumFractionDigits:(cur==="JPY"||cur==="KRW")?0:4}).format(v);
+    }catch(e){ return v.toFixed(2) + " " + cur; }
+  }
+  function unitOptions(selected){
+    return Object.keys(UNITS).map(function(k){
+      return '<option value="'+k+'"'+(k===selected?" selected":"")+'>'+UNITS[k].label+'</option>';
+    }).join("");
+  }
+  function addRow(name, price, qty, unit){
+    if(rowsEl.children.length >= 6) return;
+    var div = document.createElement("div");
+    div.className = "item-row";
+    div.innerHTML =
+      '<input class="name" type="text" placeholder="Product name (optional)" value="'+(name||"")+'">' +
+      '<input class="price" type="number" inputmode="decimal" min="0" step="any" placeholder="Price" value="'+(price==null?"":price)+'">' +
+      '<input class="qty" type="number" inputmode="decimal" min="0" step="any" placeholder="Size" value="'+(qty==null?"":qty)+'">' +
+      '<select class="unit">'+unitOptions(unit||"g")+'</select>' +
+      '<button class="remove" type="button" aria-label="Remove product">×</button>';
+    div.querySelector(".remove").addEventListener("click", function(){
+      if(rowsEl.children.length > 2) div.remove();
+    });
+    rowsEl.appendChild(div);
+  }
+  addRow("Product A", 4.50, 500, "g");
+  addRow("Product B", 7.99, 1, "kg");
+  document.getElementById("addRow").addEventListener("click", function(){ addRow("", null, null, "g"); });
+
+  document.getElementById("calc").addEventListener("click", function(){
+    var errorEl = document.getElementById("error");
+    errorEl.textContent = "";
+    var items = [];
+    var rowEls = rowsEl.querySelectorAll(".item-row");
+    for(var i=0;i<rowEls.length;i++){
+      var r = rowEls[i];
+      var name = r.querySelector(".name").value.trim() || ("Product " + (i+1));
+      var price = parseFloat(r.querySelector(".price").value);
+      var qty = parseFloat(r.querySelector(".qty").value);
+      var unit = r.querySelector(".unit").value;
+      if(!(price > 0) || !(qty > 0)){
+        errorEl.textContent = "Enter a price and size above zero for every product (row " + (i+1) + ").";
+        return;
+      }
+      var u = UNITS[unit];
+      items.push({name:name, price:price, qty:qty, unit:unit, cat:u.cat,
+                  baseQty: qty * u.factor, perBase: price / (qty * u.factor)});
+    }
+    var cat = items[0].cat;
+    if(items.some(function(it){ return it.cat !== cat; })){
+      errorEl.textContent = "Compare like with like: all products must be weight, all volume, or all count.";
+      return;
+    }
+    var basis = BASIS[cat];
+    items.sort(function(a,b){ return a.perBase - b.perBase; });
+    var best = items[0];
+    document.getElementById("basisHead").textContent = basis.head;
+    var tbody = document.getElementById("tbody");
+    tbody.innerHTML = "";
+    items.forEach(function(it, idx){
+      var tr = document.createElement("tr");
+      if(idx === 0) tr.className = "best";
+      var pct = (it.perBase / best.perBase - 1) * 100;
+      var nameTd = document.createElement("td"); nameTd.textContent = it.name + (idx===0 ? " ★ cheapest" : "");
+      var priceTd = document.createElement("td"); priceTd.textContent = money(it.perBase * basis.per);
+      var pctTd = document.createElement("td"); pctTd.textContent = idx===0 ? "—" : "+" + pct.toFixed(1) + "%";
+      tr.appendChild(nameTd); tr.appendChild(priceTd); tr.appendChild(pctTd);
+      tbody.appendChild(tr);
+    });
+    var second = items[1];
+    var gap = (second.perBase / best.perBase - 1) * 100;
+    document.getElementById("verdict").textContent =
+      best.name + " is cheapest at " + money(best.perBase * basis.per) + " " +
+      basis.head.replace("Price ","") + " — " + second.name + " costs " + gap.toFixed(1) + "% more per unit.";
+    document.getElementById("equiv").textContent =
+      "Same figures " + basis.altLabel + ": " + items.map(function(it){
+        return it.name + " " + money(it.perBase * basis.altPer);
+      }).join(" · ") + ".";
+    document.getElementById("result").style.display = "block";
+  });
+})();
+</script>
+</body>
+</html>
+
