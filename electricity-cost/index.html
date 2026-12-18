@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electricity Cost Calculator — Cost per Hour, Day, Month &amp; Year from Watts</title>
+<meta name="description" content="Enter an appliance's wattage, hours per day, days per month and your price per kWh to estimate electricity cost per hour, day, month and year, plus monthly kWh. Free, no sign-up.">
+<link rel="canonical" href="https://toptier0a-oss.github.io/calc-tools/electricity-cost/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calc Tools">
+<meta property="og:title" content="Electricity Cost Calculator — Cost per Hour, Day, Month &amp; Year from Watts">
+<meta property="og:description" content="What does an appliance cost to run? Enter watts, hours per day, days per month and your price per kWh to see the cost per hour, day, month and year, plus monthly kWh. Free, no sign-up.">
+<meta property="og:url" content="https://toptier0a-oss.github.io/calc-tools/electricity-cost/">
+<meta name="twitter:card" content="summary">
+<!-- AdSense: ads stay outside the calculator so the tool remains usable. -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3106721699398914" crossorigin="anonymous"></script>
+<style>
+  :root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--accent:#2563eb;--border:#e3e3e0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.45rem;line-height:1.4;margin:8px 0}
+  h2{font-size:1.1rem;margin-top:0}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .lang{margin:0 0 6px;font-size:.9rem}
+  .lang a{color:var(--accent)}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+  label{display:block;font-weight:600;margin:14px 0 4px}
+  label:first-child{margin-top:0}
+  .hint{font-weight:400;color:var(--muted);font-size:.85rem}
+  input,select{width:100%;padding:10px 12px;font-size:1rem;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+  .row{display:grid;grid-template-columns:1fr 2fr;gap:12px}
+  button{width:100%;margin-top:20px;padding:13px;font-size:1rem;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:10px;cursor:pointer}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .preset{width:auto;margin-top:0;padding:8px 12px;font-size:.9rem;font-weight:600;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px}
+  .result{display:none}
+  .big{font-size:1.6rem;font-weight:800;color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th,td{padding:8px 4px;border-bottom:1px solid var(--border);text-align:left}
+  td{text-align:right;font-variant-numeric:tabular-nums}
+  .note{color:var(--muted);font-size:.85rem}
+  .error{color:#b91c1c;font-size:.9rem;min-height:1.2em}
+  .secondary{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  footer{color:var(--muted);font-size:.85rem;margin-top:24px}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <p class="lang"><a href="ja/" hreflang="ja">日本語版はこちら →</a></p>
+  <h1>Electricity Cost Calculator</h1>
+  <p class="lead">Enter an appliance's wattage and how long you run it to estimate the cost per hour, day, month and year. Free, no sign-up, runs in your browser.</p>
+
+  <section class="card">
+    <label>Start from an example <span class="hint">(wattages are examples only — actual draw varies by model and setting)</span></label>
+    <div class="presets">
+      <button class="preset" type="button" data-w="1000" data-hours="8">Air conditioner / heater: 1,000 W</button>
+      <button class="preset" type="button" data-w="1200" data-hours="8">Space heater: 1,200 W</button>
+      <button class="preset" type="button" data-w="100" data-hours="24">Fridge: 100 W (24 h)</button>
+      <button class="preset" type="button" data-w="10" data-hours="8">LED bulb: 10 W</button>
+      <button class="preset" type="button" data-w="2000" data-hours="0.5">Kettle: 2,000 W (30 min)</button>
+    </div>
+    <p class="note">Note: a fridge is plugged in 24 hours a day, but its compressor does not run at full power the whole time, so 24 hours at the rated wattage usually overstates the real cost. The same applies to inverter air conditioners and anything that cycles on and off.</p>
+
+    <label for="watts">Power <span class="hint">(watts, W)</span></label>
+    <input id="watts" type="number" inputmode="decimal" value="1000" min="0" step="any">
+    <label for="hours">Hours per day <span class="hint">(decimals OK, e.g. 0.5 = 30 minutes)</span></label>
+    <input id="hours" type="number" inputmode="decimal" value="8" min="0" max="24" step="any">
+    <label for="days">Days per month</label>
+    <input id="days" type="number" inputmode="decimal" value="30" min="0" max="31" step="any">
+    <div class="row">
+      <div>
+        <label for="currency">Currency</label>
+        <select id="currency">
+          <option value="USD" selected>USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="CAD">CAD ($)</option>
+          <option value="AUD">AUD ($)</option>
+          <option value="JPY">JPY (¥)</option>
+          <option value="KRW">KRW (₩)</option>
+        </select>
+      </div>
+      <div>
+        <label for="price">Your price per kWh <span class="hint">(from your bill — change this)</span></label>
+        <input id="price" type="number" inputmode="decimal" value="0.30" min="0" step="any">
+      </div>
+    </div>
+    <p class="note">The 0.30 starting value is just an example so you can see the math, not an average rate. Use the per-kWh price on your own electricity bill; if your bill only shows a total, divide the usage charge by the kWh used.</p>
+    <p class="error" id="error" aria-live="polite"></p>
+    <button id="calc" type="button">Calculate</button>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div>Estimated cost per month</div>
+    <div class="big" id="monthly">-</div>
+    <table>
+      <tr><th>Per hour</th><td id="hourly">-</td></tr>
+      <tr><th>Per day</th><td id="daily">-</td></tr>
+      <tr><th>Per month</th><td id="monthly2">-</td></tr>
+      <tr><th>Per year (month × 12)</th><td id="yearly">-</td></tr>
+      <tr><th>Usage per month</th><td id="kwh">-</td></tr>
+    </table>
+    <button class="secondary" id="copy" type="button">Copy result</button>
+    <p class="note" id="copyStatus" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <p>Cost = watts ÷ 1,000 × hours × price per kWh. Dividing watts by 1,000 converts them to kilowatts (kW), and kW × hours gives kilowatt-hours (kWh), the unit on your bill.</p>
+    <p>Worked example: a 1,000 W heater running 8 hours a day for 30 days uses 1 × 8 × 30 = 240 kWh a month. At 0.30 per kWh that is 72.00 a month, 2.40 a day and 0.30 an hour.</p>
+  </section>
+
+  <section class="card">
+    <h2>Why your bill may differ</h2>
+    <p class="note">This estimates the usage charge only. It does not include fixed monthly fees, taxes, tiered or time-of-use rates, or delivery charges, and it assumes the wattage you entered runs constantly. Appliances that cycle or modulate (fridges, inverter air conditioners, washing machines) usually cost less than the rated-wattage figure. For an exact number, check your meter or your utility's usage page.</p>
+  </section>
+
+  <footer>
+    <p>Usage charge only — fixed fees, taxes and time-of-use pricing are not included. Estimates for planning, not a quote from your utility.</p>
+    <nav aria-label="More free calculators" style="margin:24px 0 0;padding:20px 0 0;border-top:1px solid rgba(127,127,127,.35);font-size:14px;line-height:1.6">
+      <p style="margin:0 0 10px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.75">More free calculators</p>
+      <ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px">
+        <li><a href="/calc-tools/freelance-rate/" style="color:inherit;text-underline-offset:3px">Freelance Rate Calculator</a></li>
+        <li><a href="/calc-tools/freelance-tax-set-aside/" style="color:inherit;text-underline-offset:3px">Freelance Tax Set-Aside Calculator</a></li>
+        <li><a href="/calc-tools/compound/" style="color:inherit;text-underline-offset:3px">Compound Interest Calculator</a></li>
+        <li><a href="/calc-tools/salary-to-hourly/" style="color:inherit;text-underline-offset:3px">Salary to Hourly Calculator</a></li>
+        <li><a href="/calc-tools/work-hours/" style="color:inherit;text-underline-offset:3px">Work Hours / Time Card Calculator</a></li>
+        <li><a href="/calc-tools/overtime-pay/" style="color:inherit;text-underline-offset:3px">Overtime Pay Calculator</a></li>
+        <li><span aria-current="page" style="font-weight:700">Electricity Cost Calculator <span style="font-weight:400;opacity:.7">(this page)</span></span></li>
+        <li><a href="/calc-tools/furusato-tax/" hreflang="ja" style="color:inherit;text-underline-offset:3px">ふるさと納税 控除上限シミュレーター (Japanese)</a></li>
+        <li><a href="/calc-tools/compound/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">積立シミュレーター (Japanese)</a></li>
+        <li><a href="/calc-tools/freelance-tedori/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">フリーランス手取り計算機 (Japanese)</a></li>
+        <li><a href="/calc-tools/mortgage-prepay/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">住宅ローン繰上返済シミュレーター (Japanese)</a></li>
+        <li><a href="/calc-tools/electricity-cost/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">電気代計算機 (Japanese)</a></li>
+        <li><a href="/calc-tools/cooking-units/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">料理の計量換算 (Japanese)</a></li>
+        <li><a href="/calc-tools/recipe-scaler/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">レシピの分量計算 (Japanese)</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Site information" style="margin:16px 0 0;padding:14px 0 0;border-top:1px solid rgba(127,127,127,.25);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px">
+      <a href="/calc-tools/" style="color:inherit;text-underline-offset:3px">All tools</a>
+      <a href="/calc-tools/about/" style="color:inherit;text-underline-offset:3px">About</a>
+      <a href="/calc-tools/privacy/" style="color:inherit;text-underline-offset:3px">Privacy</a>
+      <a href="/calc-tools/contact/" style="color:inherit;text-underline-offset:3px">Contact</a>
+    </nav>
+  </footer>
+</main>
+<script>
+(function(){
+  "use strict";
+  var summary = "";
+  function $(id){ return document.getElementById(id); }
+  function money(n, cur){
+    try {
+      return new Intl.NumberFormat("en-US", {style:"currency", currency:cur,
+        minimumFractionDigits: (n > 0 && n < 1) ? 4 : 2,
+        maximumFractionDigits: (n > 0 && n < 1) ? 4 : 2}).format(n);
+    } catch(e){ return cur + " " + n.toFixed(2); }
+  }
+  function trimNum(n){
+    return (Math.round(n * 100) / 100).toLocaleString("en-US");
+  }
+  document.querySelectorAll(".preset").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      $("watts").value = btn.dataset.w;
+      $("hours").value = btn.dataset.hours;
+      calculate();
+    });
+  });
+  function calculate(){
+    var watts = parseFloat($("watts").value);
+    var hours = parseFloat($("hours").value);
+    var days = parseFloat($("days").value);
+    var price = parseFloat($("price").value);
+    var cur = $("currency").value;
+    if (!(watts >= 0) || !(hours >= 0 && hours <= 24) || !(days >= 0 && days <= 31) || !(price >= 0)){
+      $("error").textContent = "Please enter watts (0 or more), hours per day (0–24), days per month (0–31) and a price per kWh (0 or more).";
+      $("result").style.display = "none";
+      summary = "";
+      return;
+    }
+    $("error").textContent = "";
+    var kw = watts / 1000;
+    var hourly = kw * price;
+    var daily = hourly * hours;
+    var monthlyKwh = kw * hours * days;
+    var monthly = monthlyKwh * price;
+    var yearly = monthly * 12;
+    $("monthly").textContent = money(monthly, cur);
+    $("hourly").textContent = money(hourly, cur);
+    $("daily").textContent = money(daily, cur);
+    $("monthly2").textContent = money(monthly, cur);
+    $("yearly").textContent = money(yearly, cur);
+    $("kwh").textContent = trimNum(monthlyKwh) + " kWh";
+    summary = "Electricity cost estimate (" + watts.toLocaleString("en-US") + " W x " + hours +
+      " h/day x " + days + " days/month, " + price + " " + cur + "/kWh)\n" +
+      "Per hour: " + money(hourly, cur) + " / Per day: " + money(daily, cur) +
+      " / Per month: " + money(monthly, cur) + " (" + trimNum(monthlyKwh) + " kWh)" +
+      " / Per year: " + money(yearly, cur) + "\nUsage charge only; fixed fees and taxes not included.";
+    $("copyStatus").textContent = "";
+    $("result").style.display = "block";
+  }
+  $("calc").addEventListener("click", calculate);
+  ["watts","hours","days","price","currency"].forEach(function(id){
+    $(id).addEventListener("input", calculate);
+    $(id).addEventListener("change", calculate);
+  });
+  $("copy").addEventListener("click", function(){
+    var status = $("copyStatus");
+    if (!summary){ status.textContent = "Calculate first."; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(summary).then(function(){
+        status.textContent = "Copied.";
+      }, function(){
+        status.textContent = "Copy failed. Please check your browser permission.";
+      });
+    } else {
+      status.textContent = "Automatic copy is not supported in this browser.";
+    }
+  });
+  calculate();
+})();
+</script>
+</body>
+</html>
