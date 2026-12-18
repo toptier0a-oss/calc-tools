@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>食材のグラム換算 — 薄力粉・砂糖・バター100gは大さじ・カップ何杯？</title>
+<meta name="description" content="薄力粉・砂糖・塩・バター・牛乳など食材ごとに、大さじ・小さじ・カップとグラムを相互換算。100g・50gなどよく使う量の早見表つき。登録不要・無料。">
+<link rel="canonical" href="https://toptier0a-oss.github.io/calc-tools/ingredient-grams/ja/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calc Tools">
+<meta property="og:title" content="食材のグラム換算 — 100gは大さじ・カップ何杯？">
+<meta property="og:description" content="食材ごとに大さじ・小さじ・カップとグラムを相互換算。よく使う量の早見表つき、登録不要・無料。">
+<meta property="og:url" content="https://toptier0a-oss.github.io/calc-tools/ingredient-grams/ja/">
+<meta name="twitter:card" content="summary">
+<!-- AdSense: ads stay outside the calculator so the tool remains usable. -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3106721699398914" crossorigin="anonymous"></script>
+<style>
+  :root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--accent:#2563eb;--border:#e3e3e0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.45rem;line-height:1.4;margin:8px 0}
+  h2{font-size:1.1rem;margin-top:0}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+  label{display:block;font-weight:600;margin:14px 0 4px}
+  label:first-child{margin-top:0}
+  .hint{font-weight:400;color:var(--muted);font-size:.85rem}
+  input,select{width:100%;padding:10px 12px;font-size:1rem;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+  input:disabled{background:#f0f0ee;color:var(--muted)}
+  button{width:100%;margin-top:20px;padding:13px;font-size:1rem;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:10px;cursor:pointer}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .preset{width:auto;margin-top:0;padding:8px 12px;font-size:.9rem;font-weight:600;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px}
+  .preset[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .preset:disabled{opacity:.4;cursor:default}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media (max-width:420px){.grid2{grid-template-columns:1fr}}
+  .big{font-size:1.6rem;font-weight:800;color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
+  th,td{padding:8px 4px;border-bottom:1px solid var(--border);text-align:left}
+  td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .note{color:var(--muted);font-size:.85rem}
+  .warn{background:#fff8e6;border:1px solid #ecd9a0;border-radius:10px;padding:10px 12px;font-size:.9rem;margin:14px 0 0}
+  .secondary{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  footer{color:var(--muted);font-size:.85rem;margin-top:24px}
+  footer a{color:var(--accent)}
+  .scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+  <h1>食材のグラム換算</h1>
+  <p class="lead">「薄力粉100gはカップ何杯？」「砂糖大さじ3は何グラム？」を、食材ごとに換算します。大さじ1＝15ml・小さじ1＝5ml・カップ1＝200ml（すりきり）が基準です。登録不要・無料です。</p>
+  <section class="card">
+    <label for="ing">材料</label>
+    <select id="ing"></select>
+    <div class="grid">
+      <div><label for="in-g">グラム（g）</label><input id="in-g" data-unit="g" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
+      <div><label for="in-tbsp">大さじ <span class="hint">（1杯＝15ml）</span></label><input id="in-tbsp" data-unit="tbsp" type="number" inputmode="decimal" min="0" step="any"></div>
+      <div><label for="in-tsp">小さじ <span class="hint">（1杯＝5ml）</span></label><input id="in-tsp" data-unit="tsp" type="number" inputmode="decimal" min="0" step="any"></div>
+      <div><label for="in-cup">カップ <span class="hint">（1杯＝200ml）</span></label><input id="in-cup" data-unit="cup" type="number" inputmode="decimal" min="0" step="any"></div>
+    </div>
+    <p class="note" id="note"></p>
+  </section>
+  <section class="card" aria-live="polite">
+    <div id="resultTitle">換算結果（目安）</div>
+    <div class="big" id="resultBig">-</div>
+    <p class="note" id="resultPractical"></p>
+    <button class="secondary" id="copy" type="button">結果を1行でコピーする</button>
+    <p class="note" id="copyStatus" aria-live="polite"></p>
+  </section>
+  <section class="card">
+    <h2 id="hayamiTitle">よく使う量の早見表</h2>
+    <div class="scroll"><table><thead><tr><th>重さ</th><th>大さじ</th><th>小さじ</th><th>カップ</th></tr></thead><tbody id="hayamiBody"></tbody></table></div>
+    <p class="note">スプーンとカップの重さは、それぞれ公開表の実測目安を使っています。そのため「大さじ1の重さ×13と1/3」がカップ1の重さと一致しない材料があります（例：小麦粉 大さじ1＝約9g、カップ1＝約110g）。グラムからカップへの換算はカップ基準、グラムからスプーンへの換算はスプーン基準で計算しています。</p>
+  </section>
+  <section class="card">
+    <h2>全材料一覧表（大さじ1・カップ1は何グラム？）</h2>
+    <div class="scroll"><table><thead><tr><th>材料</th><th>小さじ1</th><th>大さじ1</th><th>カップ1（200ml）</th></tr></thead><tbody id="allBody"></tbody></table></div>
+    <p class="note">単位そのものを換算したいときは<a href="/calc-tools/cooking-units/ja/">料理の計量換算</a>、人数分をまとめて変えたいときは<a href="/calc-tools/recipe-scaler/ja/">レシピの分量計算</a>が便利です。</p>
+  </section>
+  <section class="card">
+    <h2>よくある質問</h2>
+    <p><strong>薄力粉100gはカップ何杯ですか？</strong><br>カップ1＝約110gが目安なので、100gは約0.9カップです。大さじなら1杯約9gで約11杯です。</p>
+    <p><strong>砂糖100gは大さじ何杯ですか？</strong><br>上白糖は大さじ1＝約9gが目安なので、100gは約11杯です。グラニュー糖はこれより重くなります。</p>
+    <p><strong>バター50gは大さじ何杯ですか？</strong><br>大さじ1＝約12gが目安なので、50gは約4.2杯です。温度や溶かし方で量り方が変わります。</p>
+  </section>
+  <section class="card">
+    <h2>出典とご注意</h2>
+    <p class="note">本ツールのグラム換算は、計量スプーン・カップですりきり量った場合の目安です。材料の種類・状態・量り方により実際の重さは変わります。正確さが必要な場合はキッチンスケールで量ってください。数値は大阪市・山崎製パン・農林水産省等の公開表をもとにしています（2026年12月確認）。米はスプーン換算の公開値を確認できなかったため、カップとグラムのみ対応しています（1合180ml＝約150g、カップ1＝約170g）。</p>
+    <p class="note">出典：<a href="https://www.city.osaka.lg.jp/kenko/page/0000017084.html" target="_blank" rel="noopener">大阪市「カップ・スプーンによる食品の重量(g)」</a>／<a href="https://recipe.yamazakipan.co.jp/welcome/cooking_rules.html" target="_blank" rel="noopener">山崎製パン「調理ルールについて」</a>／<a href="https://www.maff.go.jp/j/syouan/keikaku/soukatu/okome_summary/02/charact_eristic_01.html" target="_blank" rel="noopener">農林水産省「米の調理特性」</a></p>
+  </section>
+  <footer>
+  <nav aria-label="他の無料ツール" style="margin:24px 0 0;padding:20px 0 0;border-top:1px solid rgba(127,127,127,.35);font-size:14px;line-height:1.6;text-align:left">
+    <p style="margin:0 0 10px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.75">ほかの無料ツール</p>
+    <ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px">
+      <li><a href="/calc-tools/freelance-rate/" hreflang="en" style="color:inherit;text-underline-offset:3px">Freelance Rate Calculator (English)</a></li>
+      <li><a href="/calc-tools/freelance-tax-set-aside/" hreflang="en" style="color:inherit;text-underline-offset:3px">Freelance Tax Set-Aside Calculator (English)</a></li>
+      <li><a href="/calc-tools/compound/" hreflang="en" style="color:inherit;text-underline-offset:3px">Compound Interest Calculator (English)</a></li>
+      <li><a href="/calc-tools/salary-to-hourly/" hreflang="en" style="color:inherit;text-underline-offset:3px">Salary to Hourly Calculator (English)</a></li>
+      <li><a href="/calc-tools/work-hours/" hreflang="en" style="color:inherit;text-underline-offset:3px">Work Hours / Time Card Calculator (English)</a></li>
+      <li><a href="/calc-tools/overtime-pay/" hreflang="en" style="color:inherit;text-underline-offset:3px">Overtime Pay Calculator (English)</a></li>
+      <li><a href="/calc-tools/electricity-cost/" hreflang="en" style="color:inherit;text-underline-offset:3px">Electricity Cost Calculator (English)</a></li>
+      <li><a href="/calc-tools/furusato-tax/" style="color:inherit;text-underline-offset:3px">ふるさと納税 控除上限シミュレーター</a></li>
+      <li><a href="/calc-tools/compound/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">積立シミュレーター</a></li>
+      <li><a href="/calc-tools/freelance-tedori/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">フリーランス手取り計算機</a></li>
+      <li><a href="/calc-tools/mortgage-prepay/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">住宅ローン繰上返済シミュレーター</a></li>
+      <li><a href="/calc-tools/electricity-cost/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">電気代計算機</a></li>
+      <li><a href="/calc-tools/cooking-units/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">料理の計量換算</a></li>
+      <li><a href="/calc-tools/recipe-scaler/ja/" hreflang="ja" style="color:inherit;text-underline-offset:3px">レシピの分量計算（2人分→3人分など）</a></li>
+            <li><a href="/calc-tools/subscription-cost/" hreflang="en" style="color:inherit;text-underline-offset:3px">Subscription Cost Calculator (English)</a></li>
+        <li><span aria-current="page" style="font-weight:700">食材のグラム換算 <span style="font-weight:400;opacity:.7">(このページ)</span></span></li>
+      </ul>
+  </nav>
+  <nav aria-label="サイト情報" style="margin:14px 0 0;padding:14px 0 0;border-top:1px solid rgba(127,127,127,.25);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px;text-align:left">
+    <a href="/calc-tools/" style="color:inherit;text-underline-offset:3px">ツール一覧</a>
+    <a href="/calc-tools/about/" style="color:inherit;text-underline-offset:3px">About</a>
+    <a href="/calc-tools/privacy/" style="color:inherit;text-underline-offset:3px">Privacy</a>
+    <a href="/calc-tools/contact/" style="color:inherit;text-underline-offset:3px">Contact</a>
+  </nav>
+  </footer>
+</main>
+<script>
+/*CALC_START*/
+var INGREDIENTS=[
+ {id:"flour",name:"小麦粉（薄力粉）",tbsp_g:9,cup_g:110,note:"ふんわりすくってすりきってください。"},
+ {id:"sugar",name:"砂糖（上白糖）",tbsp_g:9,cup_g:130,note:"グラニュー糖はこれより重くなります（対象外）。"},
+ {id:"salt",name:"塩（食塩）",tbsp_g:18,cup_g:240,note:"粗塩はこれより軽くなります（対象外）。"},
+ {id:"butter",name:"バター（有塩）",tbsp_g:12,cup_g:180,note:"温度や溶かし方で量り方が変わります。"},
+ {id:"milk",name:"牛乳",tbsp_g:15,cup_g:210,note:""},
+ {id:"water",name:"水",tbsp_g:15,cup_g:200,note:""},
+ {id:"shoyu",name:"醤油（濃口）",tbsp_g:18,cup_g:230,note:"カップ1は公開表により約230〜240gと幅があります。"},
+ {id:"mirin",name:"みりん（本みりん）",tbsp_g:18,cup_g:230,note:""},
+ {id:"sake",name:"酒",tbsp_g:15,cup_g:200,note:""},
+ {id:"vinegar",name:"酢",tbsp_g:15,cup_g:200,note:""},
+ {id:"oil",name:"油",tbsp_g:12,cup_g:180,note:""},
+ {id:"katakuri",name:"片栗粉",tbsp_g:9,cup_g:130,note:""},
+ {id:"miso",name:"味噌",tbsp_g:18,cup_g:230,note:"すきまなく詰めて平らにならしてください。"},
+ {id:"honey",name:"はちみつ",tbsp_g:21,cup_g:280,note:""},
+ {id:"rice",name:"米（精白米・生）",tbsp_g:null,cup_g:170,note:"1合（180ml）＝約150g。スプーン換算は公開値未確認のため未対応です。"}
+];
+function convert(ing,unit,value){
+ var g,tbsp,tsp,cup;
+ if(unit==="g"){g=value;tbsp=ing.tbsp_g?g/ing.tbsp_g:null;tsp=tbsp===null?null:tbsp*3;cup=g/ing.cup_g;}
+ else if(unit==="tbsp"){tbsp=value;tsp=value*3;g=value*ing.tbsp_g;cup=g/ing.cup_g;}
+ else if(unit==="tsp"){tsp=value;tbsp=value/3;g=tbsp*ing.tbsp_g;cup=g/ing.cup_g;}
+ else{cup=value;g=value*ing.cup_g;tbsp=ing.tbsp_g?g/ing.tbsp_g:null;tsp=tbsp===null?null:tbsp*3;}
+ return {g:g,tbsp:tbsp,tsp:tsp,cup:cup};
+}
+/*CALC_END*/
+(function(){
+ "use strict";
+ var sel=document.getElementById("ing"),inputs={};
+ ["g","tbsp","tsp","cup"].forEach(function(u){inputs[u]=document.getElementById("in-"+u);});
+ INGREDIENTS.forEach(function(ing){var o=document.createElement("option");o.value=ing.id;o.textContent=ing.name;sel.appendChild(o);});
+ function fmt(n){if(n===null||!isFinite(n))return "-";return (Math.round(n*100)/100).toString();}
+ function cur(){return INGREDIENTS.filter(function(i){return i.id===sel.value;})[0];}
+ var summary="";
+ function render(unit,value){
+  var ing=cur(),r=convert(ing,unit,value);
+  ["g","tbsp","tsp","cup"].forEach(function(u){if(u!==unit)inputs[u].value=r[u]===null?"":fmt(r[u]);});
+  inputs.tbsp.disabled=inputs.tsp.disabled=(ing.tbsp_g===null);
+  document.getElementById("note").textContent=ing.note||"";
+  var parts=[ing.name+" 約"+fmt(r.g)+"g"];
+  if(r.tbsp!==null)parts.push("大さじ約"+fmt(r.tbsp)+"（小さじ約"+fmt(r.tsp)+"）");
+  parts.push("カップ約"+fmt(r.cup));
+  summary=parts.join(" ＝ ");
+  document.getElementById("resultBig").textContent=summary;
+  document.getElementById("resultPractical").textContent="大さじ1＝約"+(ing.tbsp_g||"-")+"g、カップ1（200ml）＝約"+ing.cup_g+"gが基準です。";
+  var hb=document.getElementById("hayamiBody");hb.innerHTML="";
+  [10,20,30,50,100,150,200].forEach(function(g){var x=convert(ing,"g",g);var tr=document.createElement("tr");tr.innerHTML="<th>"+g+"g</th><td>"+(x.tbsp===null?"―":"約"+fmt(x.tbsp))+"</td><td>"+(x.tsp===null?"―":"約"+fmt(x.tsp))+"</td><td>約"+fmt(x.cup)+"</td>";hb.appendChild(tr);});
+  document.getElementById("hayamiTitle").textContent=ing.name+" よく使う量の早見表";
+ }
+ var ab=document.getElementById("allBody");
+ INGREDIENTS.forEach(function(ing){var tr=document.createElement("tr");tr.innerHTML="<th>"+ing.name+"</th><td>"+(ing.tbsp_g?"約"+fmt(ing.tbsp_g/3)+"g":"―")+"</td><td>"+(ing.tbsp_g?"約"+ing.tbsp_g+"g":"―")+"</td><td>約"+ing.cup_g+"g</td>";ab.appendChild(tr);});
+ sel.addEventListener("change",function(){render("g",parseFloat(inputs.g.value)||100);});
+ ["g","tbsp","tsp","cup"].forEach(function(u){inputs[u].addEventListener("input",function(){var v=parseFloat(inputs[u].value);if(v>=0)render(u,v);});});
+ document.getElementById("copy").addEventListener("click",function(){
+   var st=document.getElementById("copyStatus");
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(summary).then(function(){st.textContent="コピーしました。";},function(){st.textContent="コピーできませんでした。";});}
+   else st.textContent="このブラウザでは自動コピーに対応していません。";
+ });
+ render("g",100);
+})();
+</script>
+</body>
+</html>

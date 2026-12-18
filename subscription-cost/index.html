@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription Cost Calculator — Monthly &amp; Yearly Total of All Your Subscriptions</title>
+<meta name="description" content="Add every subscription you pay for — weekly, monthly or yearly — and see the true monthly and yearly total, cost per day, and each item's share. Free, no sign-up, runs in your browser.">
+<link rel="canonical" href="https://toptier0a-oss.github.io/calc-tools/subscription-cost/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calc Tools">
+<meta property="og:site_name" content="Calc Tools">
+<meta property="og:title" content="Subscription Cost Calculator — Monthly &amp; Yearly Total">
+<meta property="og:description" content="Add weekly, monthly and yearly subscriptions and see the true monthly/yearly total, cost per day, and each item's share. Free, no sign-up.">
+<meta property="og:url" content="https://toptier0a-oss.github.io/calc-tools/subscription-cost/">
+<meta name="twitter:card" content="summary">
+<!-- AdSense: ads stay outside the calculator so the tool remains usable. -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3106721699398914" crossorigin="anonymous"></script>
+<style>
+  :root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--accent:#2563eb;--border:#e3e3e0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.45rem;line-height:1.4;margin:8px 0}
+  h2{font-size:1.1rem;margin-top:0}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+  label{display:block;font-weight:600;margin:14px 0 4px}
+  .hint{font-weight:400;color:var(--muted);font-size:.85rem}
+  input,select{width:100%;padding:10px 12px;font-size:1rem;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+  .sub-row{display:grid;grid-template-columns:2fr 1fr 1.1fr auto;gap:8px;margin-bottom:8px;align-items:center}
+  .sub-row .remove{width:auto;margin:0;padding:10px 12px;background:#fff;color:#b91c1c;border:1px solid var(--border);font-weight:600}
+  @media (max-width:560px){.sub-row{grid-template-columns:1fr 1fr}.sub-row .name{grid-column:1/-1}}
+  button{width:100%;margin-top:16px;padding:13px;font-size:1rem;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:10px;cursor:pointer}
+  .secondary{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  .result{display:none}
+  .big{font-size:1.6rem;font-weight:800;color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th,td{padding:8px 4px;border-bottom:1px solid var(--border);text-align:left}
+  td{text-align:right;font-variant-numeric:tabular-nums}
+  td:first-child{text-align:left}
+  .note{color:var(--muted);font-size:.85rem}
+  .error{color:#b91c1c;font-size:.9rem;min-height:1.2em}
+  footer{color:var(--muted);font-size:.85rem;margin-top:24px}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Subscription Cost Calculator</h1>
+  <p class="lead">List everything you subscribe to — streaming, apps, cloud storage, memberships — whatever the billing cycle. This converts each one to a monthly figure so you can see the real total per month, per year, and per day. Free, no sign-up, runs in your browser; nothing you type is sent anywhere.</p>
+
+  <section class="card">
+    <label for="currency">Currency</label>
+    <select id="currency">
+      <option value="USD" selected>USD ($)</option>
+      <option value="EUR">EUR (€)</option>
+      <option value="GBP">GBP (£)</option>
+      <option value="JPY">JPY (¥)</option>
+      <option value="KRW">KRW (₩)</option>
+      <option value="AUD">AUD ($)</option>
+      <option value="CAD">CAD ($)</option>
+    </select>
+
+    <label>Your subscriptions <span class="hint">(name is optional — amounts are what count)</span></label>
+    <div id="rows"></div>
+    <button id="addRow" class="secondary" type="button">+ Add another subscription</button>
+    <p class="error" id="error"></p>
+    <button id="calc" type="button">Calculate total</button>
+  </section>
+
+  <section class="card result" id="result">
+    <h2>Your subscription total</h2>
+    <p>Per month<br><span class="big" id="monthly">-</span></p>
+    <table>
+      <tr><th>Per day</th><td id="daily">-</td></tr>
+      <tr><th>Per month</th><td id="monthly2">-</td></tr>
+      <tr><th>Per year</th><td id="yearly">-</td></tr>
+      <tr><th>Subscriptions counted</th><td id="count">-</td></tr>
+    </table>
+    <h2 style="margin-top:20px">Where it goes <span class="hint">(largest first)</span></h2>
+    <table>
+      <thead><tr><th>Subscription</th><th>Per month</th><th>Share</th></tr></thead>
+      <tbody id="breakdown"></tbody>
+    </table>
+    <button id="copy" class="secondary" type="button">Copy summary</button>
+    <p class="note" id="copyStatus"></p>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <p>Each subscription is converted to a monthly amount first: a weekly price is multiplied by 52 and divided by 12, a yearly price is divided by 12, and a monthly price stays as it is. The monthly total is the sum of those figures; the yearly total is the monthly total × 12, and the daily figure is the yearly total ÷ 365.</p>
+    <p>Worked example: a $15/month streaming plan, a $120/year software plan ($10/month) and a $5/week app ($5 × 52 ÷ 12 ≈ $21.67/month) add up to about $46.67 a month, $560 a year, or roughly $1.53 a day.</p>
+    <h2>Before you cancel anything</h2>
+    <p>This is arithmetic, not advice. Prices change, annual plans sometimes include a discount you would lose by switching to monthly, and some subscriptions are shared with family or reimbursed by an employer. Check each service's own billing page for the current price and renewal date before making changes — the amounts here are only as accurate as what you typed in.</p>
+  </section>
+
+  <footer>
+    <p>Estimates based on the amounts you enter. This page does not store or transmit your entries.</p>
+    <nav aria-label="More free calculators">
+      <p><strong>More free calculators:</strong>
+      <a href="/calc-tools/freelance-rate/">Freelance Rate Calculator</a> ·
+      <a href="/calc-tools/freelance-tax-set-aside/">Freelance Tax Set-Aside Calculator</a> ·
+      <a href="/calc-tools/compound/">Compound Interest Calculator</a> ·
+      <a href="/calc-tools/salary-to-hourly/">Salary to Hourly Calculator</a> ·
+      <a href="/calc-tools/work-hours/">Work Hours / Time Card Calculator</a> ·
+      <a href="/calc-tools/overtime-pay/">Overtime Pay Calculator</a> ·
+      <a href="/calc-tools/electricity-cost/">Electricity Cost Calculator</a> ·
+      <span aria-current="page"><strong>Subscription Cost Calculator</strong> (this page)</span></p>
+      <p><strong>Japanese tools:</strong>
+      <a href="/calc-tools/furusato-tax/" hreflang="ja">ふるさと納税 控除上限シミュレーター</a> ·
+      <a href="/calc-tools/compound/ja/" hreflang="ja">積立シミュレーター（複利）</a> ·
+      <a href="/calc-tools/freelance-tedori/ja/" hreflang="ja">フリーランス手取り計算機</a> ·
+      <a href="/calc-tools/mortgage-prepay/ja/" hreflang="ja">住宅ローン繰上返済シミュレーター</a> ·
+      <a href="/calc-tools/electricity-cost/ja/" hreflang="ja">電気代計算機</a> ·
+      <a href="/calc-tools/cooking-units/ja/" hreflang="ja">料理の計量換算</a> ·
+      <a href="/calc-tools/recipe-scaler/ja/" hreflang="ja">レシピの分量計算</a> ·
+      <a href="/calc-tools/ingredient-grams/ja/" hreflang="ja">食材のグラム換算</a></p>
+    </nav>
+  </footer>
+</main>
+<script>
+(function(){
+  "use strict";
+  var summary = "";
+  function $(id){ return document.getElementById(id); }
+  function money(n, cur){
+    try {
+      return new Intl.NumberFormat("en-US", {style:"currency", currency:cur,
+        minimumFractionDigits: (n > 0 && n < 1) ? 4 : 2,
+        maximumFractionDigits: (n > 0 && n < 1) ? 4 : 2}).format(n);
+    } catch(e){ return cur + " " + n.toFixed(2); }
+  }
+  function addRow(name, amount, period){
+    var row = document.createElement("div");
+    row.className = "sub-row";
+    var nameInput = document.createElement("input");
+    nameInput.className = "name"; nameInput.type = "text";
+    nameInput.placeholder = "Name (optional)"; nameInput.value = name || "";
+    nameInput.setAttribute("aria-label", "Subscription name");
+    var amountInput = document.createElement("input");
+    amountInput.className = "amount"; amountInput.type = "number";
+    amountInput.inputMode = "decimal"; amountInput.min = "0"; amountInput.step = "any";
+    amountInput.placeholder = "Amount"; amountInput.value = (amount === undefined ? "" : amount);
+    amountInput.setAttribute("aria-label", "Amount");
+    var periodSelect = document.createElement("select");
+    periodSelect.className = "period";
+    periodSelect.setAttribute("aria-label", "Billing period");
+    [["weekly","per week"],["monthly","per month"],["yearly","per year"]].forEach(function(p){
+      var opt = document.createElement("option");
+      opt.value = p[0]; opt.textContent = p[1];
+      if (p[0] === period) opt.selected = true;
+      periodSelect.appendChild(opt);
+    });
+    var removeBtn = document.createElement("button");
+    removeBtn.className = "remove"; removeBtn.type = "button"; removeBtn.textContent = "✕";
+    removeBtn.setAttribute("aria-label", "Remove this subscription");
+    removeBtn.addEventListener("click", function(){
+      row.parentNode.removeChild(row);
+      calculate();
+    });
+    [nameInput, amountInput, periodSelect].forEach(function(el){
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+    row.appendChild(nameInput); row.appendChild(amountInput);
+    row.appendChild(periodSelect); row.appendChild(removeBtn);
+    $("rows").appendChild(row);
+  }
+  function monthlyOf(amount, period){
+    if (period === "weekly") return amount * 52 / 12;
+    if (period === "yearly") return amount / 12;
+    return amount;
+  }
+  function calculate(){
+    var cur = $("currency").value;
+    var items = [], invalid = false;
+    document.querySelectorAll(".sub-row").forEach(function(row, i){
+      var amountText = row.querySelector(".amount").value;
+      if (amountText === "") return;
+      var amount = parseFloat(amountText);
+      if (!(amount >= 0)){ invalid = true; return; }
+      var name = row.querySelector(".name").value.trim() || ("Subscription " + (i + 1));
+      items.push({name:name, monthly:monthlyOf(amount, row.querySelector(".period").value)});
+    });
+    if (invalid){
+      $("error").textContent = "Amounts must be 0 or more.";
+      $("result").style.display = "none"; summary = ""; return;
+    }
+    $("error").textContent = "";
+    if (!items.length){
+      $("result").style.display = "none"; summary = ""; return;
+    }
+    var monthly = items.reduce(function(s, it){ return s + it.monthly; }, 0);
+    var yearly = monthly * 12;
+    var daily = yearly / 365;
+    $("monthly").textContent = money(monthly, cur);
+    $("monthly2").textContent = money(monthly, cur);
+    $("yearly").textContent = money(yearly, cur);
+    $("daily").textContent = money(daily, cur);
+    $("count").textContent = items.length.toLocaleString("en-US");
+    items.sort(function(a, b){ return b.monthly - a.monthly; });
+    var tbody = $("breakdown");
+    while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+    items.forEach(function(it){
+      var tr = document.createElement("tr");
+      var tdName = document.createElement("td"); tdName.textContent = it.name;
+      var tdMonthly = document.createElement("td"); tdMonthly.textContent = money(it.monthly, cur);
+      var tdShare = document.createElement("td");
+      tdShare.textContent = monthly > 0 ? (it.monthly / monthly * 100).toFixed(1) + "%" : "-";
+      tr.appendChild(tdName); tr.appendChild(tdMonthly); tr.appendChild(tdShare);
+      tbody.appendChild(tr);
+    });
+    summary = "My subscriptions add up to " + money(monthly, cur) + " per month (" +
+      money(yearly, cur) + " per year, about " + money(daily, cur) + " per day) across " +
+      items.length + " subscription" + (items.length === 1 ? "" : "s") + ".";
+    $("copyStatus").textContent = "";
+    $("result").style.display = "block";
+  }
+  $("addRow").addEventListener("click", function(){ addRow("", "", "monthly"); });
+  $("calc").addEventListener("click", calculate);
+  $("currency").addEventListener("change", calculate);
+  $("copy").addEventListener("click", function(){
+    if (!summary){ $("copyStatus").textContent = "Enter at least one amount first."; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(summary).then(function(){
+        $("copyStatus").textContent = "Copied.";
+      }, function(){
+        $("copyStatus").textContent = "Copy failed. Please check your browser permission.";
+      });
+    } else {
+      $("copyStatus").textContent = "Automatic copy is not supported in this browser.";
+    }
+  });
+  addRow("Streaming", 15, "monthly");
+  addRow("Software (annual plan)", 120, "yearly");
+  addRow("Weekly app", 5, "weekly");
+  calculate();
+})();
+</script>
+</body>
+</html>
