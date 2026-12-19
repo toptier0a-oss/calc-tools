@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel / Trip Cost Calculator — What Will This Drive Cost?</title>
+<meta name="description" content="Work out the fuel cost of a trip from distance, fuel economy (mpg or L/100 km) and fuel price — with round-trip and split-between-passengers options. Miles or kilometres, gallons or litres. Free, no sign-up, runs in your browser.">
+<link rel="canonical" href="https://toptier0a-oss.github.io/calc-tools/fuel-cost/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calc Tools">
+<meta property="og:title" content="Fuel / Trip Cost Calculator — What Will This Drive Cost?">
+<meta property="og:description" content="Enter distance, mpg or L/100 km, and the fuel price to get total fuel used, total cost, and cost per person. Free, no sign-up.">
+<meta property="og:url" content="https://toptier0a-oss.github.io/calc-tools/fuel-cost/">
+<meta name="twitter:card" content="summary">
+<!-- AdSense: ads stay outside the calculator so the tool remains usable. -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3106721699398914" crossorigin="anonymous"></script>
+<style>
+  :root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--accent:#2563eb;--border:#e3e3e0;--good:#15803d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.45rem;line-height:1.4;margin:8px 0}
+  h2{font-size:1.1rem;margin-top:0}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+  label{display:block;font-weight:600;margin:14px 0 4px}
+  .hint{font-weight:400;color:var(--muted);font-size:.85rem}
+  input,select{width:100%;padding:10px 12px;font-size:1rem;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+  .row{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+  .check{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:600}
+  .check input{width:auto}
+  button{width:100%;margin-top:16px;padding:13px;font-size:1rem;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:10px;cursor:pointer}
+  .result{display:none}
+  .big{font-size:1.35rem;font-weight:800;color:var(--good)}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th,td{padding:8px 4px;border-bottom:1px solid var(--border);text-align:left}
+  td{text-align:right;font-variant-numeric:tabular-nums}
+  td:first-child{text-align:left}
+  .note{color:var(--muted);font-size:.85rem}
+  .error{color:#b91c1c;font-size:.9rem;min-height:1.2em}
+  footer{color:var(--muted);font-size:.85rem;margin-top:24px}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Fuel / Trip Cost Calculator</h1>
+  <p class="lead">Before a road trip — or before agreeing to drive everyone there — it helps to know what the fuel alone will cost. Enter the distance, your car's fuel economy (mpg or L/100&nbsp;km), and the price at the pump, and this works out how much fuel you'll use, the total cost, and each person's share if you split it. Free, no sign-up, runs in your browser; nothing you type is sent anywhere.</p>
+
+  <section class="card">
+    <label for="currency">Currency</label>
+    <select id="currency">
+      <option value="USD" selected>USD ($)</option>
+      <option value="EUR">EUR (€)</option>
+      <option value="GBP">GBP (£)</option>
+      <option value="JPY">JPY (¥)</option>
+      <option value="KRW">KRW (₩)</option>
+      <option value="AUD">AUD ($)</option>
+      <option value="CAD">CAD ($)</option>
+    </select>
+
+    <label for="distance">Trip distance <span class="hint">(one way — use the round-trip box below to double it)</span></label>
+    <div class="row">
+      <input id="distance" type="number" inputmode="decimal" min="0" step="any" value="300">
+      <select id="distanceUnit" aria-label="Distance unit">
+        <option value="mile" selected>miles</option>
+        <option value="km">km</option>
+      </select>
+    </div>
+    <label for="economy">Fuel economy</label>
+    <div class="row">
+      <input id="economy" type="number" inputmode="decimal" min="0" step="any" value="30">
+      <select id="economyUnit" aria-label="Fuel economy unit">
+        <option value="mpg" selected>mpg (US)</option>
+        <option value="l100">L / 100 km</option>
+      </select>
+    </div>
+
+    <label for="price">Fuel price</label>
+    <div class="row">
+      <input id="price" type="number" inputmode="decimal" min="0" step="any" value="3.50">
+      <select id="priceUnit" aria-label="Fuel price unit">
+        <option value="gallon" selected>per gallon (US)</option>
+        <option value="litre">per litre</option>
+      </select>
+    </div>
+
+    <label for="people">Split between how many people? <span class="hint">(including the driver; 1 = no split)</span></label>
+    <input id="people" type="number" inputmode="numeric" min="1" step="1" value="1">
+
+    <label class="check" for="roundTrip"><input id="roundTrip" type="checkbox"> Round trip (double the distance)</label>
+
+    <p class="error" id="error"></p>
+    <button id="calc" type="button">Calculate trip fuel cost</button>
+  </section>
+
+  <section class="card result" id="result">
+    <h2>Result</h2>
+    <p><span class="big" id="verdict">-</span></p>
+    <table>
+      <tbody id="tbody"></tbody>
+    </table>
+    <p class="note">This is the fuel cost only, based on the figures you enter. Real trips also involve tolls, parking, wear and tear, and your actual fuel economy varies with speed, load, weather and driving style — treat the result as a planning estimate, not a quote. This page does not look up current fuel prices.</p>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <p>Fuel used is distance divided by fuel economy. With mpg that is miles ÷ mpg = US gallons; with L/100&nbsp;km it is kilometres × (L/100&nbsp;km) ÷ 100 = litres. Units are converted with exact definitions (1&nbsp;mile = 1.609344&nbsp;km, 1&nbsp;US gallon = 3.785411784&nbsp;litres), so 30&nbsp;mpg is the same economy as about 7.84&nbsp;L/100&nbsp;km either way you enter it. Total cost is fuel used × price per unit, and the per-person figure divides that by the number of people.</p>
+    <p>Example: 300&nbsp;miles at 30&nbsp;mpg uses 300 ÷ 30 = 10&nbsp;gallons. At $3.50 per gallon that is $35.00 one way, $70.00 round trip, or $8.75 each split four ways on the one-way trip.</p>
+  </section>
+
+  <footer>
+    <p>Estimates based on the distance, fuel economy and price you enter. This page does not store or transmit your entries.</p>
+    <nav aria-label="More free calculators">
+      <p><strong>More free calculators:</strong>
+      <a href="/calc-tools/freelance-rate/">Freelance Rate Calculator</a> ·
+      <a href="/calc-tools/freelance-tax-set-aside/">Freelance Tax Set-Aside Calculator</a> ·
+      <a href="/calc-tools/compound/">Compound Interest Calculator</a> ·
+      <a href="/calc-tools/salary-to-hourly/">Salary to Hourly Calculator</a> ·
+      <a href="/calc-tools/work-hours/">Work Hours / Time Card Calculator</a> ·
+      <a href="/calc-tools/overtime-pay/">Overtime Pay Calculator</a> ·
+      <a href="/calc-tools/electricity-cost/">Electricity Cost Calculator</a> ·
+      <a href="/calc-tools/subscription-cost/">Subscription Cost Calculator</a> ·
+      <a href="/calc-tools/unit-price/">Unit Price Comparison Calculator</a> ·
+      <span aria-current="page"><strong>Fuel / Trip Cost Calculator</strong> (this page)</span></p>
+      <p><strong>Japanese tools:</strong>
+      <a href="/calc-tools/furusato-tax/" hreflang="ja">ふるさと納税 控除上限シミュレーター</a> ·
+      <a href="/calc-tools/compound/ja/" hreflang="ja">積立シミュレーター（複利）</a> ·
+      <a href="/calc-tools/freelance-tedori/ja/" hreflang="ja">フリーランス手取り計算機</a> ·
+      <a href="/calc-tools/mortgage-prepay/ja/" hreflang="ja">住宅ローン繰上返済シミュレーター</a> ·
+      <a href="/calc-tools/electricity-cost/ja/" hreflang="ja">電気代計算機</a> ·
+      <a href="/calc-tools/cooking-units/ja/" hreflang="ja">料理の計量換算</a> ·
+      <a href="/calc-tools/recipe-scaler/ja/" hreflang="ja">レシピの分量計算</a> ·
+      <a href="/calc-tools/ingredient-grams/ja/" hreflang="ja">食材のグラム換算</a></p>
+    </nav>
+  </footer>
+</main>
+<script>
+(function(){
+  var MILE_KM = 1.609344;        // exact definition
+  var GALLON_L = 3.785411784;    // exact definition (US liquid gallon)
+  var currencyEl = document.getElementById("currency");
+
+  function money(v){
+    var cur = currencyEl.value;
+    try{
+      return new Intl.NumberFormat(undefined,{style:"currency",currency:cur,
+        minimumFractionDigits:(cur==="JPY"||cur==="KRW")?0:2,
+        maximumFractionDigits:(cur==="JPY"||cur==="KRW")?0:2}).format(v);
+    }catch(e){ return v.toFixed(2) + " " + cur; }
+  }
+  function num(v, digits){
+    return v.toLocaleString(undefined,{minimumFractionDigits:digits, maximumFractionDigits:digits});
+  }
+
+  document.getElementById("calc").addEventListener("click", function(){
+    var errorEl = document.getElementById("error");
+    errorEl.textContent = "";
+    var distance = parseFloat(document.getElementById("distance").value);
+    var distanceUnit = document.getElementById("distanceUnit").value;
+    var economy = parseFloat(document.getElementById("economy").value);
+    var economyUnit = document.getElementById("economyUnit").value;
+    var price = parseFloat(document.getElementById("price").value);
+    var priceUnit = document.getElementById("priceUnit").value;
+    var people = parseInt(document.getElementById("people").value, 10);
+    var roundTrip = document.getElementById("roundTrip").checked;
+
+    if(!(distance > 0) || !(economy > 0) || !(price > 0)){
+      errorEl.textContent = "Enter a distance, fuel economy and fuel price above zero.";
+      return;
+    }
+    if(!(people >= 1)){
+      errorEl.textContent = "People must be at least 1.";
+      return;
+    }
+
+    var totalMiles = (distanceUnit === "mile" ? distance : distance / MILE_KM) * (roundTrip ? 2 : 1);
+    var totalKm = totalMiles * MILE_KM;
+
+    var litres;
+    if(economyUnit === "mpg"){
+      litres = (totalMiles / economy) * GALLON_L;
+    }else{
+      litres = totalKm * economy / 100;
+    }
+    var gallons = litres / GALLON_L;
+    var pricePerLitre = (priceUnit === "gallon" ? price / GALLON_L : price);
+    var totalCost = litres * pricePerLitre;
+    var perPerson = totalCost / people;
+
+    document.getElementById("verdict").textContent =
+      "Fuel for this " + (roundTrip ? "round " : "") + "trip costs about " + money(totalCost) +
+      (people > 1 ? " — " + money(perPerson) + " each split " + people + " ways." : ".");
+
+    var rows = [
+      ["Distance" + (roundTrip ? " (round trip)" : ""), num(totalMiles, 1) + " miles (" + num(totalKm, 1) + " km)"],
+      ["Fuel used", num(gallons, 2) + " gallons (" + num(litres, 2) + " litres)"],
+      ["Total fuel cost", money(totalCost)],
+      ["Cost per person (" + people + (people === 1 ? " person" : " people") + ")", money(perPerson)],
+      ["Cost per mile", money(totalCost / totalMiles)],
+      ["Cost per km", money(totalCost / totalKm)]
+    ];
+    var tbody = document.getElementById("tbody");
+    tbody.innerHTML = "";
+    rows.forEach(function(r){
+      var tr = document.createElement("tr");
+      var a = document.createElement("td"); a.textContent = r[0];
+      var b = document.createElement("td"); b.textContent = r[1];
+      tr.appendChild(a); tr.appendChild(b);
+      tbody.appendChild(tr);
+    });
+    document.getElementById("result").style.display = "block";
+  });
+})();
+</script>
+</body>
+</html>
