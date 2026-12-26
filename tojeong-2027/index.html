@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 정미년 토정비결·신년운세 무료 보기 | 삼재 판독기</title>
+  <meta name="description" content="2027년 정미년(붉은 양의 해) 무료 토정비결 144괘 풀이, 사주 오행 기반 신년운세, 12개월 월별 운세, 12지 삼합 기준 정확한 삼재(날삼재·다음 삼재 연도) 판독기를 설치 없이 바로 확인하세요.">
+  <meta name="keywords" content="2027년 신년운세, 2027 정미년 운세, 무료 토정비결, 2027 삼재, 날삼재 띠, 삼재 판독기, 144괘 토정비결, 음양력 변환 운세">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://toptier0a-oss.github.io/calc-tools/tojeong-2027/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="2027 정미년 토정비결 & 삼재 판독기">
+  <meta property="og:title" content="2027 정미년 토정비결·신년운세 무료 보기 | 삼재 판독기">
+  <meta property="og:description" content="생년월일시로 보는 2027 정미년 전통 토정비결 144괘, 재물·직장·연애·건강운, 12개월 흐름 및 삼재 정밀 판독.">
+  <meta property="og:url" content="https://toptier0a-oss.github.io/calc-tools/tojeong-2027/">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2027 정미년 토정비결·신년운세 무료 보기 | 삼재 판독기">
+  <meta name="twitter:description" content="2027 정미년(丁未年) 전통 144괘 토정비결과 삼재 여부·다음 삼재 연도를 즉시 확인하세요.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2027년 정미년(丁未年)은 어떤 해이며 띠 기준일은 언제인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2027년은 천간 정(丁, 음화)과 지지 미(未, 음토)가 만나는 정미년으로 양(羊)띠 해입니다. 전통 명리학에서 해가 바뀌는 기준은 입춘(2027년 2월 4일경)이며, 토정비결은 음력 생년월일을 바탕으로 태세수·월건수·일진수를 산출합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2027년에 삼재에 해당하는 띠는 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "12지 삼합 원리에 따라 인·오·술(호랑이·말·개띠) 생이 사·오·미 삼재의 마지막 해인 2027년 미(未)년에 '날삼재'에 해당합니다. 해·묘·미(돼지·토끼·양띠)는 2028년 무신년 들삼재를 앞둔 '삼재 예비 해'이며, 신·자·진 및 사·유·축 띠는 2027년 삼재에 해당하지 않습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "토정비결 144괘는 어떤 원리로 계산되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "해당 연도의 나이(세수)와 생년 간지의 태세수로 상괘(1~8)를 구하고, 음력 생월의 달 크기 및 월건수로 중괘(1~6)를 구하며, 음력 생일과 일주 일진수(및 시진 보정)로 하괘(1~3)를 구해 총 8×6×3 = 144가지 괘 중 하나를 도출합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "입력한 생년월일 정보가 서버에 저장되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 모든 음양력 변환과 운세·삼재 연산은 외부 서버 전송 없이 사용자의 브라우저 안에서만 즉시 처리되므로 개인정보가 저장되거나 유출되지 않습니다."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #0B1220;
+      --bg-panel: #111B2E;
+      --bg-card: #162238;
+      --bg-elevated: #1D2C47;
+      --gold-main: #D4AF37;
+      --gold-light: #E8C874;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --gold-border: rgba(212, 175, 55, 0.34);
+      --text-main: #F3F5F9;
+      --text-muted: #AEB9CC;
+      --text-dim: #7E8CA6;
+      --accent-red: #E06C65;
+      --accent-green: #5EC297;
+      --accent-blue: #6AA7E8;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 12px 32px rgba(3, 7, 16, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 18% 10%, rgba(212, 175, 55, 0.10) 0%, transparent 42%),
+        radial-gradient(circle at 82% 16%, rgba(232, 200, 116, 0.07) 0%, transparent 40%),
+        linear-gradient(180deg, #090F1C 0%, #0B1220 45%, #0D1628 100%);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    .pattern-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--gold-main) 0px,
+        var(--gold-main) 18px,
+        #182640 18px,
+        #182640 26px,
+        var(--gold-light) 26px,
+        var(--gold-light) 34px,
+        #182640 34px,
+        #182640 42px
+      );
+      opacity: 0.85;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Header */
+    .site-header {
+      position: relative;
+      text-align: center;
+      padding: 34px 20px 30px;
+      margin-bottom: 26px;
+      background: linear-gradient(165deg, rgba(22, 34, 56, 0.92), rgba(13, 21, 36, 0.95));
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .site-header::before,
+    .site-header::after {
+      content: "❖";
+      position: absolute;
+      top: 14px;
+      color: var(--gold-main);
+      opacity: 0.55;
+      font-size: 1.1rem;
+    }
+    .site-header::before { left: 18px; }
+    .site-header::after { right: 18px; }
+
+    .hanja-watermark {
+      position: absolute;
+      right: -8px;
+      bottom: -24px;
+      font-size: 6.5rem;
+      font-weight: 800;
+      color: rgba(212, 175, 55, 0.05);
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: 0.08em;
+      font-family: "Batang", "Nanum Myeongjo", serif;
+    }
+
+    .year-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold-light);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 3.8vw, 2.25rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    h1 .gold-accent {
+      color: var(--gold-light);
+    }
+
+    .header-desc {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .ipchun-notice {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 18, 32, 0.68);
+      border: 1px dashed rgba(232, 200, 116, 0.35);
+      color: var(--gold-light);
+      font-size: 0.84rem;
+    }
+
+    /* Card Base */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 18px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .section-hanja {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      font-family: "Batang", serif;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .radio-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .radio-pill input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .radio-pill span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel);
+      border: 1px solid rgba(174, 185, 204, 0.25);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .radio-pill input[type="radio"]:checked + span {
+      background: var(--gold-soft);
+      border-color: var(--gold-main);
+      color: var(--gold-light);
+      box-shadow: 0 0 0 1px var(--gold-main) inset;
+    }
+
+    .radio-pill input[type="radio"]:focus-visible + span {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 2px;
+    }
+
+    .leap-wrap {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      margin-left: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      background: rgba(212, 175, 55, 0.10);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .leap-wrap.visible {
+      display: inline-flex;
+    }
+
+    .leap-wrap input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--gold-main);
+      cursor: pointer;
+    }
+
+    .date-selects {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid rgba(174, 185, 204, 0.28);
+      font-size: 0.95rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.18s ease;
+    }
+
+    select:focus-visible {
+      outline: 2px solid var(--gold-light);
+      border-color: var(--gold-main);
+    }
+
+    .two-col-fields {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 680px) {
+      .two-col-fields {
+        grid-template-columns: 1.15fr 1fr;
+      }
+    }
+
+    .alert-box {
+      display: none;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      background: rgba(224, 108, 101, 0.14);
+      border: 1px solid rgba(224, 108, 101, 0.55);
+      color: #FFD4D1;
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 15px 24px;
+      border: 1px solid var(--gold-light);
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #D4AF37 0%, #E8C874 50%, #C59B27 100%);
+      color: #0B1220;
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.38);
+    }
+
+    .submit-btn:focus-visible {
+      outline: 3px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    /* Results Area */
+    .results-wrap {
+      display: none;
+    }
+
+    .results-wrap.active {
+      display: block;
+      animation: fadeUp 0.35s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Shareable Hero Summary Card */
+    .hero-result-card {
+      background: linear-gradient(155deg, #17253F 0%, #0E1729 100%);
+      border: 2px solid var(--gold-main);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--gold-light);
+      border-style: solid;
+      opacity: 0.65;
+    }
+    .hero-corner.tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+    .hero-corner.tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+    .hero-corner.bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+    .hero-corner.br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .hero-badge-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold-light);
+    }
+
+    .pill-tag.warn {
+      background: rgba(224, 108, 101, 0.16);
+      border-color: rgba(224, 108, 101, 0.5);
+      color: #FFB3AE;
+    }
+
+    .pill-tag.safe {
+      background: rgba(94, 194, 151, 0.15);
+      border-color: rgba(94, 194, 151, 0.45);
+      color: #9CE6C5;
+    }
+
+    .pill-tag.prep {
+      background: rgba(106, 167, 232, 0.16);
+      border-color: rgba(106, 167, 232, 0.48);
+      color: #AED4FF;
+    }
+
+    .hero-gwae-title {
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .hero-score-ring {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 96px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--gold-main);
+      text-align: center;
+    }
+
+    .hero-score-num {
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--gold-light);
+    }
+
+    .hero-score-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .hero-summary-quote {
+      padding: 13px 16px;
+      border-left: 3px solid var(--gold-main);
+      background: rgba(11, 18, 32, 0.58);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--gold-light);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gold-border);
+      background: var(--bg-elevated);
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-action:hover {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: var(--gold-light);
+    }
+
+    .btn-action.primary {
+      background: var(--gold-main);
+      color: #0B1220;
+      border-color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    /* Info Grids */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .meta-box {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-panel);
+      border: 1px solid rgba(174, 185, 204, 0.16);
+    }
+
+    .meta-box-label {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+
+    .meta-box-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .meta-box-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Samjae Banner & Table */
+    .samjae-verdict {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      border: 1px solid var(--gold-border);
+      background: rgba(17, 27, 46, 0.85);
+    }
+
+    .samjae-verdict.is-nalsamjae {
+      border-color: rgba(224, 108, 101, 0.65);
+      background: linear-gradient(135deg, rgba(224, 108, 101, 0.14), rgba(17, 27, 46, 0.9));
+    }
+
+    .samjae-verdict.is-prep {
+      border-color: rgba(106, 167, 232, 0.6);
+      background: linear-gradient(135deg, rgba(106, 167, 232, 0.13), rgba(17, 27, 46, 0.9));
+    }
+
+    .samjae-verdict-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .samjae-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.samjae-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 520px;
+    }
+
+    .samjae-table th,
+    .samjae-table td {
+      padding: 10px 11px;
+      text-align: left;
+      border-bottom: 1px solid rgba(174, 185, 204, 0.14);
+    }
+
+    .samjae-table th {
+      background: var(--bg-panel);
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .samjae-table tr.active-row {
+      background: rgba(212, 175, 55, 0.16);
+      font-weight: 700;
+    }
+
+    .samjae-table tr.active-row td:first-child {
+      border-left: 3px solid var(--gold-main);
+    }
+
+    /* Domain 4-grid */
+    .domain-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 720px) {
+      .domain-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .domain-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .domain-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .domain-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .domain-score {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .score-meter {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-panel);
+      overflow: hidden;
+      margin-bottom: 13px;
+    }
+
+    .score-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-main), var(--gold-light));
+    }
+
+    .reading-p {
+      color: var(--text-main);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    .advice-box {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: rgba(212, 175, 55, 0.09);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      font-size: 0.88rem;
+      color: var(--gold-light);
+    }
+
+    /* 12 Months Chart & Cards */
+    .month-chart {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 150px;
+      padding: 16px 10px 8px;
+      background: var(--bg-panel);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(174, 185, 204, 0.14);
+      margin-bottom: 18px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 5px;
+    }
+
+    .bar-val {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .bar-track {
+      width: 100%;
+      max-width: 26px;
+      height: 92px;
+      display: flex;
+      align-items: flex-end;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 5px 5px 2px 2px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      width: 100%;
+      background: linear-gradient(180deg, var(--gold-light), rgba(212, 175, 55, 0.55));
+      border-radius: 5px 5px 0 0;
+      transition: height 0.35s ease;
+    }
+
+    .bar-col.best .bar-fill {
+      background: linear-gradient(180deg, #FFF0B8, #D4AF37);
+      box-shadow: 0 0 12px rgba(232, 200, 116, 0.65);
+    }
+
+    .bar-col.best .bar-label {
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    .bar-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .month-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .month-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .month-item {
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-panel);
+      border: 1px solid rgba(174, 185, 204, 0.15);
+    }
+
+    .month-item.best-month {
+      border-color: var(--gold-main);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), var(--bg-panel));
+    }
+
+    .month-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .month-num {
+      font-weight: 800;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+    }
+
+    .month-stars {
+      color: var(--gold-main);
+      letter-spacing: 1px;
+      font-size: 0.88rem;
+    }
+
+    .month-kw {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .month-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Lucky & Yearly Highlights */
+    .lucky-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .lucky-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .lucky-box {
+      padding: 15px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-panel);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      text-align: center;
+    }
+
+    .lucky-label {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .lucky-val {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .keywords-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kw-chip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.08));
+      border: 1px solid var(--gold-main);
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .highlight-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .highlight-split {
+        grid-template-columns: 1.5fr 1fr;
+      }
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.faq-item {
+      background: var(--bg-panel);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-ans {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(174, 185, 204, 0.14);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 24px 16px 12px;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+
+    .disclaimer-text {
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(20px);
+      background: #1B2A46;
+      color: var(--gold-light);
+      border: 1px solid var(--gold-main);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+      }
+      .pattern-bar,
+      #inputSection,
+      .action-bar,
+      #faqSection,
+      .toast {
+        display: none !important;
+      }
+      .results-wrap {
+        display: block !important;
+      }
+      .site-header,
+      .card,
+      .hero-result-card,
+      .domain-card,
+      .meta-box,
+      .month-item,
+      .lucky-box,
+      .samjae-verdict {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        border: 1px solid #999999 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      h1, .section-title, .hero-gwae-title, .domain-name, .domain-score,
+      .meta-box-val, .reading-p, .month-num, .lucky-val, .hero-score-num,
+      .samjae-verdict-title, .hero-summary-quote, .advice-box {
+        color: #111111 !important;
+      }
+      .month-desc, .meta-box-sub, .header-desc, .disclaimer-text {
+        color: #333333 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="pattern-bar" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="site-header">
+      <div class="hanja-watermark" aria-hidden="true">丁未</div>
+      <div class="year-seal"><span>丁未年</span><span>·</span><span>천간 丁(음화) · 지지 未(음토) · 양(羊)띠 해</span></div>
+      <h1>2027 정미년 <span class="gold-accent">토정비결·신년운세</span> &amp; 삼재 판독기</h1>
+      <p class="header-desc">
+        전통 태세수·월건수·일진수 원리에 따른 144괘 토정비결과 사주 오행 흐름, 12지 삼합 기준 삼재 여부를 정밀하게 풀이합니다.
+      </p>
+      <p class="ipchun-notice">
+        ※ 절기 안내: 2027년 정미년 세운·띠·삼재의 전통 명리 경계는 <strong>입춘(2027년 2월 4일경)</strong> 기준입니다.
+      </p>
+    </header>
+
+    <main id="mainContent">
+      <section id="inputSection" class="card" aria-labelledby="formHeading">
+        <h2 id="formHeading" class="section-title">
+          <span class="section-hanja" aria-hidden="true">命</span>
+          생년월일시 입력
+        </h2>
+
+        <form id="fortuneForm" novalidate>
+          <div class="form-grid">
+            <div class="field-group">
+              <span class="field-label" id="calTypeLabel">① 양력 / 음력 및 생년월일 (1900~2049년)</span>
+              <div class="radio-row" role="radiogroup" aria-labelledby="calTypeLabel">
+                <label class="radio-pill">
+                  <input type="radio" name="calendarType" value="solar" checked>
+                  <span>양력 (陽曆)</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="calendarType" value="lunar">
+                  <span>음력 (陰曆)</span>
+                </label>
+                <label class="leap-wrap" id="leapWrap" for="isLeapMonth">
+                  <input type="checkbox" id="isLeapMonth" name="isLeapMonth">
+                  <span>윤달 (閏月)</span>
+                </label>
+              </div>
+
+              <div class="date-selects">
+                <div>
+                  <label class="field-label" for="birthYear" style="font-size:0.8rem;color:var(--text-muted);">출생 연도</label>
+                  <select id="birthYear" name="birthYear" aria-label="출생 연도"></select>
+                </div>
+                <div>
+                  <label class="field-label" for="birthMonth" style="font-size:0.8rem;color:var(--text-muted);">출생 월</label>
+                  <select id="birthMonth" name="birthMonth" aria-label="출생 월"></select>
+                </div>
+                <div>
+                  <label class="field-label" for="birthDay" style="font-size:0.8rem;color:var(--text-muted);">출생 일</label>
+                  <select id="birthDay" name="birthDay" aria-label="출생 일"></select>
+                </div>
+              </div>
+            </div>
+
+            <div class="two-col-fields">
+              <div class="field-group">
+                <label class="field-label" for="birthHour">② 태어난 시간 (12시진)</label>
+                <select id="birthHour" name="birthHour">
+                  <option value="-1" selected>모름 (시주 미상)</option>
+                  <option value="0">자시 (子時 · 23:30 ~ 01:29)</option>
+                  <option value="1">축시 (丑時 · 01:30 ~ 03:29)</option>
+                  <option value="2">인시 (寅時 · 03:30 ~ 05:29)</option>
+                  <option value="3">묘시 (卯時 · 05:30 ~ 07:29)</option>
+                  <option value="4">진시 (辰時 · 07:30 ~ 09:29)</option>
+                  <option value="5">사시 (巳時 · 09:30 ~ 11:29)</option>
+                  <option value="6">오시 (午時 · 11:30 ~ 13:29)</option>
+                  <option value="7">미시 (未時 · 13:30 ~ 15:29)</option>
+                  <option value="8">신시 (申時 · 15:30 ~ 17:29)</option>
+                  <option value="9">유시 (酉時 · 17:30 ~ 19:29)</option>
+                  <option value="10">술시 (戌時 · 19:30 ~ 21:29)</option>
+                  <option value="11">해시 (亥時 · 21:30 ~ 23:29)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label" id="genderLabel">③ 성별</span>
+                <div class="radio-row" role="radiogroup" aria-labelledby="genderLabel">
+                  <label class="radio-pill">
+                    <input type="radio" name="gender" value="none" checked>
+                    <span>선택 안 함</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="gender" value="male">
+                    <span>남성</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="gender" value="female">
+                    <span>여성</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div id="formAlert" class="alert-box" role="alert" aria-live="assertive"></div>
+
+            <button type="submit" class="submit-btn">2027 정미년 운세 보기</button>
+          </div>
+        </form>
+      </section>
+
+      <div id="resultsWrap" class="results-wrap" aria-live="polite">
+        <!-- 요약 결과 카드 & 공유 -->
+        <article id="heroCard" class="hero-result-card" aria-label="2027 운세 핵심 결과 카드">
+          <span class="hero-corner tl" aria-hidden="true"></span>
+          <span class="hero-corner tr" aria-hidden="true"></span>
+          <span class="hero-corner bl" aria-hidden="true"></span>
+          <span class="hero-corner br" aria-hidden="true"></span>
+
+          <div class="hero-top">
+            <div>
+              <div id="heroBadges" class="hero-badge-line"></div>
+              <h2 id="heroGwaeTitle" class="hero-gwae-title"></h2>
+            </div>
+            <div class="hero-score-ring" aria-label="연간 총운 점수">
+              <span id="heroScoreNum" class="hero-score-num"></span>
+              <span id="heroScoreGrade" class="hero-score-sub"></span>
+            </div>
+          </div>
+
+          <p id="heroOneLine" class="hero-summary-quote"></p>
+          <p id="heroSubMeta" style="font-size:0.86rem;color:var(--text-muted);"></p>
+
+          <div class="action-bar">
+            <button type="button" id="btnCopy" class="btn-action primary">요약 결과 복사</button>
+            <button type="button" id="btnShare" class="btn-action">공유하기</button>
+            <button type="button" id="btnPrint" class="btn-action">인쇄 / PDF</button>
+            <button type="button" id="btnReset" class="btn-action">다시 하기</button>
+          </div>
+        </article>
+
+        <!-- ① 삼재·띠·간지 요약 카드 -->
+        <section class="card" aria-labelledby="secSamjaeTitle">
+          <h2 id="secSamjaeTitle" class="section-title">
+            <span class="section-hanja" aria-hidden="true">三</span>
+            ① 삼재 판독 · 띠 · 사주 간지 요약
+          </h2>
+          <div id="profileMetaGrid" class="meta-grid"></div>
+          <div id="ipchunBirthNote" class="advice-box" style="margin-bottom:16px;"></div>
+          <div id="samjaeVerdictBox" class="samjae-verdict"></div>
+
+          <div class="samjae-table-wrap">
+            <table class="samjae-table" aria-label="12지 삼합 기준 삼재 일람표">
+              <thead>
+                <tr>
+                  <th scope="col">12지 삼합 (띠 그룹)</th>
+                  <th scope="col">삼재 순환 (들→눌→날)</th>
+                  <th scope="col">2027 정미년 판정</th>
+                  <th scope="col">다음 삼재 연도</th>
+                </tr>
+              </thead>
+              <tbody id="samjaeTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ② 연간 총운 -->
+        <section class="card" aria-labelledby="secTotalTitle">
+          <h2 id="secTotalTitle" class="section-title">
+            <span class="section-hanja" aria-hidden="true">總</span>
+            ② 2027 정미년 연간 총운 (토정비결 144괘 풀이)
+          </h2>
+          <div id="totalGwaeBreakdown" class="meta-grid"></div>
+          <p id="totalReadingText" class="reading-p" style="font-size:0.98rem;line-height:1.78;"></p>
+          <div id="totalAdviceBox" class="advice-box"></div>
+        </section>
+
+        <!-- ③~⑥ 4대 분야별 운세 -->
+        <div class="domain-grid">
+          <section class="domain-card" aria-labelledby="domWealthTitle">
+            <div>
+              <div class="domain-head">
+                <h2 id="domWealthTitle" class="domain-name"><span class="section-hanja" aria-hidden="true">財</span> ③ 재물·금전운</h2>
+                <span id="wealthScore" class="domain-score"></span>
+              </div>
+              <div class="score-meter" aria-hidden="true"><div id="wealthBar" class="score-meter-fill"></div></div>
+              <p id="wealthReading" class="reading-p"></p>
+            </div>
+            <div id="wealthAdvice" class="advice-box"></div>
+          </section>
+
+          <section class="domain-card" aria-labelledby="domCareerTitle">
+            <div>
+              <div class="domain-head">
+                <h2 id="domCareerTitle" class="domain-name"><span class="section-hanja" aria-hidden="true">業</span> ④ 직장·사업운</h2>
+                <span id="careerScore" class="domain-score"></span>
+              </div>
+              <div class="score-meter" aria-hidden="true"><div id="careerBar" class="score-meter-fill"></div></div>
+              <p id="careerReading" class="reading-p"></p>
+            </div>
+            <div id="careerAdvice" class="advice-box"></div>
+          </section>
+
+          <section class="domain-card" aria-labelledby="domLoveTitle">
+            <div>
+              <div class="domain-head">
+                <h2 id="domLoveTitle" class="domain-name"><span class="section-hanja" aria-hidden="true">緣</span> ⑤ 연애·대인운</h2>
+                <span id="loveScore" class="domain-score"></span>
+              </div>
+              <div class="score-meter" aria-hidden="true"><div id="loveBar" class="score-meter-fill"></div></div>
+              <p id="loveReading" class="reading-p"></p>
+            </div>
+            <div id="loveAdvice" class="advice-box"></div>
+          </section>
+
+          <section class="domain-card" aria-labelledby="domHealthTitle">
+            <div>
+              <div class="domain-head">
+                <h2 id="domHealthTitle" class="domain-name"><span class="section-hanja" aria-hidden="true">康</span> ⑥ 건강·활력운</h2>
+                <span id="healthScore" class="domain-score"></span>
+              </div>
+              <div class="score-meter" aria-hidden="true"><div id="healthBar" class="score-meter-fill"></div></div>
+              <p id="healthReading" class="reading-p"></p>
+            </div>
+            <div id="healthAdvice" class="advice-box"></div>
+          </section>
+        </div>
+
+        <!-- ⑦ 12개월 월별 운세 -->
+        <section class="card" aria-labelledby="secMonthlyTitle">
+          <h2 id="secMonthlyTitle" class="section-title">
+            <span class="section-hanja" aria-hidden="true">月</span>
+            ⑦ 2027년 12개월 월별 운세 흐름
+          </h2>
+          <div id="monthlyChart" class="month-chart" role="img" aria-label="1월부터 12월까지 월별 운세 지수 막대그래프"></div>
+          <div id="monthlyList" class="month-list"></div>
+        </section>
+
+        <!-- ⑧ 행운 키워드 -->
+        <section class="card" aria-labelledby="secLuckyTitle">
+          <h2 id="secLuckyTitle" class="section-title">
+            <span class="section-hanja" aria-hidden="true">福</span>
+            ⑧ 오행 보완 행운 가이드
+          </h2>
+          <p id="ohaengExplain" class="reading-p" style="color:var(--text-muted);"></p>
+          <div id="luckyGrid" class="lucky-grid"></div>
+        </section>
+
+        <!-- ⑨ 올해 키워드 3개·주의점·최고의 달 -->
+        <section class="card" aria-labelledby="secKeyTitle">
+          <h2 id="secKeyTitle" class="section-title">
+            <span class="section-hanja" aria-hidden="true">要</span>
+            ⑨ 올해의 핵심 키워드 · 주의점 · 최고의 달
+          </h2>
+          <div id="yearKeywords" class="keywords-row"></div>
+          <div class="highlight-split">
+            <div class="meta-box">
+              <div class="meta-box-label">2027년 핵심 주의점</div>
+              <div id="yearCaution" class="meta-box-val" style="font-weight:600;line-height:1.6;"></div>
+            </div>
+            <div class="meta-box" style="border-color:var(--gold-border);background:rgba(212,175,55,0.10);">
+              <div class="meta-box-label" style="color:var(--gold-light);">2027년 최고의 달</div>
+              <div id="yearBestMonth" class="meta-box-val" style="color:var(--gold-light);font-size:1.15rem;"></div>
+              <div id="yearBestMonthDesc" class="meta-box-sub"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- FAQ -->
+      <section id="faqSection" class="card" aria-labelledby="secFaqTitle">
+        <h2 id="secFaqTitle" class="section-title">
+          <span class="section-hanja" aria-hidden="true">問</span>
+          자주 묻는 질문 (FAQ)
+        </h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>2027년 정미년(丁未年)은 어떤 해이며 띠 기준일은 언제인가요?</summary>
+            <p class="faq-ans">
+              2027년은 천간 정(丁, 음화·촛불과 등불의 불기운)과 지지 미(未, 음토·온기를 품은 대지)가 결합한 정미년으로 양(羊)띠 해입니다. 전통 명리학에서 띠와 세운이 바뀌는 절기 경계는 입춘(2027년 2월 4일경)이며, 토정비결 작괘는 음력 생년월일을 기준으로 계산합니다.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>2027년에 삼재에 해당하는 띠는 무엇인가요?</summary>
+            <p class="faq-ans">
+              12지 삼합 기준 인·오·술(호랑이·말·개띠) 생이 사년(2025 들삼재) → 오년(2026 눌삼재)을 지나 2027년 미(未)년에 마지막 해인 '날삼재'를 맞이합니다. 해·묘·미(돼지·토끼·양띠)는 2028년 무신년 들삼재 직전의 '삼재 예비 해'이며, 신·자·진(원숭이·쥐·용띠)과 사·유·축(뱀·닭·소띠)은 2027년 삼재에 해당하지 않습니다.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>토정비결 144괘는 어떤 원리로 계산되나요?</summary>
+            <p class="faq-ans">
+              올해 세수와 생년 간지 태세수를 합해 8로 나눈 나머지로 상괘(1~8)를 구하고, 음력 생월의 대소월 일수(29·30일)와 월건수를 합해 6으로 나눈 나머지로 중괘(1~6)를 구하며, 음력 생일과 일주 일진수(시진 선택 시 시주 보정 반영)를 합해 3으로 나눈 나머지로 하괘(1~3)를 구해 총 144괘(8×6×3) 중 고유한 한 괘를 판독합니다.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>입력한 생년월일 정보가 외부로 전송되거나 저장되나요?</summary>
+            <p class="faq-ans">
+              전혀 전송되지 않습니다. 1900~2049년 음양력 변환 엔진과 144괘·삼재 판독 로직이 모두 페이지 내부에서 오프라인 방식으로 즉시 동작하므로 어떠한 개인정보도 서버에 남지 않습니다.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!--
+        [AdSense Slot Placeholder - 비활성 주석 처리]
+        <aside class="ad-slot-container" aria-label="광고 영역">
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-0000000000000000"
+               data-ad-slot="0000000000"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+        </aside>
+      -->
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer-text">본 운세는 전통 명리·토정비결을 바탕으로 한 재미·참고용 콘텐츠입니다.</p>
+      <p>© 2027 정미년 토정비결 · 신년운세 &amp; 삼재 판독기</p>
+    </footer>
+  </div>
+
+  <div id="toastMsg" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =========================================================================
+       1. 1900~2049 음력 비트마스크 배열 (lunarInfo 형식, 총 150개 연도, 한국천문연구원 음력 데이터 기준)
+       - bit 16      : 윤달 크기 (1 = 30일 대월, 0 = 29일 소월)
+       - bits 15..4  : 음력 1월(bit 15) ~ 12월(bit 4) 대소월 (1 = 30일, 0 = 29일)
+       - bits 3..0   : 윤달 월 번호 (0 = 윤달 없음, 1~12 = 해당 윤달)
+       - 기준일       : 음력 1900년 1월 1일 = 양력 1900년 1월 31일 (UTC 정수 연산)
+    ========================================================================= */
+    const LUNAR_START_YEAR = 1900;
+    const LUNAR_END_YEAR = 2049;
+
+    const lunarInfo = [
+      /* 1900-1909 */
+      0b00100101111011000, 0b00100101011100000, 0b01010010101110000, 0b00101010011010101, 0b01101001001100000,
+      0b01101100101010000, 0b10110010101010100, 0b00101011010100000, 0b01001101011010000, 0b00101010111010010,
+      /* 1910-1919 */
+      0b00100101011100000, 0b01010010110110110, 0b01010010011010000, 0b01101001001010000, 0b01101101010010101,
+      0b01011010101010000, 0b00101011010100000, 0b01010110110100010, 0b01001010111010000, 0b00100101110110111,
+      /* 1920-1929 */
+      0b00100100110110000, 0b01010010010110000, 0b01011010010110101, 0b00110101010010000, 0b01010110101000000,
+      0b01011101101010100, 0b00010101101100000, 0b01001010110110000, 0b00101001101110010, 0b00100100101110000,
+      /* 1930-1939 */
+      0b00110010101100110, 0b01110010010100000, 0b01110101001010000, 0b10110101010010101, 0b00101101101010000,
+      0b00010101101100000, 0b11000101011100011, 0b01001001011100000, 0b11100100011010111, 0b01100100101010000,
+      /* 1940-1949 */
+      0b01101010010100000, 0b11101100010100110, 0b01011011010010000, 0b00101011011010000, 0b10010010110110100,
+      0b00010010111010000, 0b01001001011010000, 0b01101001010110010, 0b01010100101010000, 0b01101010101010111,
+      /* 1950-1959 */
+      0b01011010010100000, 0b01011010101010000, 0b10101010101010101, 0b00100110110110000, 0b00010010110110000,
+      0b11000010101110011, 0b00101001010110000, 0b01010100110111000, 0b00110100101010000, 0b00110101010100000,
+      /* 1960-1969 */
+      0b01010111010100110, 0b01010101101010000, 0b00100101101100000, 0b01010101011100100, 0b01010010101110000,
+      0b00101001001110000, 0b00111001001100011, 0b01101100101010000, 0b00110101101010111, 0b00101011010100000,
+      /* 1970-1979 */
+      0b01001101011010000, 0b00100110111010101, 0b00100101011100000, 0b01010010011100000, 0b01101010011010100,
+      0b01101001001010000, 0b01101010110011000, 0b01011010101000000, 0b01101011010100000, 0b11001010110100110,
+      /* 1980-1989 */
+      0b01001010110110000, 0b00100100110110000, 0b01010100110110100, 0b01010010010110000, 0b01011001001111010,
+      0b00110101001010000, 0b00110110101000000, 0b01011011101010110, 0b00010101101100000, 0b01001010110110000,
+      /* 1990-1999 */
+      0b00100101101110101, 0b00100100101110000, 0b00110010010110000, 0b00111010010100011, 0b01110101001010000,
+      0b00110110110011000, 0b00101101011010000, 0b00010101101100000, 0b01001011011100101, 0b01001001011100000,
+      /* 2000-2009 */
+      0b01100100101100000, 0b01110100101010100, 0b01101010010100000, 0b01101101001010000, 0b00111010101010010,
+      0b00101011011000000, 0b01010101110110111, 0b00010010111010000, 0b01001001011010000, 0b01100101010110101,
+      /* 2010-2019 */
+      0b01010100101010000, 0b01011010010100000, 0b11011010010100011, 0b01011010101010000, 0b00101010111011001,
+      0b00100101110100000, 0b01010010110110000, 0b00101010101110101, 0b00101001010110000, 0b01010100101010000,
+      /* 2020-2029 */
+      0b01011100101010100, 0b00110101010100000, 0b01010110101010000, 0b00110101101010010, 0b00100101101100000,
+      0b01010011011100110, 0b01010010101110000, 0b00101001001110000, 0b00110101001100101, 0b01101100100110000,
+      /* 2030-2039 */
+      0b00101101010100000, 0b01011011010100011, 0b01001011011010000, 0b00100101011111011, 0b00100101011100000,
+      0b01010010011010000, 0b11101000011010110, 0b01101001001010000, 0b01101010100100000, 0b01101110101000101,
+      /* 2040-2049 */
+      0b01011011010100000, 0b01001011011010000, 0b00101010110110010, 0b00100100110110000, 0b01010010101110111,
+      0b01010010010110000, 0b01011001001010000, 0b11011001001010101, 0b00110110101000000, 0b01010110110100000
+    ];
+
+    function getLeapMonth(y) {
+      return lunarInfo[y - LUNAR_START_YEAR] & 0xf;
+    }
+
+    function getLeapDays(y) {
+      if (getLeapMonth(y) === 0) return 0;
+      return (lunarInfo[y - LUNAR_START_YEAR] & 0x10000) ? 30 : 29;
+    }
+
+    function getLunarMonthDays(y, m) {
+      return (lunarInfo[y - LUNAR_START_YEAR] & (0x10000 >> m)) ? 30 : 29;
+    }
+
+    function getLunarYearDays(y) {
+      let sum = 348;
+      const info = lunarInfo[y - LUNAR_START_YEAR];
+      for (let mask = 0x8000; mask > 0x8; mask >>= 1) {
+        if (info & mask) sum += 1;
+      }
+      return sum + getLeapDays(y);
+    }
+
+    function isGregorianLeap(y) {
+      return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+    }
+
+    function getSolarMonthDays(y, m) {
+      const table = [0, 31, isGregorianLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      return table[m] || 0;
+    }
+
+    /* UTC 일수 변환 (한국 일광절약시간제 DST 오차 완전 배제) */
+    const BASE_UTC_MS = Date.UTC(1900, 0, 31); // 음력 1900-01-01
+    const DAY_MS = 86400000;
+
+    function solarToLunar(sy, sm, sd) {
+      if (sy < LUNAR_START_YEAR || sy > LUNAR_END_YEAR) {
+        return { ok: false, error: '지원 연도 범위(1900~2049년)를 벗어났습니다.' };
+      }
+      const maxD = getSolarMonthDays(sy, sm);
+      if (sm < 1 || sm > 12 || sd < 1 || sd > maxD) {
+        return { ok: false, error: '유효하지 않은 양력 날짜입니다.' };
+      }
+      const targetMs = Date.UTC(sy, sm - 1, sd);
+      let offset = Math.round((targetMs - BASE_UTC_MS) / DAY_MS);
+      if (offset < 0) {
+        return { ok: false, error: '양력 1900년 1월 31일(음력 1900년 1월 1일) 이후 날짜만 변환할 수 있습니다.' };
+      }
+
+      let ly = LUNAR_START_YEAR;
+      let daysInYear = 0;
+      while (ly <= LUNAR_END_YEAR) {
+        daysInYear = getLunarYearDays(ly);
+        if (offset < daysInYear) break;
+        offset -= daysInYear;
+        ly += 1;
+      }
+      if (ly > LUNAR_END_YEAR) {
+        return { ok: false, error: '음력 2049년 범위를 초과한 날짜입니다.' };
+      }
+
+      const leap = getLeapMonth(ly);
+      let isLeap = false;
+      let lm = 1;
+      let daysInMonth = 0;
+
+      lm = 1;
+      daysInMonth = getLunarMonthDays(ly, 1);
+      for (let m = 1; m <= 12; m += 1) {
+        daysInMonth = getLunarMonthDays(ly, m);
+        if (offset < daysInMonth) { lm = m; isLeap = false; break; }
+        offset -= daysInMonth;
+
+        if (leap === m) {
+          const leapDays = getLeapDays(ly);
+          if (offset < leapDays) { lm = m; isLeap = true; daysInMonth = leapDays; break; }
+          offset -= leapDays;
+        }
+        lm = m;
+      }
+
+      const ld = offset + 1;
+      return {
+        ok: true,
+        solarYear: sy,
+        solarMonth: sm,
+        solarDay: sd,
+        lunarYear: ly,
+        lunarMonth: lm,
+        lunarDay: ld,
+        isLeap: isLeap,
+        lunarMonthSize: daysInMonth
+      };
+    }
+
+    function lunarToSolar(ly, lm, ld, isLeap) {
+      if (ly < LUNAR_START_YEAR || ly > LUNAR_END_YEAR) {
+        return { ok: false, error: '지원 연도 범위(1900~2049년)를 벗어났습니다.' };
+      }
+      if (lm < 1 || lm > 12) {
+        return { ok: false, error: '유효하지 않은 음력 월입니다.' };
+      }
+      const leap = getLeapMonth(ly);
+      if (isLeap && leap !== lm) {
+        const leapMsg = leap === 0
+          ? (ly + '년에는 윤달이 없습니다.')
+          : (ly + '년의 윤달은 윤' + leap + '월입니다. 윤달 체크를 확인해 주세요.');
+        return { ok: false, error: leapMsg };
+      }
+      const maxDays = isLeap ? getLeapDays(ly) : getLunarMonthDays(ly, lm);
+      if (ld < 1 || ld > maxDays) {
+        return {
+          ok: false,
+          error: '음력 ' + ly + '년 ' + (isLeap ? '윤' : '') + lm + '월은 ' + maxDays + '일까지 있습니다.'
+        };
+      }
+
+      let offset = 0;
+      for (let y = LUNAR_START_YEAR; y < ly; y += 1) {
+        offset += getLunarYearDays(y);
+      }
+      for (let m = 1; m < lm; m += 1) {
+        offset += getLunarMonthDays(ly, m);
+        if (leap === m) {
+          offset += getLeapDays(ly);
+        }
+      }
+      if (isLeap) {
+        offset += getLunarMonthDays(ly, lm);
+      }
+      offset += (ld - 1);
+
+      const resDate = new Date(BASE_UTC_MS + offset * DAY_MS);
+      const sy = resDate.getUTCFullYear();
+      const sm = resDate.getUTCMonth() + 1;
+      const sd = resDate.getUTCDate();
+
+      if (sy > 2051) {
+        return { ok: false, error: '변환 가능한 양력 범위를 초과했습니다.' };
+      }
+
+      return {
+        ok: true,
+        solarYear: sy,
+        solarMonth: sm,
+        solarDay: sd,
+        lunarYear: ly,
+        lunarMonth: lm,
+        lunarDay: ld,
+        isLeap: isLeap,
+        lunarMonthSize: maxDays
+      };
+    }
+
+    /* =========================================================================
+       2. 천간·지지·오행·삼재 전통 명리 상수 테이블
+    ========================================================================= */
+    const STEMS_KO = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
+    const STEMS_HJ = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+    const STEMS_EL = ['목', '목', '화', '화', '토', '토', '금', '금', '수', '수'];
+
+    const BRANCH_KO = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+    const BRANCH_HJ = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+    const BRANCH_EL = ['수', '토', '목', '목', '토', '화', '화', '토', '금', '금', '토', '수'];
+    const ZODIAC_ANIMALS = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
+
+    const TRIGRAMS = [
+      null,
+      { no: 1, ko: '건(乾)', sym: '☰', nature: '하늘·창조' },
+      { no: 2, ko: '태(兌)', sym: '☱', nature: '연못·화합' },
+      { no: 3, ko: '리(離)', sym: '☲', nature: '불꽃·명예' },
+      { no: 4, ko: '진(震)', sym: '☳', nature: '우레·전진' },
+      { no: 5, ko: '손(巽)', sym: '☴', nature: '바람·소통' },
+      { no: 6, ko: '감(坎)', sym: '☵', nature: '물결·지혜' },
+      { no: 7, ko: '간(艮)', sym: '☶', nature: '산악·내실' },
+      { no: 8, ko: '곤(坤)', sym: '☷', nature: '대지·포용' }
+    ];
+
+    /* 60갑자 태세수·월건수·일진수 상수 테이블 (전통 납음·간지 상수 기반) */
+    const TAESAE_NUM = [
+      9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+      11, 12, 13, 14, 15, 16, 17, 18, 9, 10,
+      13, 14, 15, 16, 17, 18, 9, 10, 11, 12,
+      15, 16, 17, 18, 9, 10, 11, 12, 13, 14,
+      17, 18, 9, 10, 11, 12, 13, 14, 15, 16,
+      10, 11, 12, 13, 14, 15, 16, 17, 18, 9
+    ];
+    const WOLGEON_NUM = [
+      7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+      9, 10, 11, 12, 13, 14, 15, 16, 7, 8,
+      11, 12, 13, 14, 15, 16, 7, 8, 9, 10,
+      13, 14, 15, 16, 7, 8, 9, 10, 11, 12,
+      15, 16, 7, 8, 9, 10, 11, 12, 13, 14,
+      8, 9, 10, 11, 12, 13, 14, 15, 16, 7
+    ];
+    const ILJIN_NUM = [
+      5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+      7, 8, 9, 10, 11, 12, 13, 14, 5, 6,
+      9, 10, 11, 12, 13, 14, 5, 6, 7, 8,
+      11, 12, 13, 14, 5, 6, 7, 8, 9, 10,
+      13, 14, 5, 6, 7, 8, 9, 10, 11, 12,
+      6, 7, 8, 9, 10, 11, 12, 13, 14, 5
+    ];
+
+    /* 12지 삼합 기준 삼재 판독 테이블 */
+    const SAMJAE_GROUPS = [
+      {
+        id: 'sin_ja_jin',
+        branches: [8, 0, 4], // 申, 子, 辰
+        label: '申·子·辰 (원숭이·쥐·용띠)',
+        cycle: '寅년(들) → 卯년(눌) → 辰년(날)',
+        status2027: '해당 없음',
+        badgeType: 'safe',
+        nextYears: '2034 갑인년(들) → 2035 을묘년(눌) → 2036 병진년(날)',
+        detail: '2027 정미년에는 삼재의 영향권에서 완전히 벗어나 있어 새로운 계획을 안정적으로 추진하기 좋은 해입니다. 다음 삼재는 2034년 갑인년에 시작됩니다.'
+      },
+      {
+        id: 'sa_yu_chuk',
+        branches: [5, 9, 1], // 巳, 酉, 丑
+        label: '巳·酉·丑 (뱀·닭·소띠)',
+        cycle: '寅년(들) → 卯년(눌) → 辰년(날)',
+        status2027: '해당 없음',
+        badgeType: 'safe',
+        nextYears: '2034 갑인년(들) → 2035 을묘년(눌) → 2036 병진년(날)',
+        detail: '2027 정미년에는 삼재에 해당하지 않습니다. 외부 풍파보다 본인의 내실과 실력 발휘에 집중하면 순조로운 결실을 거둘 수 있으며, 다음 삼재는 2034년 갑인년입니다.'
+      },
+      {
+        id: 'in_o_sul',
+        branches: [2, 6, 10], // 寅, 午, 戌
+        label: '寅·午·戌 (호랑이·말·개띠)',
+        cycle: '巳년(들) → 午년(눌) → 未년(날)',
+        status2027: '날삼재 (삼재 마지막 해)',
+        badgeType: 'warn',
+        nextYears: '2037 정사년(들) → 2038 무오년(눌) → 2039 기미년(날)',
+        detail: '2025년(들삼재)·2026년(눌삼재)을 지나 2027년 정미년은 묵은 액운이 빠져나가는 "날삼재"입니다. 상반기에는 무리한 확장이나 보증을 삼가고 매듭을 잘 지으면 하반기부터 막혔던 운이 시원하게 트입니다. 다음 삼재는 2037년 정사년입니다.'
+      },
+      {
+        id: 'hae_myo_mi',
+        branches: [11, 3, 7], // 亥, 卯, 未
+        label: '亥·卯·未 (돼지·토끼·양띠)',
+        cycle: '申년(들) → 酉년(눌) → 戌년(날)',
+        status2027: '해당 없음 (삼재 예비 해)',
+        badgeType: 'prep',
+        nextYears: '2028 무신년(들) → 2029 기유년(눌) → 2030 경술년(날)',
+        detail: '2027 정미년 당해는 삼재에 해당하지 않으나, 2028년 무신년 들삼재를 한 해 앞둔 "삼재 예비 해"입니다. 올해 재정 안전망과 건강·문서 관리를 탄탄히 다져 두면 다가올 시기를 오히려 도약의 발판으로 삼을 수 있습니다.'
+      }
+    ];
+
+    /* =========================================================================
+       3. 토정비결 144괘 전체 데이터 (1번 ~ 144번 누락 없음)
+       형식: [번호, 괘코드(상중하), 괘명, 핵심키워드, 등급(상/중/하), 한 줄 요약]
+    ========================================================================= */
+    const GWAE_144 = [
+      [1, '111', '건천일원괘(乾天一元)', '대운개창', '상', '하늘의 기운이 맑게 열리니 큰 뜻을 세워 힘차게 나아가는 형국입니다.'],
+      [2, '112', '건천화풍괘(乾天和風)', '귀인동행', '상', '순풍이 돛을 밀어주듯 뜻밖의 조력자와 함께 결실을 일구는 해입니다.'],
+      [3, '113', '건천만조괘(乾天晩照)', '선난후안', '중', '초반의 분주함을 차분히 넘기면 오후의 햇살처럼 평안이 찾아옵니다.'],
+      [4, '121', '건운비룡괘(乾雲飛龍)', '승진도약', '상', '구름을 얻은 용이 창공으로 오르니 명예와 위상이 크게 높아집니다.'],
+      [5, '122', '건운안정괘(乾雲安定)', '수성내실', '중', '벌여 놓은 일을 정돈하고 기반을 다질수록 재물이 차곡차곡 쌓입니다.'],
+      [6, '123', '건운미무괘(乾雲微霧)', '신중처세', '하', '안개가 걷히기 전에는 서두르지 말고 문서와 약속을 재점검해야 합니다.'],
+      [7, '131', '건일정명괘(乾日正明)', '명예회복', '상', '정오의 태양처럼 막혔던 오해가 풀리고 공로를 널리 인정받습니다.'],
+      [8, '132', '건일온풍괘(乾日溫風)', '가화만사', '상', '집안과 일터에 화기가 감도니 사람 복과 재물 복이 함께 따릅니다.'],
+      [9, '133', '건일조급괘(乾日燥急)', '완급조절', '중', '마음이 앞서면 실수가 따르니 한 박자 늦추어 살피면 길합니다.'],
+      [10, '141', '건뢰개문괘(乾雷開門)', '신규개척', '상', '우렁찬 울림과 함께 새로운 기회의 문이 열려 활력이 넘치는 해입니다.'],
+      [11, '142', '건뢰평보괘(乾雷平步)', '점진성장', '중', '큰 욕심보다 꾸준한 발걸음을 유지하면 기대 이상의 수확을 거둡니다.'],
+      [12, '143', '건뢰풍파괘(乾雷風波)', '구설주의', '하', '소리만 크고 실속이 적을 수 있으니 말수를 줄이고 실리를 챙기세요.'],
+      [13, '151', '건풍천리괘(乾風千里)', '원행길운', '상', '활동 무대를 넓히거나 새로운 변화를 택할수록 복록이 커집니다.'],
+      [14, '152', '건풍순류괘(乾風順流)', '원만소통', '중', '대인관계의 매듭이 부드럽게 풀리며 협력 속에서 이익이 생깁니다.'],
+      [15, '153', '건풍요동괘(乾風搖動)', '중심유지', '하', '주변 말에 흔들리면 손해가 나니 본인의 원칙을 굳게 지켜야 합니다.'],
+      [16, '161', '건수청원괘(乾水淸源)', '지혜득재', '상', '샘물이 맑게 솟아나듯 참신한 아이디어와 실력으로 재물을 모읍니다.'],
+      [17, '162', '건수평호괘(乾水平湖)', '평온유지', '중', '급격한 변동 없이 잔잔한 호수처럼 안정된 일상과 수입이 이어집니다.'],
+      [18, '163', '건수한빙괘(乾水寒氷)', '인내대기', '하', '봄이 올 때까지 힘을 비축하며 지출과 투자를 보수적으로 관리하세요.'],
+
+      [19, '211', '태택춘풍괘(兌澤春風)', '희소식래', '상', '봄바람에 연못이 풀리듯 반가운 소식과 경사가 연이어 찾아옵니다.'],
+      [20, '212', '태택화합괘(兌澤和合)', '인연결실', '상', '좋은 파트너와 뜻이 맞아 공동의 목표에서 값진 성과를 거둡니다.'],
+      [21, '213', '태택범람괘(兌澤氾濫)', '절제필요', '중', '기쁨이 지나치면 지출이 커지니 수입과 소비의 균형을 잡아야 합니다.'],
+      [22, '221', '태금발광괘(兌金發光)', '재능만개', '상', '오래 갈고닦은 실력이 빛을 발하여 주변의 신망을 한 몸에 받습니다.'],
+      [23, '222', '태금정련괘(兌金精鍊)', '실력연마', '중', '자격이나 전문성을 한 단계 다듬으면 하반기에 든든한 보상이 따릅니다.'],
+      [24, '223', '태금마찰괘(兌金摩擦)', '갈등완화', '하', '가까운 사이일수록 예의를 지켜야 사소한 오해와 다툼을 막습니다.'],
+      [25, '231', '태영풍년괘(兌盈豊年)', '재록풍성', '상', '곳간이 넉넉히 채워지고 노력한 만큼 금전적 여유가 따라주는 해입니다.'],
+      [26, '232', '태영안락괘(兌盈安樂)', '소확행복', '중', '작은 성취가 모여 큰 만족을 이루니 가정과 마음이 평온해집니다.'],
+      [27, '233', '태영누수괘(兌盈漏水)', '지출점검', '하', '새어 나가는 잔돈과 충동적인 소비만 막아도 한 해가 든든합니다.'],
+      [28, '241', '태성원달괘(兌聲遠達)', '평판상승', '상', '좋은 평판이 멀리 퍼져 새로운 제안이나 스카우트 운이 열립니다.'],
+      [29, '242', '태성교류괘(兌聲交流)', '인맥확장', '중', '모임과 교류 속에서 유익한 정보를 얻고 시야가 한층 넓어집니다.'],
+      [30, '243', '태성잡음괘(兌聲雜音)', '소문경계', '하', '확인되지 않은 소문이나 감언이설에 거리를 두어야 손실을 피합니다.'],
+      [31, '251', '태우감로괘(兌雨甘露)', '적시도움', '상', '가뭄 끝에 단비를 만나듯 꼭 필요한 순간에 해결책이 나타납니다.'],
+      [32, '252', '태우윤택괘(兌雨潤澤)', '순조진행', '중', '막혔던 자금 흐름과 업무가 서서히 윤기를 되찾아 안정 궤도에 오릅니다.'],
+      [33, '253', '태우습체괘(兌雨濕滯)', '지연대비', '하', '일정이 다소 늦어질 수 있으니 여유 기간을 두고 차분히 대처하세요.'],
+      [34, '261', '태월만조괘(兌月滿潮)', '소원성취', '상', '보름달이 차오르듯 오랫동안 준비해 온 숙원이 마침내 결실을 맺습니다.'],
+      [35, '262', '태월청영괘(兌月淸影)', '심신안정', '중', '복잡하던 고민이 정리되고 삶의 우선순위가 명쾌하게 바로잡힙니다.'],
+      [36, '263', '태월운폐괘(兌月雲蔽)', '기다림길', '하', '구름이 지나가면 다시 달이 밝아지니 조급한 결정은 미루는 편이 좋습니다.'],
+
+      [37, '311', '리화광명괘(離火光明)', '문서길운', '상', '밝은 등불이 앞길을 비추니 시험·계약·문서에서 큰 기쁨이 따릅니다.'],
+      [38, '312', '리화온난괘(離火溫暖)', '신뢰구축', '상', '성실한 태도가 주위를 감동시켜 든든한 후원자를 얻게 됩니다.'],
+      [39, '313', '리화과열괘(離火過熱)', '체력안배', '중', '열정이 넘쳐 과로하기 쉬우니 일과 휴식의 경계를 분명히 하세요.'],
+      [40, '321', '리일중천괘(離日中天)', '사업번창', '상', '하는 일마다 추진력이 붙어 매출과 성과가 뚜렷한 상승세를 탑니다.'],
+      [41, '322', '리일청풍괘(離日淸風)', '순항지속', '중', '무리하지 않아도 흐름이 순탄하니 계획한 바를 꾸준히 밀고 나가세요.'],
+      [42, '323', '리일석양괘(離日夕陽)', '마무리길', '중', '새로 벌이기보다 기존 과제를 깔끔히 완수할 때 평가가 높아집니다.'],
+      [43, '331', '리등조야괘(離燈照夜)', '난관돌파', '상', '어두운 밤길에 등불을 얻듯 해묵은 문제의 실마리를 명쾌히 찾습니다.'],
+      [44, '332', '리등수심괘(離燈守心)', '초심유지', '중', '작은 유혹에 흔들리지 않고 본분을 지키면 명예와 실리가 보전됩니다.'],
+      [45, '333', '리등풍전괘(離燈風前)', '안전제일', '하', '변동성이 큰 투기나 보증은 피하고 안전한 자산을 지키는 데 집중하세요.'],
+      [46, '341', '리성봉황괘(離星鳳凰)', '경사임문', '상', '집안에 웃음꽃이 피고 승진·합격·좋은 인연 등 반가운 일이 겹칩니다.'],
+      [47, '342', '리성화평괘(離星和平)', '화해협력', '중', '서먹했던 관계가 회복되고 팀워크가 살아나 업무 효율이 오릅니다.'],
+      [48, '343', '리성산란괘(離星散亂)', '선택집중', '하', '목표가 여러 갈래면 힘이 분산되니 핵심 과제 한두 가지에 집중하세요.'],
+      [49, '351', '리양춘화괘(離陽春花)', '인기상승', '상', '매력과 존재감이 돋보여 대인관계와 대외 활동에서 큰 호응을 얻습니다.'],
+      [50, '352', '리양결실괘(離陽結實)', '실속확보', '중', '겉치레를 줄이고 내실을 기할수록 통장과 마음이 함께 풍요로워집니다.'],
+      [51, '353', '리양낙화괘(離陽落花)', '허례경계', '하', '체면 때문에 쓰는 비용을 줄이고 실질적인 계약 조건을 꼼꼼히 챙기세요.'],
+      [52, '361', '리화로단괘(離火爐鍛)', '전문도약', '상', '담금질 끝에 명검이 탄생하듯 고비를 넘긴 뒤 독보적 입지를 굳힙니다.'],
+      [53, '362', '리화온돌괘(離火溫突)', '가정안온', '중', '가까운 가족과 주변을 챙길수록 심리적 안정과 복록이 두터워집니다.'],
+      [54, '363', '리화연무괘(離火煙霧)', '판단유보', '하', '상황이 불투명할 때는 즉답을 피하고 자료를 충분히 모은 뒤 결정하세요.'],
+
+      [55, '411', '진뢰춘동괘(震雷春動)', '만물소생', '상', '겨우내 멈췄던 기운이 힘차게 깨어나 새 출발에 최적의 흐름입니다.'],
+      [56, '412', '진뢰신속괘(震雷迅速)', '기회선점', '상', '빠른 판단과 실행력이 빛을 발해 남보다 먼저 좋은 자리를 선점합니다.'],
+      [57, '413', '진뢰경솔괘(震雷輕率)', '재삼확인', '중', '속도가 빠른 만큼 빠뜨리는 세부 조항이 없는지 두 번 점검하면 완벽합니다.'],
+      [58, '421', '진목발아괘(震木發芽)', '성장가속', '상', '작게 시작한 일이 탄력을 받아 눈에 띄는 규모로 자라나는 해입니다.'],
+      [59, '422', '진목착근괘(震木着根)', '기초확립', '중', '뿌리를 깊게 내리는 시기이니 학습과 시스템 정비에 투자하면 길합니다.'],
+      [60, '423', '진목풍절괘(震木風折)', '유연대처', '하', '고집을 부리기보다 상황에 맞춰 유연하게 타협하면 위기를 쉽게 넘깁니다.'],
+      [61, '431', '진고개진괘(震鼓開進)', '사기충천', '상', '자신감과 추진력이 충만하여 어려운 과제도 정면 돌파해 성과를 냅니다.'],
+      [62, '432', '진고화음괘(震鼓和音)', '보조일치', '중', '주변과 보폭을 맞추어 나아가면 피로 없이 목표 지점에 도달합니다.'],
+      [63, '433', '진고불협괘(震鼓不協)', '경청우선', '하', '내 주장만 앞세우면 마찰이 생기니 상대의 입장을 먼저 들어주세요.'],
+      [64, '441', '진룡승천괘(震龍昇天)', '대성발복', '상', '때를 만난 재능이 하늘로 솟구치니 재물과 명성이 함께 따라옵니다.'],
+      [65, '442', '진룡잠연괘(震龍潛淵)', '실력비축', '중', '상반기에 내공을 쌓으면 하반기에 결정적인 도약의 발판이 마련됩니다.'],
+      [66, '443', '진룡역린괘(震龍逆鱗)', '감정절제', '하', '욱하는 감정만 다스려도 불필요한 손재와 구설을 거뜬히 예방합니다.'],
+      [67, '451', '진우청신괘(震雨淸新)', '분위기쇄신', '상', '소나기가 먼지를 씻어내듯 묵은 부채나 고민이 말끔히 해소됩니다.'],
+      [68, '452', '진우자양괘(震雨滋養)', '꾸준축적', '중', '작은 수익과 성취가 꾸준히 이어져 연말에는 넉넉한 결실을 봅니다.'],
+      [69, '453', '진우급류괘(震雨急流)', '안전점검', '하', '급변하는 환경에서는 무리한 차입이나 모험을 삼가는 것이 상책입니다.'],
+      [70, '461', '진차대로괘(震車大路)', '막힘없음', '상', '넓은 대로에 수레가 달리듯 거래·이동·이직에서 시원한 길이 열립니다.'],
+      [71, '462', '진차정비괘(震車整備)', '점검후진', '중', '중간 점검을 철저히 하면서 나아가면 먼 길도 안전하게 완주합니다.'],
+      [72, '463', '진차험로괘(震車險路)', '우회지혜', '하', '정면 충돌보다 돌아가는 지혜를 택하면 손실을 줄이고 평안을 지킵니다.'],
+
+      [73, '511', '손풍순항괘(巽風順航)', '만사형통', '상', '순풍에 돛을 단 배처럼 계획한 일들이 물 흐르듯 매끄럽게 풀립니다.'],
+      [74, '512', '손풍화기괘(巽風和氣)', '협상성공', '상', '부드러운 설득력이 힘을 발휘해 유리한 조건으로 합의를 이끌어냅니다.'],
+      [75, '513', '손풍변향괘(巽風變向)', '플랜비준비', '중', '외부 여건이 바뀔 수 있으니 대안을 미리 마련해 두면 흔들림이 없습니다.'],
+      [76, '521', '손림무성괘(巽林茂盛)', '기반확장', '상', '숲이 울창해져 새가 모여들듯 고객과 동료, 재물이 자연스레 모입니다.'],
+      [77, '522', '손림청음괘(巽林淸陰)', '휴식충전', '중', '여유로운 마음가짐으로 건강과 일상을 돌볼 때 더 좋은 아이디어가 납니다.'],
+      [78, '523', '손림낙엽괘(巽林落葉)', '가지치기', '하', '효율이 떨어지는 일이나 불필요한 지출을 과감히 정리해야 새싹이 틉니다.'],
+      [79, '531', '손향원취괘(巽香遠吹)', '신용상승', '상', '꽃향기가 바람을 타고 퍼지듯 그동안 쌓은 신용이 큰 기회로 돌아옵니다.'],
+      [80, '532', '손향온실괘(巽香溫室)', '안정수익', '중', '익숙한 분야와 단골·기존 업무에서 꾸준하고 단단한 수익이 창출됩니다.'],
+      [81, '533', '손향무풍괘(巽香無風)', '홍보강화', '중', '실력에 비해 덜 알려질 수 있으니 본인의 성과를 적극적으로 표현하세요.'],
+      [82, '541', '손선도안괘(巽船到岸)', '목표달성', '상', '항해하던 배가 목적지에 안착하듯 장기 프로젝트가 성공리에 마무리됩니다.'],
+      [83, '542', '손선연안괘(巽船沿岸)', '안정운항', '중', '위험을 낮추고 검증된 경로를 택하면 한 해 내내 평탄한 흐름이 됩니다.'],
+      [84, '543', '손선파랑괘(巽船波浪)', '현금보유', '하', '파도가 높을 때는 닻을 내리듯 유동성을 확보하고 지출을 아껴야 합니다.'],
+      [85, '551', '손익붕정괘(巽翼鵬程)', '웅비도약', '상', '큰 새가 바람을 타고 날아오르니 학업·커리어에서 눈부신 발전이 있습니다.'],
+      [86, '552', '손익균형괘(巽翼均衡)', '워라밸길', '중', '일과 가정, 수입과 건강의 균형이 잘 맞아 만족도가 높은 한 해입니다.'],
+      [87, '553', '손익역풍괘(巽翼逆風)', '인내극복', '하', '맞바람이 불 때는 자세를 낮추고 기본기에 충실하면 곧 순풍으로 바뀝니다.'],
+      [88, '561', '손신통달괘(巽信通達)', '소식길운', '상', '기다리던 합격·승인·계약 소식이 반갑게 도착하여 시름을 덜어줍니다.'],
+      [89, '562', '손신교감괘(巽信交感)', '신뢰회복', '중', '진심 어린 대화로 오해가 풀리고 든든한 우군을 다시 얻게 됩니다.'],
+      [90, '563', '손신착오괘(巽信錯誤)', '문서확인', '하', '전달 착오가 생기기 쉬우니 중요한 약속은 반드시 기록으로 남기세요.'],
+
+      [91, '611', '감수원류괘(坎水源流)', '재원풍부', '상', '깊은 샘에서 맑은 물이 끊임없이 솟아나니 수입원이 안정되고 넓어집니다.'],
+      [92, '612', '감수지혜괘(坎水智慧)', '해법발견', '상', '냉철한 통찰력으로 남들이 못 보는 틈새 기회를 포착해 실속을 챙깁니다.'],
+      [93, '613', '감수심연괘(坎水深淵)', '돌다리점검', '중', '겉모습만 보고 판단하지 말고 내막을 깊이 살펴야 손해를 면합니다.'],
+      [94, '621', '감강합류괘(坎江合流)', '협력대성', '상', '작은 시내가 모여 큰 강을 이루듯 힘을 합칠수록 사업과 성과가 커집니다.'],
+      [95, '622', '감강평류괘(坎江平流)', '무난순탄', '중', '큰 굴곡 없이 예측 가능한 범위 안에서 계획이 차질 없이 진행됩니다.'],
+      [96, '623', '감강와류괘(坎江渦流)', '분쟁회피', '하', '남의 다툼이나 금전 거래에 끼어들지 말고 중립을 지켜야 평안합니다.'],
+      [97, '631', '감우해갈괘(坎雨解渴)', '자금회전', '상', '답답하던 자금 사정이나 인사 문제가 시원하게 풀려 숨통이 트입니다.'],
+      [98, '632', '감우춘경괘(坎雨春耕)', '씨앗파종', '중', '당장의 큰 수확보다 미래를 위한 공부와 준비에 힘쓰면 값진 밑거름이 됩니다.'],
+      [99, '633', '감우장마괘(坎雨長霖)', '컨디션관리', '하', '기분이 가라앉거나 피로가 쌓이기 쉬우니 규칙적인 운동으로 활력을 찾으세요.'],
+      [100, '641', '감천어약괘(坎川魚躍)', '활기충만', '상', '물고기가 물을 만나 힘차게 뛰어오르듯 적성에 맞는 무대에서 활약합니다.'],
+      [101, '642', '감천청류괘(坎川淸流)', '정직신용', '중', '편법보다 정도를 걸을 때 시간이 지날수록 더 큰 신뢰와 이익이 남습니다.'],
+      [102, '643', '감천결빙괘(坎川結氷)', '시기조율', '하', '무리하게 밀어붙이기보다 여건이 무르익는 시점까지 때를 기다리세요.'],
+      [103, '651', '감해만선괘(坎海滿船)', '풍성수확', '상', '만선의 기쁨으로 귀항하듯 노력의 대가가 넉넉한 재물과 보람으로 돌아옵니다.'],
+      [104, '652', '감해등대괘(坎海燈臺)', '방향확립', '중', '멘토나 선배의 조언을 참고하면 시행착오 없이 올바른 항로를 잡습니다.'],
+      [105, '653', '감해풍랑괘(坎海風浪)', '리스크축소', '하', '변동성이 큰 시기이므로 레버리지나 무리한 확장은 삼가는 것이 현명합니다.'],
+      [106, '661', '감빙해동괘(坎氷解凍)', '운기회복', '상', '긴 정체기가 끝나고 얼음이 녹아 봄물이 흐르듯 운세가 빠르게 살아납니다.'],
+      [107, '662', '감빙온천괘(坎氷溫泉)', '내실치유', '중', '몸과 마음을 재충전하며 내실을 다지면 하반기에 새로운 기회가 찾아옵니다.'],
+      [108, '663', '감빙박빙괘(坎氷薄氷)', '세심주의', '하', '작은 방심이 실수로 이어질 수 있으니 계약·건강·안전을 꼼꼼히 챙기세요.'],
+
+      [109, '711', '간산태연괘(艮山泰然)', '부동신뢰', '상', '태산처럼 묵직한 존재감으로 조직과 주변에서 중심 역할을 맡게 됩니다.'],
+      [110, '712', '간산보옥괘(艮山寶玉)', '가치발굴', '상', '산속에서 보옥을 캐내듯 숨은 자산이나 본인의 진가가 재조명됩니다.'],
+      [111, '713', '간산운무괘(艮山雲霧)', '서행안전', '중', '시야가 흐릴 때는 잠시 멈춰 지도를 확인하듯 계획을 점검하고 가세요.'],
+      [112, '721', '간석반석괘(艮石盤石)', '기초완성', '상', '반석 위에 집을 짓듯 흔들림 없는 생활 기반과 재산 토대가 마련됩니다.'],
+      [113, '722', '간석축성괘(艮石築城)', '차곡축재', '중', '일확천금보다 매달 쌓이는 저축과 실력이 가장 든든한 방패가 됩니다.'],
+      [114, '723', '간석장애괘(艮石障碍)', '우회돌파', '하', '막히는 문제는 혼자 끙끙대지 말고 전문가의 자문을 구하면 쉽게 풀립니다.'],
+      [115, '731', '간봉조양괘(艮峰朝陽)', '희망상승', '상', '산봉우리에 아침 해가 가장 먼저 비추듯 남보다 앞서 호운을 맞이합니다.'],
+      [116, '732', '간봉등정괘(艮峰登頂)', '성실완주', '중', '숨이 차도 한 걸음씩 오르면 마침내 정상에 서는 성취감을 맛봅니다.'],
+      [117, '733', '간봉급경괘(艮峰急傾)', '체력관리', '하', '무리한 일정은 피로를 부르니 목표를 단계별로 나누어 차분히 진행하세요.'],
+      [118, '741', '간림송백괘(艮林松柏)', '절개결실', '상', '사계절 푸른 소나무처럼 한결같은 성실함이 결국 큰 보상으로 이어집니다.'],
+      [119, '742', '간림안식괘(艮林安息)', '평온충전', '중', '가정과 일상이 안정되니 조급함을 내려놓을수록 복이 오래 머뭅니다.'],
+      [120, '743', '간림적막괘(艮林寂寞)', '소통노력', '하', '혼자 판단하면 시야가 좁아지니 주변과 열린 대화를 자주 나누세요.'],
+      [121, '751', '간문개방괘(艮門開放)', '등용합격', '상', '굳게 닫혔던 관문이 열리니 취업·승진·인허가에서 길한 결과가 따릅니다.'],
+      [122, '752', '간문수호괘(艮門守護)', '자산보전', '중', '지키는 힘이 강한 해이므로 보유 자산을 알뜰히 관리하면 손실이 없습니다.'],
+      [123, '753', '간문폐쇄괘(艮門閉鎖)', '때를기다림', '하', '억지로 문을 열려 하기보다 실력을 보완하며 다음 기회를 노리는 게 유리합니다.'],
+      [124, '761', '간천약수괘(艮泉藥水)', '건강회복', '상', '맑은 약수가 기운을 북돋듯 컨디션이 살아나고 일의 능률이 크게 오릅니다.'],
+      [125, '762', '간천세류괘(艮泉細流)', '지속수입', '중', '크지 않아도 끊이지 않는 안정적인 수익 흐름이 마음을 든든하게 합니다.'],
+      [126, '763', '간천고갈괘(艮泉枯渴)', '예산절약', '하', '수입보다 지출 관리가 핵심인 해이니 비상금을 미리 확보해 두세요.'],
+
+      [127, '811', '곤지후덕괘(坤地厚德)', '만복운집', '상', '넓은 대지가 만물을 품듯 넉넉한 인덕으로 재물과 사람이 두루 모입니다.'],
+      [128, '812', '곤지춘경괘(坤地春耕)', '성실결실', '상', '정성껏 밭을 일군 만큼 가을 곳간이 풍성해지는 정직한 행운의 해입니다.'],
+      [129, '813', '곤지건조괘(坤地乾燥)', '준비철저', '중', '사전 준비와 자금 계획을 꼼꼼히 세워 두면 어떤 변수에도 흔들리지 않습니다.'],
+      [130, '821', '곤전다수괘(坤田多收)', '수익증대', '상', '기대 이상의 수확이 따르니 본업과 부수입 모두에서 웃을 일이 많습니다.'],
+      [131, '822', '곤전평온괘(坤田平穩)', '안정생활', '중', '가정이 화목하고 일상이 고요하니 내실을 다지기에 더없이 좋은 시기입니다.'],
+      [132, '823', '곤전잡초괘(坤田雜草)', '주변정리', '하', '사소한 골칫거리는 미루지 말고 초기에 정리해야 큰 비용을 막습니다.'],
+      [133, '831', '곤토화생괘(坤土火生)', '상생발복', '상', '정미년 불기운이 대지를 따뜻이 데우니 문서·부동산·기반 마련에 길합니다.'],
+      [134, '832', '곤토온기괘(坤土溫氣)', '화합안정', '중', '주변의 배려 속에 마음이 편안해지고 묵은 갈등이 자연스레 눈 녹듯 풀립니다.'],
+      [135, '833', '곤토균열괘(坤土龜裂)', '신뢰유지', '하', '작은 약속도 철저히 지켜야 오래 쌓아 온 신뢰에 금이 가지 않습니다.'],
+      [136, '841', '곤원백화괘(坤園百花)', '다방면길', '상', '정원에 온갖 꽃이 만발하듯 여러 분야에서 고르게 기쁜 성과가 나타납니다.'],
+      [137, '842', '곤원가꾸기괘(坤園修整)', '내면성장', '중', '취미나 자기계발에서 큰 보람을 얻고 삶의 활력이 한층 새로워집니다.'],
+      [138, '843', '곤원서리괘(坤園霜降)', '환절주의', '하', '계절이 바뀔 때 건강과 계약 조건을 한 번 더 챙기면 무탈하게 지나갑니다.'],
+      [139, '851', '곤로평탄괘(坤路平坦)', '순조여정', '상', '험한 고개를 넘어 평탄한 길에 들어서니 일의 진행이 한결 수월해집니다.'],
+      [140, '852', '곤로동행괘(坤路同行)', '좋은동료', '중', '마음 맞는 벗이나 동료와 걸음을 함께하여 외롭지 않고 든든한 해입니다.'],
+      [141, '853', '곤로기로괘(坤路岐路)', '신중선택', '하', '갈림길에서는 단기 이익보다 장기적 안정성이 높은 쪽을 택해야 길합니다.'],
+      [142, '861', '곤창적곡괘(坤倉積穀)', '자산축적', '상', '창고에 곡식이 높이 쌓이듯 저축과 자산 증식에서 뚜렷한 보람을 봅니다.'],
+      [143, '862', '곤창검소괘(坤倉儉素)', '내실경영', '중', '검소하고 계획적인 살림이 빛을 발해 연말로 갈수록 여유가 커집니다.'],
+      [144, '863', '곤창수문괘(坤倉守門)', '보수운용', '하', '새는 곳만 잘 잠가도 큰 복이 되니 금전 대여와 충동 투자를 멀리하세요.']
+    ];
+
+    /* =========================================================================
+       4. 사주 간지·오행·토정비결 144괘 결정론적 연산 엔진
+    ========================================================================= */
+    function modPos(n, m) {
+      const r = n % m;
+      return r < 0 ? r + m : r;
+    }
+
+    function formatGanji(idx60) {
+      const s = modPos(idx60, 10);
+      const b = modPos(idx60, 12);
+      return {
+        idx60: modPos(idx60, 60),
+        stemIdx: s,
+        branchIdx: b,
+        ko: STEMS_KO[s] + BRANCH_KO[b],
+        hj: STEMS_HJ[s] + BRANCH_HJ[b],
+        stemEl: STEMS_EL[s],
+        branchEl: BRANCH_EL[b]
+      };
+    }
+
+    function getYearGanjiIdx(year) {
+      // 서기 4년 = 갑자년(0)
+      return modPos(year - 4, 60);
+    }
+
+    function getMonthGanjiIdx(yearStemIdx, lunarMonth) {
+      // 연상기월법(年上起月法): 갑기년 병인월(2) 시작
+      const firstMonthStem = ((yearStemIdx % 5) * 2 + 2) % 10;
+      const monthStem = (firstMonthStem + (lunarMonth - 1)) % 10;
+      const monthBranch = (lunarMonth + 1) % 12; // 1월 = 인(2)
+      for (let i = 0; i < 60; i += 1) {
+        if (i % 10 === monthStem && i % 12 === monthBranch) return i;
+      }
+      return 0;
+    }
+
+    function getDayGanjiIdx(sy, sm, sd) {
+      // 양력 1900-01-01 = 갑술일 (60갑자 index 10)
+      const base1900Jan1 = Date.UTC(1900, 0, 1);
+      const cur = Date.UTC(sy, sm - 1, sd);
+      const diffDays = Math.round((cur - base1900Jan1) / DAY_MS);
+      return modPos(10 + diffDays, 60);
+    }
+
+    function getHourGanjiIdx(dayStemIdx, hourBranchIdx) {
+      // 일상기시법(日上起時法): 갑기일 갑자시(0) 시작
+      const jaStem = ((dayStemIdx % 5) * 2) % 10;
+      const hourStem = (jaStem + hourBranchIdx) % 10;
+      for (let i = 0; i < 60; i += 1) {
+        if (i % 10 === hourStem && i % 12 === hourBranchIdx) return i;
+      }
+      return 0;
+    }
+
+    /*
+     * [토정비결 144괘 전통 계산식]
+     * 1) 세수(한국식 당해 연령) = 2027 - 출생음력연도 + 1
+     * 2) 상괘(1~8) = (세수 + 생년 간지 태세수) % 8  (나머지 0이면 8)
+     * 3) 중괘(1~6) = (출생 음력월 일수[29/30] + 생월 간지 월건수) % 6  (나머지 0이면 6)
+     * 4) 하괘(1~3) = (출생 음력일 + 생일 간지 일진수 + 시주보정수) % 3  (나머지 0이면 3)
+     *    ※ 시주보정수: '모름'(-1)일 경우 0, 시진(0~11) 선택 시 (시진번호 + 시천간 + 1) 반영
+     * 5) 최종 괘 번호(1~144) = (상괘 - 1) * 18 + (중괘 - 1) * 3 + 하괘
+     */
+    function computeTojeongGwae(conv, yearGJ, monthGJ, dayGJ, hourBranchIdx, hourGJ) {
+      const KorAge2027 = Math.max(1, 2027 - conv.lunarYear + 1);
+      const taesae = TAESAE_NUM[yearGJ.idx60];
+      const wolgeon = WOLGEON_NUM[monthGJ.idx60];
+      const iljin = ILJIN_NUM[dayGJ.idx60];
+      const hourAdj = (hourBranchIdx >= 0 && hourGJ) ? (hourBranchIdx + hourGJ.stemIdx + 1) : 0;
+
+      let sang = (KorAge2027 + taesae) % 8;
+      if (sang === 0) sang = 8;
+
+      let jung = (conv.lunarMonthSize + wolgeon) % 6;
+      if (jung === 0) jung = 6;
+
+      let ha = (conv.lunarDay + iljin + hourAdj) % 3;
+      if (ha === 0) ha = 3;
+
+      const gwaeIndex = (sang - 1) * 18 + (jung - 1) * 3 + ha; // 1..144
+      return {
+        korAge: KorAge2027,
+        taesae: taesae,
+        wolgeon: wolgeon,
+        iljin: iljin,
+        hourAdj: hourAdj,
+        sang: sang,
+        jung: jung,
+        ha: ha,
+        gwaeNo: gwaeIndex,
+        data: GWAE_144[gwaeIndex - 1]
+      };
+    }
+
+    function getSamjaeInfo(branchIdx) {
+      for (let i = 0; i < SAMJAE_GROUPS.length; i += 1) {
+        if (SAMJAE_GROUPS[i].branches.includes(branchIdx)) {
+          return SAMJAE_GROUPS[i];
+        }
+      }
+      return SAMJAE_GROUPS[0];
+    }
+
+    /* =========================================================================
+       5. 오행 상생·상극 및 분야별 무중복 결정론적 문장 조합기
+    ========================================================================= */
+    const OHAENG_META = {
+      '목': {
+        name: '목(木 · 나무)',
+        rel2027: '생조(木生火) — 본인의 재능과 노력이 2027 정미년의 불기운을 살려 결과물로 피어나는 흐름',
+        complement: '수(水)',
+        colorName: '미드나잇 블루 · 청록색',
+        colorHex: '#2C6EA3',
+        numbers: '1, 6, 11',
+        direction: '북쪽 · 동북쪽',
+        item: '만년필 · 원목 소품 · 다이어리'
+      },
+      '화': {
+        name: '화(火 · 불꽃)',
+        rel2027: '비화·설기(火生土) — 정미년 천간 정화(丁火)와 기운을 나란히 하고 지지 미토(未土)로 결실을 맺는 흐름',
+        complement: '금(金)',
+        colorName: '아이보리 · 샴페인 실버',
+        colorHex: '#D8DCE6',
+        numbers: '4, 9, 14',
+        direction: '서쪽 · 서북쪽',
+        item: '메탈 시계 · 명함지갑 · 은색 액세서리'
+      },
+      '토': {
+        name: '토(土 · 대지)',
+        rel2027: '화생토(火生土) — 2027 정미년의 음화·음토 기운이 든든한 후원자가 되어 기반이 두터워지는 흐름',
+        complement: '목(木)',
+        colorName: '포레스트 그린 · 에메랄드',
+        colorHex: '#3A9D73',
+        numbers: '3, 8, 13',
+        direction: '동쪽 · 동남쪽',
+        item: '반려식물 · 가죽 카드지갑 · 녹차'
+      },
+      '금': {
+        name: '금(金 · 금속)',
+        rel2027: '화련진금·토생금(火克金·土生金) — 정화(丁火)의 정교한 담금질과 미토(未土)의 뒷받침으로 전문성이 정련되는 흐름',
+        complement: '토(土)',
+        colorName: '웜 골드 · 황토 베이지',
+        colorHex: '#D4AF37',
+        numbers: '5, 10, 15',
+        direction: '중앙 · 남서쪽',
+        item: '도자기 머그컵 · 황금빛 책갈피 · 천연석'
+      },
+      '수': {
+        name: '수(水 · 물결)',
+        rel2027: '수화기제(水克火) — 재성과 실리의 무대인 정화(丁火)를 만나 역동적으로 재물과 성과를 조율하는 흐름',
+        complement: '금(金)',
+        colorName: '펄 화이트 · 백금색',
+        colorHex: '#EAEFF7',
+        numbers: '4, 6, 9',
+        direction: '북서쪽 · 북쪽',
+        item: '텀블러 · 스틸 키링 · 깔끔한 손수건'
+      }
+    };
+
+    function pickDet(arr, seed) {
+      return arr[modPos(seed, arr.length)];
+    }
+
+    function clampScore(n) {
+      return Math.max(52, Math.min(98, Math.round(n)));
+    }
+
+    function buildDetailedFortune(params) {
+      const { conv, yearGJ, monthGJ, dayGJ, hourIdx, hourGJ, gwae, samjae, gender } = params;
+      const gwaeNo = gwae.gwaeNo;
+      const grade = gwae.data[4]; // '상' | '중' | '하'
+      const dayEl = dayGJ.stemEl;
+      const ohaengInfo = OHAENG_META[dayEl];
+
+      // 결정론적 시드 (입력 전체 반영, 난수 0)
+      const baseSeed = gwaeNo * 37 + yearGJ.idx60 * 13 + monthGJ.idx60 * 7 + dayGJ.idx60 * 19 + (hourIdx + 2) * 11 + conv.lunarDay * 5;
+      const gradeBase = grade === '상' ? 88 : (grade === '중' ? 77 : 66);
+      const samjaeAdj = samjae.id === 'in_o_sul' ? -2 : (samjae.id === 'hae_myo_mi' ? 0 : 2);
+      const elBonus = dayEl === '토' ? 3 : (dayEl === '목' ? 2 : (dayEl === '금' ? 1 : 2));
+
+      const totalScore = clampScore(gradeBase + samjaeAdj + elBonus + (modPos(baseSeed, 7) - 3));
+      const wealthScore = clampScore(gradeBase + (modPos(baseSeed * 3 + 11, 13) - 5) + (dayEl === '수' ? 3 : 0));
+      const careerScore = clampScore(gradeBase + (modPos(baseSeed * 5 + 17, 13) - 5) + (dayEl === '금' || dayEl === '목' ? 3 : 0));
+      const loveScore = clampScore(gradeBase + (modPos(baseSeed * 7 + 23, 13) - 5) + (dayEl === '화' ? 2 : 1));
+      const healthScore = clampScore(gradeBase + (modPos(baseSeed * 11 + 29, 11) - 4) + samjaeAdj);
+
+      const genderNuance = gender === 'male'
+        ? { role: '대외적 책임과 추진력', style: '묵직한 결단력', rel: '신의를 바탕으로 한 파트너십' }
+        : (gender === 'female'
+          ? { role: '섬세한 조율력과 전문 감각', style: '유연하면서도 단단한 실행력', rel: '공감과 품격이 어우러진 소통' }
+          : { role: '균형 잡힌 안목과 자기 주도성', style: '차분하고 일관된 실행력', rel: '상호 존중에 기반한 열린 소통' });
+
+      /* 연간 총운 3문장 + 조언 */
+      const totalSent1Pool = [
+        '2027 정미년은 천간 정화(丁火)의 은은한 등불과 지지 미토(未土)의 온화한 토양이 만나, ' + dayGJ.ko + '(' + dayGJ.hj + ') 일주의 기운에 "' + gwae.data[3] + '"의 흐름을 불어넣는 한 해입니다.',
+        dayGJ.ko + '(' + dayGJ.hj + ') 일주로 맞이하는 2027 정미년은 ' + TRIGRAMS[gwae.sang].ko + ' 상괘의 기상 위에 정화·미토의 온기가 더해져 "' + gwae.data[3] + '"의 국면이 또렷해지는 시기입니다.',
+        '올해 도출된 제' + gwaeNo + '괘 ' + gwae.data[2] + '는 정미년의 음화(陰火)·음토(陰土) 기운과 맞물려 ' + genderNuance.role + '이 빛을 발하는 흐름을 보여줍니다.'
+      ];
+      const totalSent2Pool = grade === '상'
+        ? [
+            '그동안 묵묵히 쌓아 온 경험과 신용이 표면으로 드러나며, 상반기의 정비를 거쳐 중반 이후 기대 이상의 성취와 보람으로 연결될 가능성이 높습니다.',
+            '막혀 있던 흐름에 순풍이 불어오는 형국이므로 핵심 목표에 역량을 집중할수록 문서·성과·대인관계에서 고른 결실을 거두기 좋습니다.',
+            '주변의 협력과 본인의 ' + genderNuance.style + '이 조화를 이루어 새로운 도약의 발판을 안정적으로 마련할 수 있는 호기입니다.'
+          ]
+        : (grade === '중'
+          ? [
+              '급격한 외형 확장보다는 현재 가진 기반을 정교하게 다듬고 내실을 채울 때 연말로 갈수록 흔들림 없는 실속이 남는 구조입니다.',
+              '전반적인 운기가 평온하게 흐르므로 조급함을 내려놓고 월별 완급 조절에 신경 쓰면 계획한 목표를 무리 없이 달성할 수 있습니다.',
+              '작은 성취를 차곡차곡 쌓아 올리는 점진적 흐름이 강하니 ' + genderNuance.style + '으로 일관성을 지키는 것이 가장 큰 무기가 됩니다.'
+            ]
+          : [
+              '외부 환경의 변수가 다소 잦을 수 있는 시기이므로 성급한 승부수보다는 방어적 관리와 기초 체력 보강을 우선할 때 전화위복의 기회를 잡습니다.',
+              '서두르면 돌아가게 되고 한 걸음 물러서서 점검하면 손실을 막는 해이니 중요한 결정일수록 충분한 숙고 기간을 두는 지혜가 필요합니다.',
+              '잠시 숨을 고르며 불필요한 가지를 쳐내는 정비의 시간으로 삼으면 하반기 이후 한결 가벼운 발걸음으로 새 운을 맞이할 수 있습니다.'
+            ]);
+
+      const totalSent3 = samjae.id === 'in_o_sul'
+        ? '특히 올해는 삼재의 마지막 해인 날삼재에 해당하므로, 상반기에는 묵은 과제를 깔끔히 매듭짓고 하반기부터 열리는 새 기운을 차분히 맞이하는 전략이 유리합니다.'
+        : (samjae.id === 'hae_myo_mi'
+          ? '아울러 2028년 들삼재를 앞둔 예비 해에 해당하는 만큼, 올해 호조를 보이는 부분일수록 안전장치와 기록을 철저히 남겨 두면 내년 이후까지 든든합니다.'
+          : '삼재의 걸림돌이 없는 해이므로 본인의 페이스대로 계획을 실행하되, 입춘 이후 계절 전환기마다 우선순위만 점검하면 한층 순조롭습니다.');
+
+      const totalAdvicePool = [
+        '실천 조언: 분기마다 핵심 목표 1~2가지만 남기고 덜 중요한 일은 과감히 덜어내면 에너지 효율이 극대화됩니다.',
+        '실천 조언: 구두 약속보다 문서와 기록을 생활화하고, 정미년의 온기를 살려 주변과의 작은 약속부터 성실히 챙겨 보세요.',
+        '실천 조언: 상반기에는 기반 정비와 학습에, 하반기에는 수확과 결실 정리에 무게중심을 두면 운의 파도를 현명하게 탈 수 있습니다.'
+      ];
+
+      /* ③ 재물운 (전용 어휘 풀) */
+      const wealthFlow = [
+        '현금 흐름의 변동 폭을 줄이고 정기 수입과 지출 구조를 재설계할 때 자산의 체감 여유가 뚜렷해집니다.',
+        '본업에서 파생되는 실속형 수익이나 기존 자산의 재정비를 통해 새는 돈을 막는 데서 알찬 종잣돈이 모입니다.',
+        '단기 시세 차익을 노린 추격 매수보다 현금 비중과 안전 자산의 균형을 맞출수록 재물 그릇이 단단해집니다.',
+        '문서나 계약 조건을 세밀히 검토한 뒤 움직이면 불필요한 비용 지출을 줄이고 실질 수익률을 높일 수 있습니다.'
+      ];
+      const wealthDetail = wealthScore >= 82
+        ? '재물 기운이 비교적 원활하게 순환하여 노력에 상응하는 금전적 보상이 따르며, 계획된 저축이나 실수요 목적의 자금 운용에서 만족스러운 결과가 기대됩니다.'
+        : (wealthScore >= 72
+          ? '큰 횡재수보다는 계획적인 예산 운용에서 빛이 나는 해로, 고정비와 구독·소비 습관을 한 번만 정돈해도 연말 잔고가 한결 넉넉해집니다.'
+          : '수입 못지않게 예기치 않은 경조사비나 수리·교체 비용이 발생할 수 있으니 비상 예비자금을 별도 계좌로 분리해 두는 것이 안전합니다.');
+      const wealthAdv = [
+        '재물 조언: 지인 간 금전 대여나 연대 보증은 정중히 사양하고, 월 수입의 일정 비율은 선저축 후지출 원칙으로 묶어 두세요.',
+        '재물 조언: 큰 지출이나 계약은 당일 즉흥 결정을 피하고 최소 사흘간 비교 검토한 뒤 집행하면 후회가 없습니다.',
+        '재물 조언: 통장 쪼개기로 생활비·비상금·투자금을 명확히 구분하고 분기별 현금 흐름표를 점검해 보세요.'
+      ];
+
+      /* ④ 직장·사업운 (전용 어휘 풀) */
+      const careerFlow = [
+        '조직이나 거래처 안에서 ' + genderNuance.role + '을 발휘할 과제가 주어지며, 실무 완성도가 곧 평판 상승으로 직결됩니다.',
+        '정화(丁火)의 정밀한 기운이 작용해 기획·분석·기술·문서 업무에서 남다른 차별점을 인정받기 좋은 흐름입니다.',
+        '혼자 모든 짐을 떠안기보다 역할 분담과 협업 프로세스를 명확히 세울 때 프로젝트 진행 속도가 배가됩니다.',
+        '기존 업무 방식을 한 단계 자동화하거나 표준화하는 시도가 상사·고객으로부터 두터운 신임을 얻는 계기가 됩니다.'
+      ];
+      const careerDetail = careerScore >= 82
+        ? '업무 추진력과 대외 신임도가 함께 올라 승진·이직·신규 계약 논의에서 주도권을 쥐기 유리하며, 준비된 포트폴리오가 제값을 받습니다.'
+        : (careerScore >= 72
+          ? '맡은 자리에서 기복 없이 성과를 내는 안정기이므로 당장의 성급한 환경 변화보다는 핵심 역량과 실적을 한 겹 더 쌓는 전략이 유효합니다.'
+          : '일정 변경이나 커뮤니케이션 혼선이 생길 수 있으니 업무 지시와 납기 조건을 서면으로 명확히 확인해 두면 불필요한 재작업을 막습니다.');
+      const careerAdv = [
+        '직장·사업 조언: 회의나 협상 자리에서는 결론과 근거 수치를 간결하게 제시할수록 설득력이 크게 높아집니다.',
+        '직장·사업 조언: 새로운 사업 아이템이나 이직 제안은 외형 조건보다 실질 수익 구조와 지속 가능성을 먼저 따져 보세요.',
+        '직장·사업 조언: 올해 취득하는 자격·학습·업무 노하우는 향후 3년을 지탱할 자산이 되니 자기계발 시간을 고정 확보하세요.'
+      ];
+
+      /* ⑤ 연애·대인운 (전용 어휘 풀) */
+      const loveFlow = [
+        genderNuance.rel + '이 돋보이는 해로, 화려한 언변보다 진솔하고 한결같은 태도가 사람의 마음을 깊이 움직입니다.',
+        '오래 알고 지낸 인연이나 공통의 관심사·배움터에서 자연스럽게 신뢰가 싹트는 만남의 기운이 흐릅니다.',
+        '가까운 가족·연인·동료일수록 당연하게 여기지 않고 짧은 안부와 감사를 표현할 때 관계의 온도가 한층 따뜻해집니다.',
+        '인간관계의 폭을 무리하게 넓히기보다 서로에게 좋은 영향을 주는 진국 같은 인연에 정성을 쏟을수록 복이 됩니다.'
+      ];
+      const loveDetail = loveScore >= 82
+        ? '대인 매력이 은은하게 빛나 솔로는 대화가 잘 통하는 호감형 인연을 만나기 좋고, 커플이나 기혼자는 서로의 미래 계획을 구체화하며 유대가 깊어집니다.'
+        : (loveScore >= 72
+          ? '전반적으로 온화한 관계 흐름이 이어지나 바쁜 일정 탓에 소홀해 보일 수 있으니 기념일과 약속 시간을 세심히 챙기면 화목함이 배가됩니다.'
+          : '사소한 말투나 추측에서 오해가 비롯될 수 있으므로 서운한 점은 쌓아 두지 말고 차분한 컨디션일 때 솔직하게 풀어내는 것이 좋습니다.');
+      const loveAdv = [
+        '대인 조언: 첫인상이나 소문만으로 사람을 단정 짓지 말고, 두세 번 겪어 본 뒤 거리를 조절하면 귀인을 놓치지 않습니다.',
+        '대인 조언: 감정적인 메시지는 바로 전송하지 말고 한 시간만 여유를 두면 관계의 품격과 평화를 모두 지킬 수 있습니다.',
+        '대인 조언: 베푼 호의에 즉각적인 보답을 기대하기보다 가벼운 마음으로 나눔을 실천하면 뜻밖의 통로로 귀인이 찾아옵니다.'
+      ];
+
+      /* ⑥ 건강운 (전용 어휘 풀) */
+      const healthByElement = {
+        '목': '간담 피로와 눈의 건조함, 목·어깨 근육 긴장을 풀어 주는 스트레칭이 컨디션 유지에 큰 도움이 됩니다.',
+        '화': '수면 리듬과 심혈관·자율신경의 과열을 식혀 주는 저녁 산책 및 카페인 조절이 활력을 높여 줍니다.',
+        '토': '소화기·위장 리듬이 예민해질 수 있으니 규칙적인 식사 시간과 가벼운 코어 운동을 습관화하면 좋습니다.',
+        '금': '환절기 호흡기·피부 보습 관리와 미세먼지 대비에 신경 쓰면 잔병치레 없이 상쾌한 컨디션을 유지합니다.',
+        '수': '하체 순환과 허리·관절 보온, 충분한 수분 섭취를 챙길수록 체력 회복 속도가 눈에 띄게 빨라집니다.'
+      };
+      const healthDetail = healthScore >= 80
+        ? '기초 활력이 양호하게 뒷받침되어 활동량을 늘리기 좋으며, 가벼운 유산소 운동이나 등산·걷기 루틴을 붙이면 일 년 내내 맑은 에너지를 유지합니다.'
+        : (healthScore >= 70
+          ? '큰 이상보다는 누적된 피로와 수면 부족이 컨디션을 좌우하기 쉬우므로 주말 몰아 자기보다 평일 취침 시각을 일정하게 맞추는 것이 핵심입니다.'
+          : '과로나 스트레스가 면역력 저하로 이어질 수 있는 시기이니 정기 건강검진을 미루지 말고 몸이 보내는 작은 휴식 신호에 즉각 반응해 주세요.');
+      const healthAdv = [
+        '건강 조언: 하루 30분 햇볕을 쬐며 걷는 습관과 취침 1시간 전 스마트폰 내려놓기만 실천해도 회복력이 크게 달라집니다.',
+        '건강 조언: 바쁜 달일수록 식사를 거르지 말고 따뜻한 물과 제철 식단으로 속을 편안하게 다스려 주세요.',
+        '건강 조언: 오래 앉아 있는 시간을 50분 단위로 끊어 가볍게 몸을 풀어 주면 만성 피로를 효과적으로 예방합니다.'
+      ];
+
+      /* ⑦ 12개월 월별 운세 산출 */
+      const MONTH_KEYWORDS = [
+        '새출발·설계', '절기전환·정비', '활력상승·소통', '실행가속·문서',
+        '협업확장·성과', '완급조절·점검', '내실강화·충전', '기회포착·전환',
+        '수확결실·신뢰', '안정축적·품격', '갈무리·재정비', '유종의미·보람'
+      ];
+      const MONTH_COMMENTS_HIGH = [
+        '추진하던 일에 탄력이 붙고 주변의 호응이 따르니 핵심 과제를 과감히 실행에 옮기기 좋은 달입니다.',
+        '기다리던 연락이나 문서·성과 면에서 반가운 진전이 나타나 보람을 체감하는 시기입니다.',
+        '대인 교류와 실무 능률이 조화를 이루어 노력 대비 알찬 실속을 거두는 흐름입니다.'
+      ];
+      const MONTH_COMMENTS_MID = [
+        '무리한 변화보다 정해진 루틴과 일정을 착실히 소화할 때 안정적인 흐름이 이어집니다.',
+        '작은 점검과 정리가 빛을 발하는 달로, 서류를 다듬고 주변과 보폭을 맞추면 순조롭습니다.',
+        '수입과 지출, 일과 휴식의 균형을 차분히 조율하며 내실을 다지기에 알맞은 달입니다.'
+      ];
+      const MONTH_COMMENTS_LOW = [
+        '일정이 지연되거나 피로가 쌓일 수 있으니 여유 있게 계획을 잡고 지출을 보수적으로 관리하세요.',
+        '말실수나 성급한 약속을 경계하고 한 템포 늦추어 돌다리를 두드려 보고 건너면 무탈합니다.',
+        '새로운 모험보다는 컨디션 회복과 기존 업무 마무리에 집중할 때 손실을 깔끔히 예방합니다.'
+      ];
+
+      const months = [];
+      let bestMonthIdx = 0;
+      let bestMonthRaw = -1;
+
+      for (let m = 1; m <= 12; m += 1) {
+        // 2027 정미년(연간 丁=3) 월간지와의 상호작용 기반 결정론적 월운 점수
+        const mBranch = (m + 1) % 12;
+        const clashPenalty = (Math.abs(dayGJ.branchIdx - mBranch) === 6) ? -9 : 0;
+        const harmonyBonus = ((dayGJ.branchIdx + mBranch) % 4 === 1) ? 7 : 0;
+        const wave = ((gwaeNo * 7 + m * 19 + dayGJ.idx60 * 3 + (hourIdx + 3) * 5) % 21) - 10;
+        const rawScore = Math.max(48, Math.min(97, Math.round(totalScore * 0.72 + 22 + wave + harmonyBonus + clashPenalty)));
+        let stars = 3;
+        if (rawScore >= 88) stars = 5;
+        else if (rawScore >= 79) stars = 4;
+        else if (rawScore >= 68) stars = 3;
+        else if (rawScore >= 58) stars = 2;
+        else stars = 1;
+
+        if (rawScore > bestMonthRaw) {
+          bestMonthRaw = rawScore;
+          bestMonthIdx = m;
+        }
+
+        const cPool = stars >= 4 ? MONTH_COMMENTS_HIGH : (stars === 3 ? MONTH_COMMENTS_MID : MONTH_COMMENTS_LOW);
+        const comment = pickDet(cPool, baseSeed + m * 13);
+        const kw = MONTH_KEYWORDS[(m - 1 + modPos(gwae.jung, 3)) % 12];
+
+        months.push({
+          month: m,
+          score: rawScore,
+          stars: stars,
+          keyword: kw,
+          comment: comment
+        });
+      }
+
+      /* ⑨ 올해 키워드 3개 · 주의점 */
+      const EXTRA_KW_POOL = [
+        '문서점검', '내실축적', '귀인협력', '선택과집중', '현금흐름', '신뢰자산',
+        '유연한소통', '루틴확립', '전문성강화', '완급조절', '기반마련', '실속우선'
+      ];
+      const kw1 = gwae.data[3];
+      let kw2 = pickDet(EXTRA_KW_POOL, baseSeed + 5);
+      if (kw2 === kw1) kw2 = pickDet(EXTRA_KW_POOL, baseSeed + 6);
+      let kw3 = samjae.id === 'in_o_sul' ? '날삼재매듭' : (samjae.id === 'hae_myo_mi' ? '예비해정비' : pickDet(EXTRA_KW_POOL, baseSeed + 9));
+      if (kw3 === kw1 || kw3 === kw2) kw3 = pickDet(EXTRA_KW_POOL, baseSeed + 11);
+
+      const cautionPool = [
+        '감정이나 체면에 이끌린 즉흥 지출·보증을 피하고, 모든 중요 합의는 문서로 남기는 습관을 지켜 주세요.',
+        '한꺼번에 너무 많은 일을 벌이면 체력과 집중력이 분산되니 분기별 우선순위를 선명하게 유지하세요.',
+        '가까운 사이일수록 금전 거래와 말실수를 조심하고, 환절기 수면 리듬 관리에 각별히 신경 쓰면 평안합니다.'
+      ];
+      const yearCaution = samjae.id === 'in_o_sul'
+        ? '날삼재 해인 만큼 상반기 무리한 레버리지나 성급한 거취 변동을 삼가고, 묵은 인간관계·문서 정리를 먼저 끝내면 하반기 운이 크게 살아납니다.'
+        : pickDet(cautionPool, baseSeed + 17);
+
+      return {
+        totalScore: totalScore,
+        gradeLabel: grade + '길(吉) 등급' + (grade === '하' ? '' : ''),
+        gradeRaw: grade,
+        totalReading: pickDet(totalSent1Pool, baseSeed) + ' ' + pickDet(totalSent2Pool, baseSeed + 3) + ' ' + totalSent3,
+        totalAdvice: pickDet(totalAdvicePool, baseSeed + 7),
+        wealth: {
+          score: wealthScore,
+          reading: wealthDetail + ' ' + pickDet(wealthFlow, baseSeed + 2),
+          advice: pickDet(wealthAdv, baseSeed + 4)
+        },
+        career: {
+          score: careerScore,
+          reading: careerDetail + ' ' + pickDet(careerFlow, baseSeed + 6),
+          advice: pickDet(careerAdv, baseSeed + 8)
+        },
+        love: {
+          score: loveScore,
+          reading: loveDetail + ' ' + pickDet(loveFlow, baseSeed + 10),
+          advice: pickDet(loveAdv, baseSeed + 12)
+        },
+        health: {
+          score: healthScore,
+          reading: healthDetail + ' ' + healthByElement[dayEl],
+          advice: pickDet(healthAdv, baseSeed + 14)
+        },
+        months: months,
+        bestMonth: months[bestMonthIdx - 1],
+        ohaeng: ohaengInfo,
+        dayEl: dayEl,
+        keywords3: [kw1, kw2, kw3],
+        caution: yearCaution
+      };
+    }
+
+    /* =========================================================================
+       6. 안전한 DOM 생성 유틸리티 (사용자 입력 innerHTML 일절 미사용)
+    ========================================================================= */
+    function clearNode(node) {
+      while (node.firstChild) {
+        node.removeChild(node.firstChild);
+      }
+    }
+
+    function createEl(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    /* =========================================================================
+       7. UI 초기화 및 이벤트 바인딩
+    ========================================================================= */
+    const form = document.getElementById('fortuneForm');
+    const yearSel = document.getElementById('birthYear');
+    const monthSel = document.getElementById('birthMonth');
+    const daySel = document.getElementById('birthDay');
+    const hourSel = document.getElementById('birthHour');
+    const leapWrap = document.getElementById('leapWrap');
+    const leapCheck = document.getElementById('isLeapMonth');
+    const alertBox = document.getElementById('formAlert');
+    const resultsWrap = document.getElementById('resultsWrap');
+    const toastEl = document.getElementById('toastMsg');
+
+    let currentShareText = '';
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastEl.classList.remove('show');
+      }, 2500);
+    }
+
+    function showError(msg) {
+      alertBox.textContent = msg;
+      alertBox.classList.add('show');
+    }
+
+    function hideError() {
+      alertBox.textContent = '';
+      alertBox.classList.remove('show');
+    }
+
+    function getSelectedRadio(name) {
+      const checked = form.querySelector('input[name="' + name + '"]:checked');
+      return checked ? checked.value : '';
+    }
+
+    function populateDateSelectors() {
+      for (let y = LUNAR_END_YEAR; y >= LUNAR_START_YEAR; y -= 1) {
+        const opt = createEl('option', '', y + '년');
+        opt.value = String(y);
+        if (y === 1990) opt.selected = true;
+        yearSel.appendChild(opt);
+      }
+      for (let m = 1; m <= 12; m += 1) {
+        const opt = createEl('option', '', m + '월');
+        opt.value = String(m);
+        if (m === 1) opt.selected = true;
+        monthSel.appendChild(opt);
+      }
+      updateDayOptions();
+    }
+
+    function updateDayOptions() {
+      const calType = getSelectedRadio('calendarType');
+      const y = parseInt(yearSel.value, 10) || 1990;
+      const m = parseInt(monthSel.value, 10) || 1;
+      const prevDay = parseInt(daySel.value, 10) || 1;
+
+      let maxD = 31;
+      if (calType === 'solar') {
+        maxD = getSolarMonthDays(y, m);
+      } else {
+        maxD = 30;
+      }
+
+      clearNode(daySel);
+      for (let d = 1; d <= maxD; d += 1) {
+        const opt = createEl('option', '', d + '일');
+        opt.value = String(d);
+        if (d === Math.min(prevDay, maxD)) opt.selected = true;
+        daySel.appendChild(opt);
+      }
+    }
+
+    const calRadios = form.querySelectorAll('input[name="calendarType"]');
+    for (let i = 0; i < calRadios.length; i += 1) {
+      calRadios[i].addEventListener('change', function () {
+        const isLunar = getSelectedRadio('calendarType') === 'lunar';
+        if (isLunar) {
+          leapWrap.classList.add('visible');
+        } else {
+          leapWrap.classList.remove('visible');
+          leapCheck.checked = false;
+        }
+        hideError();
+        updateDayOptions();
+      });
+    }
+
+    yearSel.addEventListener('change', function () {
+      hideError();
+      updateDayOptions();
+    });
+    monthSel.addEventListener('change', function () {
+      hideError();
+      updateDayOptions();
+    });
+    daySel.addEventListener('change', hideError);
+    leapCheck.addEventListener('change', hideError);
+
+    /* =========================================================================
+       8. 결과 렌더링
+    ========================================================================= */
+    function createMetaBox(label, val, sub) {
+      const box = createEl('div', 'meta-box');
+      box.appendChild(createEl('div', 'meta-box-label', label));
+      box.appendChild(createEl('div', 'meta-box-val', val));
+      if (sub) box.appendChild(createEl('div', 'meta-box-sub', sub));
+      return box;
+    }
+
+    function renderResults(state) {
+      const { conv, yearGJ, monthGJ, dayGJ, hourIdx, hourGJ, zodiacName, samjae, gwae, fortune } = state;
+
+      const gradeTextMap = { '상': '상(上) · 대길', '중': '중(中) · 평길', '하': '하(下) · 근신길' };
+      const gradeDisplay = gradeTextMap[fortune.gradeRaw] || '평길';
+
+      /* Hero Card */
+      const heroBadges = document.getElementById('heroBadges');
+      clearNode(heroBadges);
+      heroBadges.appendChild(createEl('span', 'pill-tag', '2027 정미년(丁未年)'));
+      heroBadges.appendChild(createEl('span', 'pill-tag', zodiacName + '띠 (' + yearGJ.ko + '년생)'));
+      heroBadges.appendChild(createEl('span', 'pill-tag ' + samjae.badgeType, '삼재: ' + samjae.status2027));
+
+      document.getElementById('heroGwaeTitle').textContent =
+        '제 ' + gwae.gwaeNo + '괘 · ' + gwae.data[2] + ' [' + gwae.data[3] + ']';
+      document.getElementById('heroScoreNum').textContent = fortune.totalScore + '점';
+      document.getElementById('heroScoreGrade').textContent = gradeDisplay;
+      document.getElementById('heroOneLine').textContent = '“' + gwae.data[5] + '”';
+
+      const solarStr = '양력 ' + conv.solarYear + '.' + pad2(conv.solarMonth) + '.' + pad2(conv.solarDay);
+      const lunarStr = '음력 ' + conv.lunarYear + '.' + (conv.isLeap ? '윤' : '') + pad2(conv.lunarMonth) + '.' + pad2(conv.lunarDay);
+      const manAge = Math.max(0, 2027 - conv.solarYear);
+      const manAgeBefore = Math.max(0, manAge - 1);
+
+      document.getElementById('heroSubMeta').textContent =
+        solarStr + ' (' + lunarStr + ') · 2027년 만 ' + manAge + '세(생일 전 만 ' + manAgeBefore + '세)';
+
+      /* ① 삼재·띠·간지 요약 */
+      const metaGrid = document.getElementById('profileMetaGrid');
+      clearNode(metaGrid);
+      metaGrid.appendChild(createMetaBox(
+        '양력 ↔ 음력 변환',
+        solarStr,
+        lunarStr + ' (' + (conv.lunarMonthSize === 30 ? '대월 30일' : '소월 29일') + ')'
+      ));
+      metaGrid.appendChild(createMetaBox(
+        '띠 · 2027년 기준 나이',
+        zodiacName + '띠 (' + yearGJ.ko + '·' + yearGJ.hj + ')',
+        '만 ' + manAge + '세 (생일 전 ' + manAgeBefore + '세) / 세수 ' + gwae.korAge + '세'
+      ));
+      const pillarsKo = yearGJ.ko + '년 · ' + monthGJ.ko + '월 · ' + dayGJ.ko + '일' + (hourGJ ? (' · ' + hourGJ.ko + '시') : ' · 시주미상');
+      const pillarsHj = yearGJ.hj + '年 ' + monthGJ.hj + '月 ' + dayGJ.hj + '日' + (hourGJ ? (' ' + hourGJ.hj + '時') : '');
+      metaGrid.appendChild(createMetaBox('사주 간지 (년·월·일·시)', pillarsKo, pillarsHj));
+      metaGrid.appendChild(createMetaBox(
+        '일주 오행 · 2027 세운 조화',
+        '일간 ' + STEMS_KO[dayGJ.stemIdx] + '(' + STEMS_HJ[dayGJ.stemIdx] + ') · ' + fortune.ohaeng.name,
+        '2027 정미년: 천간 丁(음화) · 지지 未(음토)'
+      ));
+
+      /* 입춘 경계 안내 */
+      const ipchunBox = document.getElementById('ipchunBirthNote');
+      const isEarlySolar = (conv.solarMonth === 1) || (conv.solarMonth === 2 && conv.solarDay <= 4);
+      if (isEarlySolar) {
+        const prevBranch = modPos(yearGJ.branchIdx, 12);
+        ipchunBox.textContent =
+          '입춘(2월 4일경) 출생 경계 안내: 입력하신 양력 날짜(' + conv.solarMonth + '월 ' + conv.solarDay + '일)는 입춘 무렵 또는 입춘 이전 구간입니다. 본 판독기는 음력 생년(' + conv.lunarYear + '년 ' + ZODIAC_ANIMALS[prevBranch] + '띠)을 기준으로 삼재와 토정비결 태세수를 정확히 반영했습니다.';
+      } else {
+        ipchunBox.textContent =
+          '입춘 기준 안내: 2027년 정미년 세운과 삼재 작용은 입춘(2027년 2월 4일경)을 기점으로 본격 전환되며, 출생 띠는 ' + conv.lunarYear + '년 ' + zodiacName + '띠(' + yearGJ.hj + ')로 판정되었습니다.';
+      }
+
+      /* 삼재 판독 상자 */
+      const verdictBox = document.getElementById('samjaeVerdictBox');
+      verdictBox.className = 'samjae-verdict' +
+        (samjae.id === 'in_o_sul' ? ' is-nalsamjae' : (samjae.id === 'hae_myo_mi' ? ' is-prep' : ''));
+      clearNode(verdictBox);
+      verdictBox.appendChild(createEl(
+        'div',
+        'samjae-verdict-title',
+        '2027년 삼재 판독 결과: [' + zodiacName + '띠] → ' + samjae.status2027
+      ));
+      verdictBox.appendChild(createEl('p', 'reading-p', samjae.detail));
+      verdictBox.appendChild(createEl(
+        'div',
+        'meta-box-sub',
+        '▶ 다음 삼재 연도: ' + samjae.nextYears
+      ));
+
+      /* 삼재 테이블 */
+      const tbody = document.getElementById('samjaeTableBody');
+      clearNode(tbody);
+      for (let i = 0; i < SAMJAE_GROUPS.length; i += 1) {
+        const g = SAMJAE_GROUPS[i];
+        const tr = createEl('tr', g.id === samjae.id ? 'active-row' : '');
+        tr.appendChild(createEl('td', '', g.label + (g.id === samjae.id ? ' ★본인' : '')));
+        tr.appendChild(createEl('td', '', g.cycle));
+        tr.appendChild(createEl('td', '', g.status2027));
+        tr.appendChild(createEl('td', '', g.nextYears));
+        tbody.appendChild(tr);
+      }
+
+      /* ② 연간 총운 */
+      const gwaeBreak = document.getElementById('totalGwaeBreakdown');
+      clearNode(gwaeBreak);
+      const tri = TRIGRAMS[gwae.sang];
+      gwaeBreak.appendChild(createMetaBox(
+        '상괘 (태세수 합산)',
+        tri.sym + ' ' + gwae.sang + ' · ' + tri.ko,
+        '상징: ' + tri.nature + ' (세수 ' + gwae.korAge + ' + 태세수 ' + gwae.taesae + ')'
+      ));
+      gwaeBreak.appendChild(createMetaBox(
+        '중괘 (월건수 합산)',
+        '제 ' + gwae.jung + '효 (중괘 ' + gwae.jung + ')',
+        '음력 ' + conv.lunarMonth + '월(' + conv.lunarMonthSize + '일) + 월건수 ' + gwae.wolgeon
+      ));
+      gwaeBreak.appendChild(createMetaBox(
+        '하괘 (일진수 합산)',
+        '제 ' + gwae.ha + '변 (하괘 ' + gwae.ha + ')',
+        '음력 ' + conv.lunarDay + '일 + 일진수 ' + gwae.iljin + (hourIdx >= 0 ? (' + 시주보정 ' + gwae.hourAdj) : ' (시주 미상)')
+      ));
+      gwaeBreak.appendChild(createMetaBox(
+        '최종 작괘 (144괘)',
+        '제 ' + gwae.gwaeNo + '괘 (' + gwae.data[1] + ')',
+        gwae.data[2] + ' · 등급: ' + gradeDisplay
+      ));
+
+      document.getElementById('totalReadingText').textContent = fortune.totalReading;
+      document.getElementById('totalAdviceBox').textContent = fortune.totalAdvice;
+
+      /* ③~⑥ 분야별 운세 */
+      function fillDomain(prefix, obj) {
+        document.getElementById(prefix + 'Score').textContent = obj.score + ' / 100';
+        document.getElementById(prefix + 'Bar').style.width = obj.score + '%';
+        document.getElementById(prefix + 'Reading').textContent = obj.reading;
+        document.getElementById(prefix + 'Advice').textContent = obj.advice;
+      }
+      fillDomain('wealth', fortune.wealth);
+      fillDomain('career', fortune.career);
+      fillDomain('love', fortune.love);
+      fillDomain('health', fortune.health);
+
+      /* ⑦ 12개월 막대그래프 & 상세 */
+      const chartEl = document.getElementById('monthlyChart');
+      const listEl = document.getElementById('monthlyList');
+      clearNode(chartEl);
+      clearNode(listEl);
+
+      for (let i = 0; i < fortune.months.length; i += 1) {
+        const mObj = fortune.months[i];
+        const isBest = mObj.month === fortune.bestMonth.month;
+
+        const col = createEl('div', 'bar-col' + (isBest ? ' best' : ''));
+        col.appendChild(createEl('span', 'bar-val', String(mObj.score)));
+        const track = createEl('div', 'bar-track');
+        const fill = createEl('div', 'bar-fill');
+        fill.style.height = mObj.score + '%';
+        track.appendChild(fill);
+        col.appendChild(track);
+        col.appendChild(createEl('span', 'bar-label', mObj.month + '월'));
+        chartEl.appendChild(col);
+
+        const item = createEl('div', 'month-item' + (isBest ? ' best-month' : ''));
+        const top = createEl('div', 'month-item-top');
+        top.appendChild(createEl('span', 'month-num', mObj.month + '월' + (isBest ? ' (최고의 달)' : '')));
+        const starStr = '★'.repeat(mObj.stars) + '☆'.repeat(5 - mObj.stars);
+        const starSpan = createEl('span', 'month-stars', starStr);
+        starSpan.setAttribute('aria-label', '별점 5점 만점에 ' + mObj.stars + '점');
+        top.appendChild(starSpan);
+        item.appendChild(top);
+        item.appendChild(createEl('span', 'month-kw', mObj.keyword + ' · ' + mObj.score + '점'));
+        item.appendChild(createEl('p', 'month-desc', mObj.comment));
+        listEl.appendChild(item);
+      }
+
+      /* ⑧ 오행 행운 키워드 */
+      document.getElementById('ohaengExplain').textContent =
+        '본인의 일간 오행은 ' + fortune.ohaeng.name + '이며, 2027 정미년(음화·음토)과는 "' + fortune.ohaeng.rel2027 + '" 관계입니다. 기운의 균형을 북돋는 보완 오행(' + fortune.ohaeng.complement + ') 행운 요소는 다음과 같습니다.';
+
+      const luckyGrid = document.getElementById('luckyGrid');
+      clearNode(luckyGrid);
+
+      const colorBox = createEl('div', 'lucky-box');
+      colorBox.appendChild(createEl('div', 'lucky-label', '행운의 색'));
+      const colorVal = createEl('div', 'lucky-val');
+      const dot = createEl('span', 'color-dot');
+      dot.style.backgroundColor = fortune.ohaeng.colorHex;
+      colorVal.appendChild(dot);
+      colorVal.appendChild(createEl('span', '', fortune.ohaeng.colorName));
+      colorBox.appendChild(colorVal);
+      luckyGrid.appendChild(colorBox);
+
+      function addLuckySimple(label, val) {
+        const b = createEl('div', 'lucky-box');
+        b.appendChild(createEl('div', 'lucky-label', label));
+        b.appendChild(createEl('div', 'lucky-val', val));
+        luckyGrid.appendChild(b);
+      }
+      addLuckySimple('행운의 숫자', fortune.ohaeng.numbers);
+      addLuckySimple('길한 방향', fortune.ohaeng.direction);
+      addLuckySimple('행운의 아이템', fortune.ohaeng.item);
+
+      /* ⑨ 올해 키워드 3개 · 주의점 · 최고의 달 */
+      const kwRow = document.getElementById('yearKeywords');
+      clearNode(kwRow);
+      for (let k = 0; k < fortune.keywords3.length; k += 1) {
+        kwRow.appendChild(createEl('span', 'kw-chip', '#' + fortune.keywords3[k]));
+      }
+      document.getElementById('yearCaution').textContent = fortune.caution;
+      document.getElementById('yearBestMonth').textContent =
+        '2027년 ' + fortune.bestMonth.month + '월 (' + fortune.bestMonth.score + '점 · ' + fortune.bestMonth.keyword + ')';
+      document.getElementById('yearBestMonthDesc').textContent = fortune.bestMonth.comment;
+
+      /* 공유용 요약 텍스트 구성 */
+      currentShareText = [
+        '[2027 정미년 토정비결·신년운세 & 삼재 판독 결과]',
+        '• 생년월일: ' + solarStr + ' (' + lunarStr + ') / ' + zodiacName + '띠',
+        '• 토정비결: 제 ' + gwae.gwaeNo + '괘 ' + gwae.data[2] + ' (' + gradeDisplay + ', 총운 ' + fortune.totalScore + '점)',
+        '• 한 줄 요약: ' + gwae.data[5],
+        '• 2027 삼재 판독: ' + samjae.status2027 + ' (다음 삼재: ' + samjae.nextYears + ')',
+        '• 분야별 점수: 재물 ' + fortune.wealth.score + ' / 직장·사업 ' + fortune.career.score + ' / 연애·대인 ' + fortune.love.score + ' / 건강 ' + fortune.health.score,
+        '• 올해 키워드: #' + fortune.keywords3.join(' #') + ' | 최고의 달: ' + fortune.bestMonth.month + '월'
+      ].join('\n');
+
+      resultsWrap.classList.add('active');
+      document.getElementById('heroCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* =========================================================================
+       9. 폼 제출 & 공유·복사·다시 하기 핸들러
+    ========================================================================= */
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      hideError();
+
+      const calType = getSelectedRadio('calendarType');
+      const y = parseInt(yearSel.value, 10);
+      const m = parseInt(monthSel.value, 10);
+      const d = parseInt(daySel.value, 10);
+      const isLeap = calType === 'lunar' && leapCheck.checked;
+      const hourIdx = parseInt(hourSel.value, 10);
+      const gender = getSelectedRadio('gender');
+
+      if (Number.isNaN(y) || y < LUNAR_START_YEAR || y > LUNAR_END_YEAR) {
+        showError('출생 연도는 1900년부터 2049년 사이로 선택해 주세요.');
+        return;
+      }
+
+      const conv = calType === 'solar'
+        ? solarToLunar(y, m, d)
+        : lunarToSolar(y, m, d, isLeap);
+
+      if (!conv.ok) {
+        showError(conv.error);
+        return;
+      }
+
+      const yearGJ = formatGanji(getYearGanjiIdx(conv.lunarYear));
+      const monthGJ = formatGanji(getMonthGanjiIdx(yearGJ.stemIdx, conv.lunarMonth));
+      const dayGJ = formatGanji(getDayGanjiIdx(conv.solarYear, conv.solarMonth, conv.solarDay));
+      const hourGJ = hourIdx >= 0 ? formatGanji(getHourGanjiIdx(dayGJ.stemIdx, hourIdx)) : null;
+
+      const zodiacName = ZODIAC_ANIMALS[yearGJ.branchIdx];
+      const samjae = getSamjaeInfo(yearGJ.branchIdx);
+      const gwae = computeTojeongGwae(conv, yearGJ, monthGJ, dayGJ, hourIdx, hourGJ);
+      const fortune = buildDetailedFortune({
+        conv: conv,
+        yearGJ: yearGJ,
+        monthGJ: monthGJ,
+        dayGJ: dayGJ,
+        hourIdx: hourIdx,
+        hourGJ: hourGJ,
+        gwae: gwae,
+        samjae: samjae,
+        gender: gender
+      });
+
+      renderResults({
+        conv: conv,
+        yearGJ: yearGJ,
+        monthGJ: monthGJ,
+        dayGJ: dayGJ,
+        hourIdx: hourIdx,
+        hourGJ: hourGJ,
+        zodiacName: zodiacName,
+        samjae: samjae,
+        gwae: gwae,
+        fortune: fortune
+      });
+    });
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () {
+          return true;
+        }).catch(function () {
+          return legacyCopy(text);
+        });
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    function legacyCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    document.getElementById('btnCopy').addEventListener('click', function () {
+      if (!currentShareText) return;
+      copyTextToClipboard(currentShareText).then(function (ok) {
+        showToast(ok ? '운세 요약이 클립보드에 복사되었습니다.' : '복사에 실패했습니다. 브라우저 권한을 확인해 주세요.');
+      });
+    });
+
+    document.getElementById('btnShare').addEventListener('click', function () {
+      if (!currentShareText) return;
+      if (navigator.share) {
+        navigator.share({
+          title: '2027 정미년 토정비결·신년운세 & 삼재 판독 결과',
+          text: currentShareText
+        }).then(function () {
+          showToast('공유 창을 실행했습니다.');
+        }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyTextToClipboard(currentShareText).then(function () {
+            showToast('공유 기능을 대신해 요약 결과를 복사했습니다.');
+          });
+        });
+      } else {
+        copyTextToClipboard(currentShareText).then(function () {
+          showToast('이 브라우저는 직접 공유를 지원하지 않아 클립보드에 복사했습니다.');
+        });
+      }
+    });
+
+    document.getElementById('btnPrint').addEventListener('click', function () {
+      window.print();
+    });
+
+    document.getElementById('btnReset').addEventListener('click', function () {
+      resultsWrap.classList.remove('active');
+      hideError();
+      document.getElementById('inputSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      yearSel.focus();
+    });
+
+    populateDateSelectors();
+  })();
+  </script>
+</body>
+</html>

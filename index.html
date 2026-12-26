@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calc Tools — Free calculators that run in your browser</title>
-<meta name="description" content="Eighteen free, private calculators: freelance hourly rate, freelance tax set-aside, compound interest and savings goals (EN/JA), the Japanese furusato-nozei donation ceiling, a salary-to-hourly converter (annual salary to hourly, weekly and monthly pay), a work hours / time card calculator (weekly hours and pay from clock-in times), a time-and-a-half / double-time overtime pay calculator, an electricity cost calculator (an appliance's watts and hours to the cost per hour, day, month and year, plus the monthly kWh), a Japanese freelance take-home (手取り) calculator, a Japanese mortgage prepayment (繰上返済) simulator, a Japanese electricity cost calculator (電気代計算機), a Japanese cooking units converter (料理の計量換算: tbsp, tsp and cups to grams and ml), and a Japanese recipe servings scaler (レシピの分量計算: every ingredient converted for a different number of servings). No sign-up, nothing stored.">
+<meta name="description" content="Nineteen free, private calculators: freelance hourly rate, freelance tax set-aside, compound interest and savings goals (EN/JA), the Japanese furusato-nozei donation ceiling, a salary-to-hourly converter (annual salary to hourly, weekly and monthly pay), a work hours / time card calculator (weekly hours and pay from clock-in times), a time-and-a-half / double-time overtime pay calculator, an electricity cost calculator (an appliance's watts and hours to the cost per hour, day, month and year, plus the monthly kWh), a Japanese freelance take-home (手取り) calculator, a Japanese mortgage prepayment (繰上返済) simulator, a Japanese electricity cost calculator (電気代計算機), a Japanese cooking units converter (料理の計量換算: tbsp, tsp and cups to grams and ml), and a Japanese recipe servings scaler (レシピの分量計算: every ingredient converted for a different number of servings), plus a Korean 2027 New Year fortune calculator (2027 정미년 토정비결·신년운세 & 삼재 판독기, with a 1900–2049 lunar-solar converter). No sign-up, nothing stored.">
 <link rel="canonical" href="https://toptier0a-oss.github.io/calc-tools/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calc Tools">
 <meta property="og:title" content="Calc Tools — Free calculators that run in your browser">
-<meta property="og:description" content="Eighteen free, private calculators: freelance day rate, freelance tax set-aside, compound interest and savings goals (EN/JA), the Japanese furusato-nozei donation ceiling, a salary-to-hourly converter (annual salary to hourly, weekly and monthly pay), a work hours / time card calculator (weekly hours and pay), a time-and-a-half / double-time overtime pay calculator, an electricity cost calculator (an appliance's watts and hours to the cost per hour, day, month and year, plus the monthly kWh), a Japanese freelance take-home (手取り) calculator, a Japanese mortgage prepayment (繰上返済) simulator, a Japanese electricity cost calculator (電気代計算機), a Japanese cooking units converter (料理の計量換算: tbsp, tsp and cups to grams and ml), and a Japanese recipe servings scaler (レシピの分量計算). No sign-up, nothing stored.">
+<meta property="og:description" content="Nineteen free, private calculators: freelance day rate, freelance tax set-aside, compound interest and savings goals (EN/JA), the Japanese furusato-nozei donation ceiling, a salary-to-hourly converter (annual salary to hourly, weekly and monthly pay), a work hours / time card calculator (weekly hours and pay), a time-and-a-half / double-time overtime pay calculator, an electricity cost calculator (an appliance's watts and hours to the cost per hour, day, month and year, plus the monthly kWh), a Japanese freelance take-home (手取り) calculator, a Japanese mortgage prepayment (繰上返済) simulator, a Japanese electricity cost calculator (電気代計算機), a Japanese cooking units converter (料理の計量換算: tbsp, tsp and cups to grams and ml), and a Japanese recipe servings scaler (レシピの分量計算), plus a Korean 2027 New Year fortune calculator (2027 정미년 토정비결·삼재 판독기). No sign-up, nothing stored.">
 <meta property="og:url" content="https://toptier0a-oss.github.io/calc-tools/">
 <meta name="twitter:card" content="summary">
 <style>
@@ -46,6 +46,7 @@
     letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:16px}
   .tag.en{color:#7a4a00;background:#fff3da;border:1px solid #f3ddb2}
   .tag.ja{color:#8d2118;background:#fdeeea;border:1px solid #f4d2cc}
+  .tag.ko{color:#123f6b;background:#eaf3fb;border:1px solid #c7dcf0}
   .tool h2{font-size:21px;line-height:1.3;margin:0 0 8px;letter-spacing:-.01em}
   .tool .ja-title{font-size:13.5px;color:var(--muted);margin:-4px 0 10px;font-weight:600}
   .tool p{color:#565550;font-size:14.5px;margin:0 0 18px}
@@ -57,9 +58,11 @@
   .tool:hover .open .arrow{transform:translateX(4px)}
   .tool.en-acc .open{color:var(--amber)}
   .tool.ja-acc .open{color:var(--vermilion)}
+  .tool.ko-acc .open{color:#1b5e91}
   .tool .bar{position:absolute;left:0;right:0;top:0;height:4px;border-radius:var(--radius) var(--radius) 0 0}
   .tool.en-acc .bar{background:linear-gradient(90deg,#ffb224,#ffd98a)}
   .tool.ja-acc .bar{background:linear-gradient(90deg,#c0392b,#f0a79d)}
+  .tool.ko-acc .bar{background:linear-gradient(90deg,#1b5e91,#8fb8d8)}
 
   .promise{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
   @media(max-width:640px){.promise{grid-template-columns:1fr}}
@@ -317,6 +320,18 @@
       </ul>
       <span class="open">計算する <span class="arrow" aria-hidden="true">→</span></span>
     </a>
+    <a class="tool ko-acc" href="./tojeong-2027/">
+      <span class="bar" aria-hidden="true"></span>
+      <span class="tag ko">한국어</span>
+      <h2>2027 정미년 토정비결·신년운세 &amp; 삼재 판독기</h2>
+      <p class="ja-title">생년월일시로 보는 2027년 전통 144괘 토정비결과 삼재 여부</p>
+      <ul class="feats">
+        <li>1900~2049년 음양력 변환과 전통 144괘 풀이</li>
+        <li>재물·직장·연애·건강운과 12개월 월별 운세</li>
+        <li>12지 삼합 기준 삼재(들삼재·눌삼재·날삼재) 판독, 설치·로그인 없이 무료</li>
+      </ul>
+      <span class="open">계산하기 <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
   </main>
 
   <section class="promise" aria-label="How these tools work">
@@ -346,6 +361,7 @@
       <a href="./unit-price/">Unit price comparison</a>
       <a href="./fuel-cost/">Fuel / trip cost</a>
       <a href="./ingredient-grams/ja/" hreflang="ja">食材のグラム換算</a>
+      <a href="./tojeong-2027/" hreflang="ko">2027 토정비결·삼재</a>
     </nav>
     <nav class="legal" aria-label="Site information">
       <a href="./about/">About</a>

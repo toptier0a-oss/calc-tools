@@ -1,6 +1,6 @@
 # Calc Tools
 
-Fourteen free, single-page calculators. No accounts, no tracking of inputs, no external dependencies.
+Nineteen free, single-page calculators. No accounts, no tracking of inputs, no external dependencies.
 
 | Path | Tool | Language |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ Fourteen free, single-page calculators. No accounts, no tracking of inputs, no e
 | [`/electricity-cost/ja/`](https://toptier0a-oss.github.io/calc-tools/electricity-cost/ja/) | 電気代計算機 — 家電の消費電力（W）と使用時間から1時間・1日・1か月・1年の電気代と月間使用量（kWh）を計算（目安単価31円/kWhは変更可能） | JA |
 | [`/cooking-units/ja/`](https://toptier0a-oss.github.io/calc-tools/cooking-units/ja/) | 料理の計量換算 — 大さじ（15ml）・小さじ（5ml）・カップ（200ml）・合（180ml）とgを材料ごとの目安重量で相互換算（すりきり基準、小麦粉などはスプーンとカップで別アンカー） | JA |
 | [`/recipe-scaler/ja/`](https://toptier0a-oss.github.io/calc-tools/recipe-scaler/ja/) | レシピの分量計算 — 基準の人数から作りたい人数への倍率で、材料すべての分量を一度に換算（大さじ・小さじは実用分数表示、g・ml・個・本・枚・合に対応） | JA |
+| [`/tojeong-2027/`](https://toptier0a-oss.github.io/calc-tools/tojeong-2027/) | 2027 정미년 토정비결·신년운세 & 삼재 판독기 — 1900~2049 음양력 변환, 전통 144괘 풀이, 12개월 월별 운세, 삼재 판독 (재미·참고용) | KO |
 
 ## Structure
 
@@ -39,6 +40,7 @@ mortgage-prepay/ja/   Japanese 住宅ローン繰上返済シミュレーター
 electricity-cost/ja/  Japanese 電気代計算機
 cooking-units/ja/    Japanese 料理の計量換算（大さじ・小さじ・カップ↔g/ml）
 recipe-scaler/ja/    Japanese レシピの分量計算（人数分に材料をまとめて換算）
+tojeong-2027/         Korean 2027 정미년 토정비결·신년운세 & 삼재 판독기
 about/                about the site and how the tools work
 privacy/              privacy policy (inputs never leave the browser, ad cookies)
 contact/              contact page (toptier0a@gmail.com)
