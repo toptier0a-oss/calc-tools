@@ -89,7 +89,7 @@
         <option value="downtown">도심 사후환급 (1회 600만 원 이하)</option>
         <option value="airport" selected>공항 사후환급 (상한 없음)</option>
       </select>
-      <label for="cumulativeKR">즉시환급 누적 금액 (선택, 원) <span class="hint">(지금까지 즉시환급받은 구매 누적액이 있으면 넣어 주세요. 비워 두면 누적 한도는 확인하지 않습니다.)</span></label>
+      <label for="cumulativeKR">즉시환급 누적 금액 (선택, 원) <span class="hint">(지금까지 즉시환급받은 구매 금액 합계입니다. 이번 구매 금액은 계산할 때 자동으로 더해집니다. 비워 두면 누적 한도는 확인하지 않습니다.)</span></label>
       <input id="cumulativeKR" type="number" inputmode="decimal" min="0" step="any" value="">
     </div>
 
@@ -188,8 +188,12 @@ function computeTaxRefund(input){
   if(eligibleKR && method === "instant"){
     if(!(amount < L.instantSingleExclusive)){ eligibleKR = false; reasonKR = "instant-single-over"; }
     else if(input.cumulativeKR != null && input.cumulativeKR !== "" &&
-            Number(input.cumulativeKR) > L.instantCumulativeMax){
-      eligibleKR = false; reasonKR = "instant-cumulative-over";
+            !isNaN(Number(input.cumulativeKR))){
+      // Cap counts previous instant-refund purchases plus this transaction (total <= 5,000,000).
+      var priorKR = Math.max(0, Number(input.cumulativeKR));
+      if(priorKR + amount > L.instantCumulativeMax){
+        eligibleKR = false; reasonKR = "instant-cumulative-over";
+      }
     }
   }
   if(eligibleKR && method === "downtown" && amount > L.downtownSingleMax){
@@ -201,7 +205,7 @@ function computeTaxRefund(input){
 }
 if(typeof module !== "undefined" && module.exports){ module.exports = {RATES_CONFIG:RATES_CONFIG, computeTaxRefund:computeTaxRefund}; }
 
-var STR = {"eligible": "환급 대상입니다", "noteligible": "이 금액으로는 환급 대상이 아닙니다", "reasons": {"below-min-jp": "동일 매장 1일 세전 합계가 5,000엔에 못 미칩니다. 수속 카운터 위탁 시 같은 날 복수 매장 합산이 가능한지 확인하세요.", "below-min-kr": "1회 거래 세액 포함 15,000원 이상이어야 합니다.", "instant-single-over": "즉시환급은 1회 100만 원 미만만 됩니다. 도심·공항 사후환급으로 바꾸면 대상이 될 수 있습니다.", "instant-cumulative-over": "즉시환급 누적 500만 원을 넘었습니다. 도심·공항 사후환급을 이용하세요.", "downtown-over": "도심 사후환급은 1회 600만 원 이하만 됩니다. 공항 사후환급은 상한이 없습니다.", "min-ok": ""}, "checklist": {"JP": ["구매일부터 90일 이내 출국, 위탁 수하물을 부치기 전에 공항 키오스크/단말기에서 세관 반출 확인(그린/레드) 후 환급받으세요.", "나리타·하네다·간사이·주부·후쿠오카·신치토세·나하 7개 공항은 Visit Japan Web 온라인 확인이 가능합니다(단기체재·외교·공용 한정).", "소모품 봉인 포장은 폐지됐지만 출국 전 국내 소비는 불가합니다. 금·백금 지금과 비과세 품목은 제외됩니다."], "KR": ["구매 후 3개월 이내에 반출해야 합니다. 대상은 외국인(체류 6개월 미만)·재외국민(해외 2년 이상 체재, 일시귀국 3개월 이내)입니다.", "개봉·사용품, 조리음식, 마사지, 면세점 구매품, 법인 구매는 제외됩니다.", "숙박용역(30일 이하 개별관광객) 환급 특례는 2028-12-31까지 연장됐고, 미용성형 의료용역 환급은 2025-12-31에 종료됐습니다."]}};
+var STR = {"eligible": "환급 대상입니다", "noteligible": "이 금액으로는 환급 대상이 아닙니다", "reasons": {"below-min-jp": "동일 매장 1일 세전 합계가 5,000엔에 못 미칩니다. 수속 카운터 위탁 시 같은 날 복수 매장 합산이 가능한지 확인하세요.", "below-min-kr": "1회 거래 세액 포함 15,000원 이상이어야 합니다.", "instant-single-over": "즉시환급은 1회 100만 원 미만만 됩니다. 도심·공항 사후환급으로 바꾸면 대상이 될 수 있습니다.", "instant-cumulative-over": "이전 누적액에 이번 구매 금액을 더한 즉시환급 누적이 500만 원을 넘습니다. 도심·공항 사후환급을 이용하세요.", "downtown-over": "도심 사후환급은 1회 600만 원 이하만 됩니다. 공항 사후환급은 상한이 없습니다.", "min-ok": ""}, "checklist": {"JP": ["구매일부터 90일 이내 출국, 위탁 수하물을 부치기 전에 공항 키오스크/단말기에서 세관 반출 확인(그린/레드) 후 환급받으세요.", "나리타·하네다·간사이·주부·후쿠오카·신치토세·나하 7개 공항은 Visit Japan Web 온라인 확인이 가능합니다(단기체재·외교·공용 한정).", "소모품 봉인 포장은 폐지됐지만 출국 전 국내 소비는 불가합니다. 금·백금 지금과 비과세 품목은 제외됩니다."], "KR": ["구매 후 3개월 이내에 반출해야 합니다. 대상은 외국인(체류 6개월 미만)·재외국민(해외 2년 이상 체재, 일시귀국 3개월 이내)입니다.", "개봉·사용품, 조리음식, 마사지, 면세점 구매품, 법인 구매는 제외됩니다.", "숙박용역(30일 이하 개별관광객) 환급 특례는 2028-12-31까지 연장됐고, 미용성형 의료용역 환급은 2025-12-31에 종료됐습니다."]}};
 var country = "JP", amountMode = "pre";
 function setCountry(c){ country = c;
   document.getElementById("btnJP").setAttribute("aria-pressed", c==="JP");

@@ -89,7 +89,7 @@
         <option value="downtown">Downtown post-refund (₩6,000,000 max each)</option>
         <option value="airport" selected>Airport post-refund (no cap)</option>
       </select>
-      <label for="cumulativeKR">Cumulative instant-refund purchases (optional, ₩) <span class="hint">(If you've already had instant refunds, enter the running total. Leave blank to skip the cumulative check.)</span></label>
+      <label for="cumulativeKR">Cumulative instant-refund purchases (optional, ₩) <span class="hint">(Total of purchases you've already had instant refunds on. This purchase is added automatically when calculating. Leave blank to skip the cumulative check.)</span></label>
       <input id="cumulativeKR" type="number" inputmode="decimal" min="0" step="any" value="">
     </div>
 
@@ -188,8 +188,12 @@ function computeTaxRefund(input){
   if(eligibleKR && method === "instant"){
     if(!(amount < L.instantSingleExclusive)){ eligibleKR = false; reasonKR = "instant-single-over"; }
     else if(input.cumulativeKR != null && input.cumulativeKR !== "" &&
-            Number(input.cumulativeKR) > L.instantCumulativeMax){
-      eligibleKR = false; reasonKR = "instant-cumulative-over";
+            !isNaN(Number(input.cumulativeKR))){
+      // Cap counts previous instant-refund purchases plus this transaction (total <= 5,000,000).
+      var priorKR = Math.max(0, Number(input.cumulativeKR));
+      if(priorKR + amount > L.instantCumulativeMax){
+        eligibleKR = false; reasonKR = "instant-cumulative-over";
+      }
     }
   }
   if(eligibleKR && method === "downtown" && amount > L.downtownSingleMax){
@@ -201,7 +205,7 @@ function computeTaxRefund(input){
 }
 if(typeof module !== "undefined" && module.exports){ module.exports = {RATES_CONFIG:RATES_CONFIG, computeTaxRefund:computeTaxRefund}; }
 
-var STR = {"eligible": "This purchase qualifies", "noteligible": "This amount does not qualify", "reasons": {"below-min-jp": "The same-store, same-day pre-tax total is under ¥5,000. If you check in at a procedure counter, ask whether same-day receipts from multiple stores can be combined.", "below-min-kr": "A single transaction must be at least ₩15,000 including tax.", "instant-single-over": "Instant refunds only cover purchases under ₩1,000,000. Downtown or airport post-refund may still work.", "instant-cumulative-over": "You've passed the ₩5,000,000 cumulative instant-refund cap. Use downtown or airport post-refund instead.", "downtown-over": "Downtown post-refund caps at ₩6,000,000 per purchase. Airport post-refund has no cap.", "min-ok": ""}, "checklist": {"JP": ["Depart within 90 days of purchase and get customs export confirmation (green/red) at an airport kiosk or terminal before checking your baggage, then claim the refund.", "Narita, Haneda, Kansai, Chubu, Fukuoka, New Chitose and Naha airports support online confirmation via Visit Japan Web (short-term, diplomatic and official stays only).", "Sealed packaging for consumables is abolished, but consuming goods in Japan before departure is still not allowed. Gold/platinum bullion and tax-exempt items are excluded."], "KR": ["Goods must leave Korea within 3 months. Eligible: foreigners staying under 6 months and overseas Koreans abroad 2+ years on a temporary return of 3 months or less.", "Opened/used goods, cooked food, massages, duty-free-shop purchases and corporate purchases are excluded.", "The lodging refund exception (individual tourists, 30 days or less) runs to 2028-12-31; cosmetic-surgery medical refunds ended 2025-12-31."]}};
+var STR = {"eligible": "This purchase qualifies", "noteligible": "This amount does not qualify", "reasons": {"below-min-jp": "The same-store, same-day pre-tax total is under ¥5,000. If you check in at a procedure counter, ask whether same-day receipts from multiple stores can be combined.", "below-min-kr": "A single transaction must be at least ₩15,000 including tax.", "instant-single-over": "Instant refunds only cover purchases under ₩1,000,000. Downtown or airport post-refund may still work.", "instant-cumulative-over": "Your previous cumulative total plus this purchase exceeds the ₩5,000,000 instant-refund cap. Use downtown or airport post-refund instead.", "downtown-over": "Downtown post-refund caps at ₩6,000,000 per purchase. Airport post-refund has no cap.", "min-ok": ""}, "checklist": {"JP": ["Depart within 90 days of purchase and get customs export confirmation (green/red) at an airport kiosk or terminal before checking your baggage, then claim the refund.", "Narita, Haneda, Kansai, Chubu, Fukuoka, New Chitose and Naha airports support online confirmation via Visit Japan Web (short-term, diplomatic and official stays only).", "Sealed packaging for consumables is abolished, but consuming goods in Japan before departure is still not allowed. Gold/platinum bullion and tax-exempt items are excluded."], "KR": ["Goods must leave Korea within 3 months. Eligible: foreigners staying under 6 months and overseas Koreans abroad 2+ years on a temporary return of 3 months or less.", "Opened/used goods, cooked food, massages, duty-free-shop purchases and corporate purchases are excluded.", "The lodging refund exception (individual tourists, 30 days or less) runs to 2028-12-31; cosmetic-surgery medical refunds ended 2025-12-31."]}};
 var country = "JP", amountMode = "pre";
 function setCountry(c){ country = c;
   document.getElementById("btnJP").setAttribute("aria-pressed", c==="JP");

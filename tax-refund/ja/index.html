@@ -89,7 +89,7 @@
         <option value="downtown">市内事後還付（1回600万ウォン以下）</option>
         <option value="airport" selected>空港事後還付（上限なし）</option>
       </select>
-      <label for="cumulativeKR">即時還付の累計額（任意・ウォン） <span class="hint">(これまでに即時還付を受けた購入累計があれば入れてください。空欄なら累計上限は判定しません。)</span></label>
+      <label for="cumulativeKR">即時還付の累計額（任意・ウォン） <span class="hint">(これまでに即時還付を受けた購入金額の合計です。今回の購入額は計算時に自動で加算されます。空欄なら累計上限は判定しません。)</span></label>
       <input id="cumulativeKR" type="number" inputmode="decimal" min="0" step="any" value="">
     </div>
 
@@ -188,8 +188,12 @@ function computeTaxRefund(input){
   if(eligibleKR && method === "instant"){
     if(!(amount < L.instantSingleExclusive)){ eligibleKR = false; reasonKR = "instant-single-over"; }
     else if(input.cumulativeKR != null && input.cumulativeKR !== "" &&
-            Number(input.cumulativeKR) > L.instantCumulativeMax){
-      eligibleKR = false; reasonKR = "instant-cumulative-over";
+            !isNaN(Number(input.cumulativeKR))){
+      // Cap counts previous instant-refund purchases plus this transaction (total <= 5,000,000).
+      var priorKR = Math.max(0, Number(input.cumulativeKR));
+      if(priorKR + amount > L.instantCumulativeMax){
+        eligibleKR = false; reasonKR = "instant-cumulative-over";
+      }
     }
   }
   if(eligibleKR && method === "downtown" && amount > L.downtownSingleMax){
@@ -201,7 +205,7 @@ function computeTaxRefund(input){
 }
 if(typeof module !== "undefined" && module.exports){ module.exports = {RATES_CONFIG:RATES_CONFIG, computeTaxRefund:computeTaxRefund}; }
 
-var STR = {"eligible": "還付対象です", "noteligible": "この金額では還付対象になりません", "reasons": {"below-min-jp": "同一店舗・1日の税抜合計が5,000円に届いていません。手続きカウンターに預ける場合は同日の複数店舗合算ができるか確認してください。", "below-min-kr": "1回の取引で税込15,000ウォン以上が必要です。", "instant-single-over": "即時還付は1回100万ウォン未満のみです。市内・空港事後還付に変えると対象になる場合があります。", "instant-cumulative-over": "即時還付の累計500万ウォンを超えています。市内・空港事後還付をご利用ください。", "downtown-over": "市内事後還付は1回600万ウォン以下のみです。空港事後還付に上限はありません。", "min-ok": ""}, "checklist": {"JP": ["購入日から90日以内に出国し、預け荷物を預ける前に空港キオスク／端末で税関の持出確認（グリーン／レッド）を受けてから還付を受けてください。", "成田・羽田・関西・中部・福岡・新千歳・那覇の7空港はVisit Japan Webでオンライン確認が可能です（短期滞在・外交・公用に限る）。", "消耗品の封印包装は廃止されましたが、出国前の国内消費はできません。金・プラチナ地金と非課税品目は対象外です。"], "KR": ["購入後3か月以内に持ち出す必要があります。対象は外国人（滞在6か月未満）・在外国民（海外2年以上滞在、一時帰国3か月以内）です。", "開封・使用品、調理食品、マッサージ、免税店購入品、法人購入は対象外です。", "宿泊用役（30日以下の個人観光客）の還付特例は2028-12-31まで延長され、美容整形の医療用役還付は2025-12-31で終了しました。"]}};
+var STR = {"eligible": "還付対象です", "noteligible": "この金額では還付対象になりません", "reasons": {"below-min-jp": "同一店舗・1日の税抜合計が5,000円に届いていません。手続きカウンターに預ける場合は同日の複数店舗合算ができるか確認してください。", "below-min-kr": "1回の取引で税込15,000ウォン以上が必要です。", "instant-single-over": "即時還付は1回100万ウォン未満のみです。市内・空港事後還付に変えると対象になる場合があります。", "instant-cumulative-over": "これまでの累計額に今回の購入額を加えた即時還付の累計が500万ウォンを超えています。市内・空港事後還付をご利用ください。", "downtown-over": "市内事後還付は1回600万ウォン以下のみです。空港事後還付に上限はありません。", "min-ok": ""}, "checklist": {"JP": ["購入日から90日以内に出国し、預け荷物を預ける前に空港キオスク／端末で税関の持出確認（グリーン／レッド）を受けてから還付を受けてください。", "成田・羽田・関西・中部・福岡・新千歳・那覇の7空港はVisit Japan Webでオンライン確認が可能です（短期滞在・外交・公用に限る）。", "消耗品の封印包装は廃止されましたが、出国前の国内消費はできません。金・プラチナ地金と非課税品目は対象外です。"], "KR": ["購入後3か月以内に持ち出す必要があります。対象は外国人（滞在6か月未満）・在外国民（海外2年以上滞在、一時帰国3か月以内）です。", "開封・使用品、調理食品、マッサージ、免税店購入品、法人購入は対象外です。", "宿泊用役（30日以下の個人観光客）の還付特例は2028-12-31まで延長され、美容整形の医療用役還付は2025-12-31で終了しました。"]}};
 var country = "JP", amountMode = "pre";
 function setCountry(c){ country = c;
   document.getElementById("btnJP").setAttribute("aria-pressed", c==="JP");
