@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japan Tax-Free & Korea Tax Refund Calculator — How Much Do You Get Back?</title>
+<meta name="description" content="Compare Japan's consumption-tax refund (refund method from 2026-11-01) and Korea's VAT refund on one page. Mixed 10%/8% receipts, ¥5,000 / ₩15,000 minimums, and instant, downtown and airport refund limits.">
+<link rel="canonical" href="https://toptier0a-oss.github.io/calc-tools/tax-refund/en/">
+<link rel="alternate" hreflang="ko" href="https://toptier0a-oss.github.io/calc-tools/tax-refund/">
+<link rel="alternate" hreflang="ja" href="https://toptier0a-oss.github.io/calc-tools/tax-refund/ja/">
+<link rel="alternate" hreflang="en" href="https://toptier0a-oss.github.io/calc-tools/tax-refund/en/">
+<link rel="alternate" hreflang="x-default" href="https://toptier0a-oss.github.io/calc-tools/tax-refund/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calc Tools">
+<meta property="og:title" content="Japan Tax-Free & Korea Tax Refund Calculator — How Much Do You Get Back?">
+<meta property="og:description" content="Enter a mixed 10%/8% Japanese receipt or a Korean purchase with instant, downtown or airport refund limits to estimate your refund. Free, no sign-up.">
+<meta property="og:url" content="https://toptier0a-oss.github.io/calc-tools/tax-refund/en/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Japan's tax-free minimum purchase?", "acceptedAnswer": {"@type": "Answer", "text": "¥5,000 pre-tax at the same store on the same day. If your receipt mixes 10% and 8% items, the combined pre-tax total decides eligibility."}}, {"@type": "Question", "name": "What if I eat a snack I bought tax-free in Japan before departure?", "acceptedAnswer": {"@type": "Answer", "text": "The entire receipt becomes non-refundable — even the 10% goods on it. Pay for snacks and drinks you'll consume before departure on a separate receipt."}}, {"@type": "Question", "name": "What are Korea's tax refund minimum and caps?", "acceptedAnswer": {"@type": "Answer", "text": "₩15,000 including tax per transaction, exported within 3 months. Instant refund: under ₩1,000,000 each and ₩5,000,000 cumulative. Downtown post-refund: ₩6,000,000 max each. Airport post-refund: no cap."}}]}</script>
+<!-- AdSense: ads stay outside the calculator so the tool remains usable. -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3106721699398914" crossorigin="anonymous"></script>
+<style>
+  :root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--accent:#2563eb;--border:#e3e3e0;--good:#15803d;--bad:#b91c1c;--warn-bg:#fff7e6;--warn-border:#d97706;--input-bg:#fff}
+  @media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1e1e21;--text:#f2f2f3;--muted:#a7a7ad;--accent:#6ea8ff;--border:#34343a;--good:#4ade80;--bad:#f87171;--warn-bg:#2b2110;--warn-border:#d97706;--input-bg:#17171a}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans KR",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.45rem;line-height:1.4;margin:8px 0}
+  h2{font-size:1.1rem;margin-top:0}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+  label{display:block;font-weight:600;margin:14px 0 4px}
+  .hint{font-weight:400;color:var(--muted);font-size:.85rem}
+  input,select{width:100%;padding:10px 12px;font-size:1rem;border:1px solid var(--border);border-radius:8px;background:var(--input-bg);color:var(--text)}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg button{margin-top:0;background:var(--input-bg);color:var(--text);border:1px solid var(--border)}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  button{width:100%;margin-top:16px;padding:13px;font-size:1rem;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:10px;cursor:pointer}
+  .warn{background:var(--warn-bg);border:2px solid var(--warn-border);border-radius:12px;padding:14px 16px;margin:16px 0;font-weight:700}
+  .result{display:none}
+  .big{font-size:1.35rem;font-weight:800}
+  .ok{color:var(--good)} .ng{color:var(--bad)}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th,td{padding:8px 4px;border-bottom:1px solid var(--border);text-align:left}
+  td{text-align:right;font-variant-numeric:tabular-nums}
+  .note{color:var(--muted);font-size:.85rem}
+  footer{color:var(--muted);font-size:.85rem;margin-top:24px}
+  footer a{color:var(--accent)}
+  .langnav{font-size:.9rem;margin-bottom:8px}
+  .langnav a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <nav class="langnav" aria-label="Language">
+    <a href="/calc-tools/tax-refund/" hreflang="ko">한국어</a> ·
+    <a href="/calc-tools/tax-refund/ja/" hreflang="ja">日本語</a> ·
+    <a href="/calc-tools/tax-refund/en/" hreflang="en">English</a>
+  </nav>
+  <h1>Japan Tax-Free & Korea Tax Refund Calculator</h1>
+  <p class="lead">Since 1 November 2026, Japan works on a refund basis: you pay tax-included prices in store and claim the tax back at departure. Korea has different caps for instant, downtown and airport refunds. Type in your receipt and see whether it qualifies, how much tax is in it, and roughly what lands in your pocket after fees. Nothing you type leaves your browser.</p>
+
+  <section class="card">
+    <label>Where did you shop?</label>
+    <div class="seg" role="group">
+      <button type="button" id="btnJP" aria-pressed="true">Japan</button>
+      <button type="button" id="btnKR" aria-pressed="false">Korea</button>
+    </div>
+
+    <div id="panelJP">
+      <label>Japanese amounts are</label>
+      <div class="seg" role="group">
+        <button type="button" id="btnPre" aria-pressed="true">Pre-tax</button>
+        <button type="button" id="btnPost" aria-pressed="false">Tax-included (paid)</button>
+      </div>
+      <label for="amount10">Amount at 10% (general goods, cosmetics, medicine, alcohol, etc.)</label>
+      <input id="amount10" type="number" inputmode="decimal" min="0" step="any" value="10000">
+      <label for="amount8">Amount at 8% (takeout / packaged food & drink, etc.) <span class="hint">(Includes single-asset items pre-tax ¥10,000 or less where food is at least 2/3)</span></label>
+      <input id="amount8" type="number" inputmode="decimal" min="0" step="any" value="3000">
+      <p class="warn">⚠ Eat or drink even one 8% food item before departure and the whole receipt — including the 10% goods on it — becomes non-refundable → always pay for snacks and drinks you'll consume before departure on a separate receipt.</p>
+    </div>
+
+    <div id="panelKR" hidden>
+      <label for="amountKR">Korean purchase amount (tax included, one transaction)</label>
+      <input id="amountKR" type="number" inputmode="decimal" min="0" step="any" value="110000">
+      <label for="methodKR">Refund method</label>
+      <select id="methodKR">
+        <option value="instant">Instant refund (under ₩1,000,000 each, ₩5,000,000 cumulative max)</option>
+        <option value="downtown">Downtown post-refund (₩6,000,000 max each)</option>
+        <option value="airport" selected>Airport post-refund (no cap)</option>
+      </select>
+      <label for="cumulativeKR">Cumulative instant-refund purchases (optional, ₩) <span class="hint">(Total of purchases you've already had instant refunds on. This purchase is added automatically when calculating. Leave blank to skip the cumulative check.)</span></label>
+      <input id="cumulativeKR" type="number" inputmode="decimal" min="0" step="any" value="">
+    </div>
+
+    <label for="fee">Refund fee rate (optional, % of the refund) <span class="hint">(Fees vary by store and refund operator. Leave at 0 if you don't know; if your receipt or the counter shows a rate, try that value.)</span></label>
+    <input id="fee" type="number" inputmode="decimal" min="0" max="100" step="any" value="0">
+    <button id="calc" type="button">Calculate my refund</button>
+  </section>
+
+  <section class="card result" id="result">
+    <h2>Result</h2>
+    <p><span class="big" id="verdict">-</span></p>
+    <p class="note" id="reason"></p>
+    <table><tbody>
+      <tr><td>Pre-tax total (eligibility basis)</td><td id="rPre">-</td></tr>
+      <tr><td>Tax amount</td><td id="rTax">-</td></tr>
+      <tr><td>Fee deducted</td><td id="rFee">-</td></tr>
+      <tr><td><strong>Estimated amount back (reference)</strong></td><td><strong id="rNet">-</strong></td></tr>
+    </tbody></table>
+    <h2 style="margin-top:20px">Export deadline & required steps checklist</h2>
+    <ol id="checklist"></ol>
+    <p class="note">Sources: <a href="https://mlit.go.jp/" rel="noopener">mlit.go.jp</a> ·
+       <a href="https://visitkorea.or.kr/" rel="noopener">visitkorea.or.kr</a></p>
+    <p class="note">As of 2026-12-26 · Reference estimate only. Actual refunds depend on store/operator fees and refund tables and on customs confirmation, so check your receipt and official guidance before departure. The Korean figure covers the VAT portion only and excludes item-specific individual consumption tax.</p>
+  </section>
+
+  <section class="card">
+    <h2>Frequently asked questions</h2>
+    <h3>What is Japan's tax-free minimum purchase?</h3>
+    <p>¥5,000 pre-tax at the same store on the same day. If your receipt mixes 10% and 8% items, the combined pre-tax total decides eligibility.</p>
+    <h3>What if I eat a snack I bought tax-free in Japan before departure?</h3>
+    <p>The entire receipt becomes non-refundable — even the 10% goods on it. Pay for snacks and drinks you'll consume before departure on a separate receipt.</p>
+    <h3>What are Korea's tax refund minimum and caps?</h3>
+    <p>₩15,000 including tax per transaction, exported within 3 months. Instant refund: under ₩1,000,000 each and ₩5,000,000 cumulative. Downtown post-refund: ₩6,000,000 max each. Airport post-refund: no cap.</p>
+  </section>
+
+  <footer>
+    <p>As of 2026-12-26 · Reference estimate only. Actual refunds depend on store/operator fees and refund tables and on customs confirmation, so check your receipt and official guidance before departure. The Korean figure covers the VAT portion only and excludes item-specific individual consumption tax.</p>
+    <nav aria-label="More free calculators">
+      <p><strong>More free calculators:</strong>
+      <a href="/calc-tools/unit-price/">Unit Price Comparison Calculator</a> ·
+      <a href="/calc-tools/compound/">Compound Interest Calculator</a> ·
+      <a href="/calc-tools/electricity-cost/">Electricity Cost Calculator</a> ·
+      <a href="/calc-tools/subscription-cost/">Subscription Cost Calculator</a> ·
+      <a href="/calc-tools/freelance-rate/">Freelance Rate Calculator</a></p>
+    </nav>
+  </footer>
+</main>
+<script>
+
+// ---- RATES_CONFIG: change rates/dates here only; logic below reads this object. ----
+// Basis date: 2026-12-26. Do not assert future revisions here before official confirmation.
+var RATES_CONFIG = {
+  basisDate: "2026-12-26",
+  japan: {
+    refundMethodEffective: "2026-11-01", // pay tax-included, refund after customs confirmation at departure
+    standardRate: 0.10, reducedRate: 0.08,
+    minPreTaxPerStorePerDay: 5000,      // JPY, pre-tax, same store, same day
+    departureWindowDays: 90,
+    onlineAirports: ["Narita","Haneda","Kansai","Chubu","Fukuoka","New Chitose","Naha"]
+  },
+  korea: {
+    vatRate: 0.10,                       // VAT portion only; individual consumption tax varies by item and is excluded
+    minTaxIncludedPerTransaction: 15000, // KRW
+    exportWindowMonths: 3,
+    limits: { instantSingleExclusive: 1000000, instantCumulativeMax: 5000000,
+              downtownSingleMax: 6000000, airportSingleMax: null },
+    lodgingExceptionUntil: "2028-12-31", cosmeticMedicalEnded: "2025-12-31"
+  }
+};
+
+function computeTaxRefund(input){
+  var feeRate = Math.max(0, Math.min(100, Number(input.feePercent) || 0)) / 100;
+  if(input.country === "JP"){
+    var a10 = Math.max(0, Number(input.amount10) || 0);
+    var a8  = Math.max(0, Number(input.amount8)  || 0);
+    var r10 = RATES_CONFIG.japan.standardRate, r8 = RATES_CONFIG.japan.reducedRate;
+    var pre10, pre8, tax;
+    if(input.amountMode === "post"){
+      tax = a10 * r10/(1+r10) + a8 * r8/(1+r8);   // 10/110 and 8/108 at current rates
+      pre10 = a10/(1+r10); pre8 = a8/(1+r8);
+    } else {
+      tax = a10*r10 + a8*r8; pre10 = a10; pre8 = a8;
+    }
+    var preTotal = pre10 + pre8;
+    var eligible = preTotal >= RATES_CONFIG.japan.minPreTaxPerStorePerDay;
+    return {country:"JP", eligible:eligible, preTaxTotal:preTotal, taxAmount:tax,
+            feeAmount:tax*feeRate, netRefund: eligible ? tax*(1-feeRate) : 0,
+            reason: eligible ? "min-ok" : "below-min"};
+  }
+  var amount = Math.max(0, Number(input.amountKR) || 0);
+  var vat = RATES_CONFIG.korea.vatRate;
+  var taxKR = amount * vat/(1+vat);
+  var L = RATES_CONFIG.korea.limits, method = input.methodKR || "airport";
+  var eligibleKR = amount >= RATES_CONFIG.korea.minTaxIncludedPerTransaction;
+  var reasonKR = eligibleKR ? "min-ok" : "below-min";
+  if(eligibleKR && method === "instant"){
+    if(!(amount < L.instantSingleExclusive)){ eligibleKR = false; reasonKR = "instant-single-over"; }
+    else if(input.cumulativeKR != null && input.cumulativeKR !== "" &&
+            !isNaN(Number(input.cumulativeKR))){
+      // Cap counts previous instant-refund purchases plus this transaction (total <= 5,000,000).
+      var priorKR = Math.max(0, Number(input.cumulativeKR));
+      if(priorKR + amount > L.instantCumulativeMax){
+        eligibleKR = false; reasonKR = "instant-cumulative-over";
+      }
+    }
+  }
+  if(eligibleKR && method === "downtown" && amount > L.downtownSingleMax){
+    eligibleKR = false; reasonKR = "downtown-over";
+  }
+  return {country:"KR", eligible:eligibleKR, preTaxTotal:amount/(1+vat), taxAmount:taxKR,
+          feeAmount:taxKR*feeRate, netRefund: eligibleKR ? taxKR*(1-feeRate) : 0,
+          reason:reasonKR};
+}
+if(typeof module !== "undefined" && module.exports){ module.exports = {RATES_CONFIG:RATES_CONFIG, computeTaxRefund:computeTaxRefund}; }
+
+var STR = {"eligible": "This purchase qualifies", "noteligible": "This amount does not qualify", "reasons": {"below-min-jp": "The same-store, same-day pre-tax total is under ¥5,000. If you check in at a procedure counter, ask whether same-day receipts from multiple stores can be combined.", "below-min-kr": "A single transaction must be at least ₩15,000 including tax.", "instant-single-over": "Instant refunds only cover purchases under ₩1,000,000. Downtown or airport post-refund may still work.", "instant-cumulative-over": "Your previous cumulative total plus this purchase exceeds the ₩5,000,000 instant-refund cap. Use downtown or airport post-refund instead.", "downtown-over": "Downtown post-refund caps at ₩6,000,000 per purchase. Airport post-refund has no cap.", "min-ok": ""}, "checklist": {"JP": ["Depart within 90 days of purchase and get customs export confirmation (green/red) at an airport kiosk or terminal before checking your baggage, then claim the refund.", "Narita, Haneda, Kansai, Chubu, Fukuoka, New Chitose and Naha airports support online confirmation via Visit Japan Web (short-term, diplomatic and official stays only).", "Sealed packaging for consumables is abolished, but consuming goods in Japan before departure is still not allowed. Gold/platinum bullion and tax-exempt items are excluded."], "KR": ["Goods must leave Korea within 3 months. Eligible: foreigners staying under 6 months and overseas Koreans abroad 2+ years on a temporary return of 3 months or less.", "Opened/used goods, cooked food, massages, duty-free-shop purchases and corporate purchases are excluded.", "The lodging refund exception (individual tourists, 30 days or less) runs to 2028-12-31; cosmetic-surgery medical refunds ended 2025-12-31."]}};
+var country = "JP", amountMode = "pre";
+function setCountry(c){ country = c;
+  document.getElementById("btnJP").setAttribute("aria-pressed", c==="JP");
+  document.getElementById("btnKR").setAttribute("aria-pressed", c==="KR");
+  document.getElementById("panelJP").hidden = c!=="JP";
+  document.getElementById("panelKR").hidden = c!=="KR";
+}
+function setMode(m){ amountMode = m;
+  document.getElementById("btnPre").setAttribute("aria-pressed", m==="pre");
+  document.getElementById("btnPost").setAttribute("aria-pressed", m==="post");
+}
+document.getElementById("btnJP").addEventListener("click", function(){ setCountry("JP"); });
+document.getElementById("btnKR").addEventListener("click", function(){ setCountry("KR"); });
+document.getElementById("btnPre").addEventListener("click", function(){ setMode("pre"); });
+document.getElementById("btnPost").addEventListener("click", function(){ setMode("post"); });
+function money(v, cur){
+  return new Intl.NumberFormat(document.documentElement.lang,
+    {style:"currency", currency:cur, maximumFractionDigits:0}).format(Math.round(v));
+}
+document.getElementById("calc").addEventListener("click", function(){
+  var r = computeTaxRefund({
+    country: country, amountMode: amountMode,
+    amount10: document.getElementById("amount10").value,
+    amount8: document.getElementById("amount8").value,
+    amountKR: document.getElementById("amountKR").value,
+    methodKR: document.getElementById("methodKR").value,
+    cumulativeKR: document.getElementById("cumulativeKR").value,
+    feePercent: document.getElementById("fee").value
+  });
+  var cur = country === "JP" ? "JPY" : "KRW";
+  var verdict = document.getElementById("verdict");
+  verdict.textContent = r.eligible ? STR.eligible : STR.noteligible;
+  verdict.className = "big " + (r.eligible ? "ok" : "ng");
+  var key = r.reason === "below-min" ? "below-min-" + country.toLowerCase() : r.reason;
+  document.getElementById("reason").textContent = STR.reasons[key] || "";
+  document.getElementById("rPre").textContent = money(r.preTaxTotal, cur);
+  document.getElementById("rTax").textContent = money(r.taxAmount, cur);
+  document.getElementById("rFee").textContent = money(r.feeAmount, cur);
+  document.getElementById("rNet").textContent = money(r.netRefund, cur);
+  var ol = document.getElementById("checklist"); ol.innerHTML = "";
+  STR.checklist[country].forEach(function(line){
+    var li = document.createElement("li"); li.textContent = line; ol.appendChild(li);
+  });
+  document.getElementById("result").style.display = "block";
+});
+</script>
+</body>
+</html>
